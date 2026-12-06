@@ -1,0 +1,39 @@
+{
+ "date": "2026-11-29",
+ "dispatch": 3,
+ "sender": "sales@playbeat.digital",
+ "results": [
+  {
+   "leadId": "PB-L-0047",
+   "to": "jason@cfemarketingservices.com",
+   "subject": "Verification and enrichment behind your 40+ meetings a month",
+   "file": "2026-11-29_PB-L-0047_CFE-Marketing-Services_first-touch.md",
+   "status": "SENT",
+   "messageId": "<179592943105.3375.11771914685545118191@playbeat.digital>"
+  },
+  {
+   "leadId": "PB-L-0048",
+   "to": "aaron@aaronauxier.com",
+   "subject": "Per-agent lead tracking across your Arcadia-to-Tempe coverage",
+   "file": "2026-11-29_PB-L-0048_Williams-Luxury-Homes_first-touch.md",
+   "status": "SENT",
+   "messageId": "<179592943386.3375.15002732575070520695@playbeat.digital>"
+  },
+  {
+   "leadId": "PB-L-0049",
+   "to": "manchester@devsdata.com",
+   "subject": "Keeping a 95,000-engineer database verified and in sync",
+   "file": "2026-11-29_PB-L-0049_DevsData_first-touch.md",
+   "status": "SENT",
+   "messageId": "<179592943767.3375.2817712786169763930@playbeat.digital>"
+  },
+  {
+   "leadId": "PB-L-0022",
+   "to": "info@ren-properties.com",
+   "subject": "One portal for your Aldar, Modon, Taraf and Sobha inventory",
+   "file": "2026-11-29_PB-L-0022_REN-Real-Estate_first-touch.md",
+   "status": "SENT",
+   "messageId": "<179592944147.3375.4559061398733037170@playbeat.digital>"
+  }
+ ]
+}

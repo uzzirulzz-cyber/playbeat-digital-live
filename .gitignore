@@ -1,0 +1,14 @@
+skills/
+node_modules/
+
+# OpenNext
+.open-next
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+
+.env*
+!.env.example
+scripts/kv_backup_*.json

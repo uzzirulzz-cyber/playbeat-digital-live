@@ -1,0 +1,6 @@
+1:"$Sreact.fragment"
+2:I[39756,["/_next/static/chunks/ff1a16fafef87110.js","/_next/static/chunks/61cc43b3d7ad2990.js"],"default"]
+3:I[37457,["/_next/static/chunks/ff1a16fafef87110.js","/_next/static/chunks/61cc43b3d7ad2990.js"],"default"]
+4:I[22016,["/_next/static/chunks/7c92e96509cd355e.js"],""]
+:HL["/_next/static/chunks/bb3e2b955e1acd01.css","style"]
+0:{"buildId":"q_9L30D-Vddro4Z8QQ6AG","rsc":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/bb3e2b955e1acd01.css","precedence":"next"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":["$","body",null,{"className":"antialiased text-foreground","children":["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[["$","div",null,{"className":"flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-4 text-center","children":[["$","p",null,{"className":"text-6xl font-bold text-primary","children":"404"}],["$","p",null,{"className":"text-sm text-muted-foreground","children":"This page does not exist in the PlayBeat Admin Console."}],["$","$L4",null,{"href":"/","className":"rounded-lg border border-border px-4 py-2 text-sm text-foreground/90 hover:bg-accent","children":"Back to dashboard"}]]}],[]]}]}]}]]}],"loading":null,"isPartial":false}

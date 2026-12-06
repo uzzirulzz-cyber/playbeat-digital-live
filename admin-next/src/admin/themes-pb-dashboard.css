@@ -1,0 +1,369 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap');
+
+/* ============================================================
+   PB DASHBOARD — the playbeat.live dashboard theme for the
+   PlayBeat admin console (owner instruction 2026-12-06:
+   "apply the dashboard theme to get rid of the present one").
+
+   Visual source of truth: playbeat.live (the live-TV dashboard
+   app). Dark warm-black canvas on oklch hue 22 · red primary
+   oklch(58% .2 22) · amber accent oklch(82% .13 82) · Geist
+   type · 8px radius family · elevated shadows.
+
+   Structure mirrors themes-playbeat-premium-bridge.css:
+   every rule is scoped to [data-pb-theme="pb-dashboard"], so
+   the Default and PlayBeat Premium presets stay untouched.
+   /login never mounts the theme hook and never matches.
+   ============================================================ */
+
+/* ------------------------------------------------------------------
+   1. WRAPPER TOKENS — re-declaration of the template's shadcn-style
+      variables on the (DashboardLayout) wrapper div.
+   ------------------------------------------------------------------ */
+.pbadmin[data-pb-theme="pb-dashboard"] {
+  /* canvas + ink */
+  --background: oklch(13.5% 0.007 22);
+  --foreground: oklch(96.5% 0.004 22);
+
+  /* surfaces — surface / surface-2 / surface-3 ladder */
+  --card: oklch(18% 0.009 22);
+  --card-foreground: oklch(96.5% 0.004 22);
+  --popover: oklch(22.5% 0.011 22);
+  --popover-foreground: oklch(96.5% 0.004 22);
+  --muted: oklch(22.5% 0.011 22);
+  --muted-foreground: oklch(64% 0.012 22);
+  --accent: oklch(28% 0.012 22);
+  --accent-foreground: oklch(96.5% 0.004 22);
+
+  /* action color — the red primary from playbeat.live */
+  --primary: oklch(58% 0.2 22);
+  --primary-foreground: oklch(98% 0.004 22);
+  --secondary: oklch(28% 0.012 22);
+  --secondary-foreground: oklch(96.5% 0.004 22);
+  --ring: oklch(58% 0.2 22 / 0.45);
+  --destructive: oklch(64% 0.2 25);
+  --destructive-foreground: oklch(98% 0.004 22);
+
+  /* hairlines */
+  --border: oklch(31% 0.012 22);
+  --input: oklch(24% 0.01 22);
+
+  /* chart aliases — red · amber · success · info · live */
+  --chart-1: oklch(58% 0.2 22);
+  --chart-2: oklch(82% 0.13 82);
+  --chart-3: oklch(72% 0.15 150);
+  --chart-4: oklch(72% 0.1 235);
+  --chart-5: oklch(63% 0.22 25);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-border: var(--border);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  /* template custom colors — dark contract */
+  --info: oklch(72% 0.1 235);
+  --success: oklch(72% 0.15 150);
+  --warning: oklch(80% 0.14 80);
+  --error: oklch(64% 0.2 25);
+  --white: #ffffff;
+  --dark: oklch(18% 0.009 22); /* "dark:" utilities resolve to the card surface */
+  --bodytext: oklch(76% 0.01 22);
+
+  /* soft washes — recomputed from the dashboard primaries */
+  --lightprimary: color-mix(in oklab, var(--primary) 16%, transparent);
+  --lightsecondary: color-mix(in oklab, oklch(82% 0.13 82) 14%, transparent);
+  --lightsuccess: color-mix(in oklab, var(--success) 14%, transparent);
+  --lightwarning: color-mix(in oklab, var(--warning) 14%, transparent);
+  --lighterror: color-mix(in oklab, var(--error) 12%, transparent);
+  --lightinfo: color-mix(in oklab, var(--info) 14%, transparent);
+
+  /* emphasis variants */
+  --primary-emphasis: oklch(52% 0.2 22);
+  --secondary-emphasis: oklch(24% 0.01 22);
+  --success-emphasis: oklch(66% 0.15 150);
+  --warning-emphasis: oklch(74% 0.14 80);
+  --error-emphasis: oklch(58% 0.2 25);
+  --info-emphasis: oklch(66% 0.1 235);
+
+  /* radius family — playbeat.live uses --radius: .5rem */
+  --radius: 0.5rem;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+
+  /* chrome + elevation (same contract names the premium bridge used) */
+  --pa-line: oklch(31% 0.012 22);
+  --pa-glow: 0 0 24px -6px oklch(58% 0.2 22 / 0.35);
+  --pb-topbar-bg: oklch(10% 0.006 22 / 0.82);
+  --pb-glass-border: oklch(31% 0.012 22 / 0.7);
+  --pb-card-shadow: 0 1px 2px oklch(8% 0.02 22 / 0.5), 0 10px 28px -14px oklch(8% 0.02 22 / 0.55);
+  --pb-card-shadow-hover: 0 12px 40px oklch(8% 0.02 22 / 0.6), 0 2px 8px oklch(8% 0.02 22 / 0.4);
+  --pb-wash-row: oklch(58% 0.2 22 / 0.06);
+  --pb-side: linear-gradient(180deg, oklch(12% 0.007 22) 0%, oklch(10% 0.006 22) 100%);
+  --pb-amber: oklch(82% 0.13 82);
+  --pb-amber-container: oklch(30% 0.06 82);
+
+  /* typography — Geist, the playbeat.live face */
+  font-family: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-feature-settings: normal;
+
+  color: var(--foreground);
+  color-scheme: dark;
+}
+
+/* canvas ambient light — the warm red/amber glow playbeat.live carries */
+.pbadmin[data-pb-theme="pb-dashboard"] .body-wrapper {
+  background:
+    radial-gradient(52% 34% at 8% -6%, oklch(58% 0.2 22 / 0.07) 0%, transparent 60%),
+    radial-gradient(44% 30% at 96% -2%, oklch(82% 0.13 82 / 0.05) 0%, transparent 58%),
+    var(--background);
+}
+
+/* ------------------------------------------------------------------
+   2. SIDEBAR — deep warm-black rail, red primary accent.
+   ------------------------------------------------------------------ */
+.pbadmin[data-pb-theme="pb-dashboard"] [data-slot="sidebar"],
+[data-pb-theme="pb-dashboard"] [role="dialog"] [data-slot="sidebar"] {
+  background: linear-gradient(180deg, oklch(12% 0.007 22) 0%, oklch(9.5% 0.005 22) 100%) !important;
+  border-color: oklch(24% 0.01 22);
+  box-shadow: 10px 0 34px -20px oklch(8% 0.02 22 / 0.8);
+  color: oklch(76% 0.01 22) !important;
+
+  --sidebar-foreground: oklch(76% 0.01 22);
+  --sidebar-txtclr: oklch(76% 0.01 22);
+  --sidebar-primary: oklch(58% 0.2 22);
+  --sidebar-primary-foreground: oklch(98% 0.004 22);
+  --sidebar-accent: oklch(27% 0.08 22);
+  --sidebar-accent-foreground: oklch(96.5% 0.004 22);
+  --sidebar-border: oklch(24% 0.01 22);
+  --sidebar-ring: oklch(58% 0.2 22 / 0.4);
+  --primary: oklch(58% 0.2 22);
+  --primary-foreground: oklch(98% 0.004 22);
+  --lightprimary: oklch(58% 0.2 22 / 0.16);
+  --color-border: oklch(31% 0.012 22); /* simplebar thumb inside the rail */
+}
+
+/* active nav item — red-edged pill with glow (beats tailwind-sidebar's
+   inline active colors) */
+.pbadmin[data-pb-theme="pb-dashboard"] [data-slot="sidebar-menu-button"][data-active="true"],
+.pbadmin[data-pb-theme="pb-dashboard"] [data-slot="sidebar-menu-button"][data-active="true"] > div,
+[data-pb-theme="pb-dashboard"] [role="dialog"] [data-slot="sidebar-menu-button"][data-active="true"],
+[data-pb-theme="pb-dashboard"] [role="dialog"] [data-slot="sidebar-menu-button"][data-active="true"] > div {
+  background: linear-gradient(90deg, oklch(27% 0.08 22) 0%, oklch(58% 0.2 22 / 0.14) 100%) !important;
+  color: oklch(96.5% 0.004 22) !important;
+  box-shadow:
+    inset 3px 0 0 oklch(58% 0.2 22),
+    0 0 18px -6px oklch(58% 0.2 22 / 0.45);
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pbadmin[data-pb-theme="pb-dashboard"] [data-slot="sidebar-menu-button"],
+  [data-pb-theme="pb-dashboard"] [role="dialog"] [data-slot="sidebar-menu-button"] {
+    transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  }
+}
+
+/* section headings — muted warm caps */
+.pbadmin[data-pb-theme="pb-dashboard"] [data-slot="sidebar"] .hide-menu,
+[data-pb-theme="pb-dashboard"] [role="dialog"] [data-slot="sidebar"] .hide-menu {
+  color: oklch(64% 0.012 22);
+  letter-spacing: 0.12em;
+}
+
+/* wordmark on the dark rail */
+.pbadmin[data-pb-theme="pb-dashboard"] [data-slot="sidebar"] .text-foreground,
+[data-pb-theme="pb-dashboard"] [role="dialog"] [data-slot="sidebar"] .text-foreground {
+  color: oklch(96.5% 0.004 22);
+}
+
+/* ------------------------------------------------------------------
+   3. TOPBAR — dark glass bar while sticky (playbeat.live scrim).
+   ------------------------------------------------------------------ */
+.pbadmin[data-pb-theme="pb-dashboard"] header.bg-background {
+  background-color: var(--pb-topbar-bg);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 8px 26px -16px oklch(8% 0.02 22 / 0.7);
+  border-bottom: 1px solid var(--pb-glass-border);
+}
+
+.pbadmin[data-pb-theme="pb-dashboard"] header nav {
+  background-color: transparent;
+}
+
+/* ------------------------------------------------------------------
+   4. CARDS — surface ladder + 12px radius family + elevated shadows.
+   ------------------------------------------------------------------ */
+.pbadmin[data-pb-theme="pb-dashboard"] .card,
+.pbadmin[data-pb-theme="pb-dashboard"] [data-slot="card"] {
+  border-radius: 12px !important;
+  border-color: oklch(31% 0.012 22);
+  box-shadow: var(--pb-card-shadow);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pbadmin[data-pb-theme="pb-dashboard"] .card,
+  .pbadmin[data-pb-theme="pb-dashboard"] [data-slot="card"] {
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .pbadmin[data-pb-theme="pb-dashboard"] .mySwiper .card:hover,
+  .pbadmin[data-pb-theme="pb-dashboard"] .card:has([data-slot="table"]):hover {
+    transform: translateY(-2px);
+    box-shadow: var(--pb-card-shadow-hover);
+  }
+}
+
+/* KPI cards — amber→red accent rail (playbeat.live accent language) */
+.pbadmin[data-pb-theme="pb-dashboard"] .mySwiper .card {
+  position: relative;
+  overflow: hidden;
+}
+.pbadmin[data-pb-theme="pb-dashboard"] .mySwiper .card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: linear-gradient(180deg, oklch(82% 0.13 82) 0%, oklch(58% 0.2 22) 100%);
+  box-shadow: 0 0 12px oklch(82% 0.13 82 / 0.35);
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------
+   5. TABLES — surface-2 header band + soft row lines/hover.
+   ------------------------------------------------------------------ */
+.pbadmin[data-pb-theme="pb-dashboard"] [data-slot="table"] thead th {
+  background: oklch(22.5% 0.011 22);
+  border-bottom: 1px solid oklch(31% 0.012 22);
+  color: oklch(76% 0.01 22);
+}
+.pbadmin[data-pb-theme="pb-dashboard"] [data-slot="table-row"] {
+  border-color: oklch(24% 0.01 22);
+}
+@media (hover: hover) {
+  .pbadmin[data-pb-theme="pb-dashboard"] [data-slot="table-row"]:hover {
+    background: var(--pb-wash-row);
+  }
+}
+
+/* ------------------------------------------------------------------
+   6. PRIMARY BUTTONS — solid red primary with hover darken
+      (mirrors playbeat.live --color-primary / -hover).
+   ------------------------------------------------------------------ */
+.pbadmin[data-pb-theme="pb-dashboard"] button.bg-primary,
+.pbadmin[data-pb-theme="pb-dashboard"] a.bg-primary {
+  background-image: linear-gradient(
+    135deg,
+    oklch(62% 0.2 22) 0%,
+    oklch(58% 0.2 22) 55%,
+    oklch(52% 0.2 22) 100%
+  );
+  color: oklch(98% 0.004 22);
+  box-shadow: 0 6px 16px -6px oklch(58% 0.2 22 / 0.45);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pbadmin[data-pb-theme="pb-dashboard"] button.bg-primary:hover,
+  .pbadmin[data-pb-theme="pb-dashboard"] a.bg-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px -8px oklch(58% 0.2 22 / 0.55);
+    filter: brightness(1.06);
+  }
+}
+
+/* amber secondary accent chip (badges, live dot) */
+.pbadmin[data-pb-theme="pb-dashboard"] .text-warning,
+.pbadmin[data-pb-theme="pb-dashboard"] .text-amber-300 {
+  color: oklch(82% 0.13 82);
+}
+
+/* scrollbars on the dark canvas */
+.pbadmin[data-pb-theme="pb-dashboard"] {
+  scrollbar-color: oklch(31% 0.012 22) transparent;
+}
+
+/* ------------------------------------------------------------------
+   7. PORTAL MIRROR — Radix portals (dialogs, sheets, dropdown menus,
+      select lists, popovers) mount outside .pbadmin at document.body;
+      the hook mirrors data-pb-theme onto <html>. Dark contract here.
+   ------------------------------------------------------------------ */
+[data-pb-theme="pb-dashboard"] :is([role="dialog"], [role="menu"], [role="listbox"], [data-radix-popper-content-wrapper]) {
+  --background: oklch(18% 0.009 22);
+  --foreground: oklch(96.5% 0.004 22);
+  --card: oklch(18% 0.009 22);
+  --card-foreground: oklch(96.5% 0.004 22);
+  --popover: oklch(22.5% 0.011 22);
+  --popover-foreground: oklch(96.5% 0.004 22);
+  --muted: oklch(22.5% 0.011 22);
+  --muted-foreground: oklch(64% 0.012 22);
+  --accent: oklch(28% 0.012 22);
+  --accent-foreground: oklch(96.5% 0.004 22);
+  --primary: oklch(58% 0.2 22);
+  --primary-foreground: oklch(98% 0.004 22);
+  --secondary: oklch(28% 0.012 22);
+  --secondary-foreground: oklch(96.5% 0.004 22);
+  --border: oklch(31% 0.012 22);
+  --input: oklch(24% 0.01 22);
+  --ring: oklch(58% 0.2 22 / 0.45);
+  --info: oklch(72% 0.1 235);
+  --success: oklch(72% 0.15 150);
+  --warning: oklch(80% 0.14 80);
+  --error: oklch(64% 0.2 25);
+  --white: #ffffff;
+  --dark: oklch(18% 0.009 22);
+  --lightprimary: oklch(58% 0.2 22 / 0.16);
+  --lightsecondary: oklch(82% 0.13 82 / 0.14);
+  --lightsuccess: oklch(72% 0.15 150 / 0.14);
+  --lightwarning: oklch(80% 0.14 80 / 0.14);
+  --lighterror: oklch(64% 0.2 25 / 0.12);
+  --lightinfo: oklch(72% 0.1 235 / 0.14);
+  --primary-emphasis: oklch(52% 0.2 22);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  color-scheme: dark;
+  font-family: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--foreground);
+}
+
+[data-pb-theme="pb-dashboard"] [role="dialog"] {
+  background-color: oklch(18% 0.009 22);
+  color: oklch(96.5% 0.004 22);
+  border-color: oklch(31% 0.012 22);
+}
+
+[data-pb-theme="pb-dashboard"] [role="dialog"] button.bg-primary,
+[data-pb-theme="pb-dashboard"] [data-radix-popper-content-wrapper] button.bg-primary {
+  background-image: linear-gradient(
+    135deg,
+    oklch(62% 0.2 22) 0%,
+    oklch(58% 0.2 22) 55%,
+    oklch(52% 0.2 22) 100%
+  );
+  color: oklch(98% 0.004 22);
+  box-shadow: 0 6px 16px -6px oklch(58% 0.2 22 / 0.45);
+}
+
+/* ------------------------------------------------------------------
+   8. Reduced motion respected — every transition added above sits
+      inside prefers-reduced-motion guards. Focus rings resolve
+      through the scoped --ring (soft red).
+   ------------------------------------------------------------------ */
+
+/* ------------------------------------------------------------------
+   9. KPI/utility color fixes — the template paints some KPI text with
+      text-secondary / bg-secondary, which in the dark contract resolve
+      to a surface tone (invisible on dark surfaces). On playbeat.live
+      the secondary accent is the amber accent, so text usages of the
+      secondary slot render amber here.
+   ------------------------------------------------------------------ */
+.pbadmin[data-pb-theme="pb-dashboard"] .text-secondary {
+  color: oklch(82% 0.13 82);
+}

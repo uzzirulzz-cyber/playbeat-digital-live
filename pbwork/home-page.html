@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playbeat Digital – Your World of Digital Possibilities</title>
+<meta name="description" content="Playbeat Digital — movies, streaming, software, games and gadgets, all in one place. Genuine products, instant delivery, best rates.">
+<meta property="og:title" content="Playbeat Digital – Your World of Digital Possibilities">
+<meta property="og:description" content="Genuine digital products with instant delivery — streaming, software, games, gift cards and more.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.playbeat.digital/">
+<meta name="theme-color" content="#030a1f">
+<link rel="canonical" href="https://www.playbeat.digital/">
+<style>
+:root{--bg:#040a1f;--bg2:#071538;--card:#0a1c4a;--line:#1f4fbf;--glow:#2f7bff;--blue:#18a0ff;--gold:#ffc61a;--gold2:#f5a800;--txt:#eaf1ff;--mut:#9fb2d9}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html{overflow-x:clip}body{overflow-x:clip;font-family:"Segoe UI",Inter,system-ui,Arial,sans-serif;color:var(--txt);background:radial-gradient(1200px 600px at 75% 0,#0d2a7a55,transparent 60%),var(--bg);line-height:1.5}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px;position:relative}
+/* header */
+header{display:flex;align-items:center;gap:28px;padding:16px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-style:italic;font-size:26px;letter-spacing:-.5px}
+.logo b{color:var(--blue)}
+.logo svg{width:42px;height:42px}
+nav{display:flex;gap:26px;font-size:14px;font-weight:600;margin-left:12px}
+nav a:hover{color:var(--gold)}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:30px;padding:8px 14px;background:#06143a;min-width:230px}
+.search input{background:none;border:0;color:var(--txt);width:100%;outline:0;font-size:13px}
+.ico{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.cart{position:relative}.cart i{position:absolute;top:-8px;right:-10px;background:var(--blue);font:700 10px/16px sans-serif;width:16px;text-align:center;border-radius:50%;font-style:normal}
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:40px 0 34px;position:relative}
+.hero small{letter-spacing:1px;font-size:13px;color:var(--mut)}
+h1{font-size:clamp(38px,5.2vw,58px);font-style:italic;font-weight:900;line-height:1.02;margin:14px 0 18px;letter-spacing:-1px}
+.hero p{color:#cfdcff;font-size:15px;margin-top:6px}
+.trust{display:flex;flex-wrap:wrap;gap:22px;margin:22px 0 26px}
+.trust div{display:flex;align-items:center;gap:10px;font-size:12px;line-height:1.25;color:var(--mut)}
+.trust span{width:38px;height:38px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:40px;padding:13px 30px;font-weight:700;font-size:15px;border:1.5px solid transparent;transition:transform .15s,box-shadow .15s}
+.btn.gold{background:linear-gradient(#ffd23d,var(--gold2));color:#1a1200;box-shadow:0 0 22px #ffc61a55}
+.btn.gold:hover{transform:translateY(-2px);box-shadow:0 0 30px #ffc61a99}
+.btn.line{border-color:var(--glow);color:var(--txt);margin-left:10px;background:#06143a}
+.brand{text-align:center}
+.brand svg{width:min(250px,60%);filter:drop-shadow(0 0 30px #2f7bff99)}
+.brand .name{font:900 italic clamp(40px,6vw,66px)/1 "Segoe UI",sans-serif;letter-spacing:-2px;margin-top:6px}
+.brand .name b{color:var(--blue)}
+.brand .dig{letter-spacing:.5em;font-size:24px;font-weight:600;margin-top:4px}
+.brand .tag{display:flex;align-items:center;gap:14px;justify-content:center;margin-top:14px;font-size:13px;letter-spacing:.5px}
+.brand .tag:before,.brand .tag:after{content:"";height:1px;width:46px;background:var(--gold)}
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(8,1fr);border:1px solid var(--line);border-radius:14px;background:#06143acc;box-shadow:0 0 24px #1f4fbf55,inset 0 0 20px #1f4fbf22;margin:6px 0 46px}
+.cats a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 6px;font-size:12px;font-weight:600;text-align:center;border-right:1px solid #1b3a85}
+.cats a:last-child{border:0}.cats a:hover{background:#12307a;color:var(--gold)}
+.cats .ico{width:28px;height:28px}
+/* sections */
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px}
+.sec-h small{color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.5px}
+h2{font-size:clamp(28px,3.6vw,38px);font-weight:800;line-height:1.1}
+h2 em{color:var(--blue);font-style:normal}
+.sec-h p{color:#cfdcff;margin-top:4px}
+.sec-h a{color:var(--blue);font-size:12px;font-weight:600}
+.picks{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin-bottom:34px}
+.pick{border:1px solid var(--line);border-radius:14px;padding:14px 10px 12px;text-align:center;background:linear-gradient(#0c2358,#071538);box-shadow:0 0 18px #1f4fbf55;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .15s,box-shadow .15s}
+.pick:hover{transform:translateY(-3px);box-shadow:0 0 26px #2f7bffaa}
+.mark{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font:900 26px sans-serif;margin:8px 0 14px;color:#fff}
+.pick h3{font-size:13px;font-weight:700}.pick p{font-size:11px;color:var(--mut);min-height:30px}
+.pick .btn{padding:7px 18px;font-size:12px;margin-top:6px;width:100%;justify-content:center}
+.price{font-size:12px;color:var(--gold);font-weight:700}
+/* premium */
+.panel{border:1px solid var(--line);border-radius:16px;background:linear-gradient(100deg,#091c4d,#06112f);box-shadow:0 0 24px #1f4fbf44;padding:26px 30px;margin-bottom:22px}
+.premium{display:grid;grid-template-columns:1fr 1.3fr .7fr;gap:26px;align-items:center}
+.premium small{color:var(--gold);font-weight:700;font-size:12px}
+.premium h2{font-size:32px;margin:6px 0 10px}.premium p{font-size:13px;color:#cfdcff;margin-bottom:16px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tiles span{aspect-ratio:1.25;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:13px;background:#0b1233;border:1px solid #1f3a8a}
+.checks{list-style:none;display:grid;gap:11px;font-size:13px}
+.checks li:before{content:"✓";display:inline-grid;place-items:center;width:20px;height:20px;border:1.5px solid var(--gold);border-radius:50%;color:var(--gold);font-size:11px;margin-right:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:14px 10px}
+.stats div{display:flex;align-items:center;gap:14px;justify-content:center;border-right:1px solid #1b3a85}
+.stats div:last-child{border:0}
+.stats .ico{color:var(--gold);width:34px;height:34px}
+.stats b{display:block;font-size:20px}.stats span{font-size:12px;color:var(--mut)}
+.why{display:grid;grid-template-columns:.9fr 2fr;gap:24px;align-items:center;margin:34px 0}
+.why small{color:var(--gold);font-weight:700;font-size:12px}
+.why p{font-size:13px;color:#cfdcff;margin:10px 0 18px}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.feat div{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:12px;padding:16px;background:#071a46}
+.feat .ico{color:var(--gold);width:34px;height:34px}
+.feat b{font-size:14px;display:block}.feat span{font-size:12px;color:var(--mut)}
+.cta{display:flex;align-items:center;gap:26px;border:1px solid var(--line);border-radius:14px;padding:26px 34px;background:linear-gradient(90deg,#0a2a8a,#0b1a55 60%,#2a1160);margin-bottom:34px;flex-wrap:wrap}
+.cta h3{font-size:25px}.cta p{color:#cfdcff;font-size:14px}.cta .btn{margin-left:auto}
+footer{border-top:1px solid #12265f;padding:34px 0 20px;display:grid;grid-template-columns:1.2fr 1fr 1.2fr 1fr 1.6fr;gap:24px;font-size:13px}
+footer h4{font-size:14px;margin-bottom:12px}
+footer li{list-style:none;margin:6px 0;color:var(--mut);font-size:12px}footer li a:hover{color:var(--gold)}
+.soc{display:flex;gap:12px}.soc a{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#12307a;font-size:12px;font-weight:700}
+.news{display:flex;border:1px solid var(--line);border-radius:30px;padding:4px;background:#06143a;margin-top:8px}
+.news input{flex:1;min-width:0;background:none;border:0;color:var(--txt);padding:0 14px;outline:0;font-size:12px}
+.news button{width:34px;height:34px;border-radius:50%;border:0;background:var(--blue);color:#fff}
+.legal{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);padding:14px 0 26px;border-top:1px solid #12265f;flex-wrap:wrap;gap:8px}
+
+/* v2 fidelity */
+body{background:radial-gradient(900px 500px at 80% 5%,#1a4fd855,transparent 65%),radial-gradient(700px 400px at 10% 30%,#0e2f8f44,transparent 70%),#030818}
+.chrome{background:linear-gradient(180deg,#fff 20%,#b9c7e6 60%,#e9f0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo span{background:linear-gradient(180deg,#fff,#b9c7e6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo b{background:linear-gradient(180deg,#38b6ff,#1565ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.swoosh{position:absolute;left:50%;transform:translateX(-50%);width:100vw;top:48px;height:90px;pointer-events:none;z-index:0}
+header{position:relative;z-index:2}
+.hero>.globe{position:absolute;left:50%;transform:translateX(-50%);bottom:-60px;width:150vw;max-width:2000px;height:320px;border-radius:50% 50% 0 0/100% 100% 0 0;border-top:2px solid #8cc6ff;background:radial-gradient(ellipse at 50% 0,#2f7bffcc,#0a2a8f99 35%,#040d30 75%);box-shadow:0 -8px 50px #3d8bff99,0 -2px 12px #bfe0ff;z-index:0;overflow:hidden}
+.globe:before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#ffd98a 0 1px,transparent 1.5px) 0 0/22px 17px,radial-gradient(circle,#9cd0ff 0 1px,transparent 1.5px) 9px 7px/31px 23px;opacity:.55;-webkit-mask:linear-gradient(#000,transparent 55%);mask:linear-gradient(#000,transparent 55%)}
+.hero>div:not(.globe):not(.collage){position:relative;z-index:1}
+.hero{padding-bottom:70px;grid-template-columns:1.25fr .95fr}
+h1{font-size:clamp(36px,4.9vw,60px);background:linear-gradient(180deg,#fff,#c3d0ee);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 14px #0008)}
+.hero>.collage{position:absolute;right:-20px;top:-80px;width:330px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;transform:perspective(700px) rotateY(-28deg) rotateX(6deg);opacity:.9;z-index:0!important}
+.collage span{aspect-ratio:.72;border-radius:6px;box-shadow:0 0 10px #000a}
+.brand{padding-top:70px}
+.brand svg.p3d{width:min(300px,62%);filter:drop-shadow(0 0 40px #2f7bffcc) drop-shadow(0 10px 18px #000a)}
+.brand .name{background:linear-gradient(180deg,#fff,#aebbd8);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 10px #000a)}
+.brand .name b{background:linear-gradient(180deg,#3ec0ff,#1160ff);-webkit-background-clip:text;background-clip:text}
+.brand .tag{color:#dce8ff}
+.cats{position:relative;z-index:2;margin-top:-34px;background:linear-gradient(180deg,#0a1f5acc,#061336dd);backdrop-filter:blur(6px);border-color:#2a63e0;box-shadow:0 0 30px #2f7bff66,inset 0 0 24px #2f7bff22}
+.pick{padding:0 0 12px;background:linear-gradient(#0b2160,#06122f);border-color:#2a63e0;overflow:hidden}
+.art{width:100%;height:118px;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,var(--ac) 0,#0b1535 85%);border-bottom:1px solid #1b3a85;margin-bottom:12px}
+.art .mark{margin:0;width:58px;height:58px;box-shadow:0 0 22px var(--ac)}
+.pick h3,.pick p,.pick .btn{margin-left:10px;margin-right:10px}
+.pick .btn{width:calc(100% - 20px);padding:7px 10px;font-size:12px}
+.shots{position:relative;height:210px;perspective:900px}
+.shots .mon{position:absolute;right:0;top:14px;width:62%;height:150px;border-radius:8px;border:3px solid #223a7a;background:linear-gradient(135deg,#1b2a8a,#6a2bd1 60%,#0f1d5a);box-shadow:0 0 30px #5b6bff88;transform:rotateY(-14deg)}
+.shots .tiles{position:absolute;left:0;top:0;width:52%;transform:rotateY(14deg);box-shadow:0 0 30px #2f7bff88;border-radius:8px}
+.shots .tiles span{aspect-ratio:1;font-size:15px}
+.shots svg{position:absolute;right:6%;bottom:0;width:36%;filter:drop-shadow(0 6px 12px #000)}
+.premium{grid-template-columns:.95fr 1.5fr .7fr}
+.devices{display:flex;align-items:flex-end;gap:14px;margin-right:6px}
+.devices i{display:block;background:linear-gradient(135deg,#e8eefc,#7f8db3);border-radius:10px;box-shadow:0 6px 18px #000a}
+.cta{position:relative;overflow:hidden;background:radial-gradient(500px 200px at 85% 50%,#7a35ff66,transparent),linear-gradient(90deg,#0a2a8a,#0b1a55 60%,#1a0f55)}
+.cta .btn{margin-left:30px}
+.cta .devices{margin-left:auto}
+
+/* v3 hero fixes */
+nav a{white-space:nowrap}header{gap:20px}nav{gap:20px;margin-left:0}.search{min-width:0;width:200px;flex:0 1 200px}.logo{flex:none}
+h1{font-size:clamp(34px,4.6vw,56px);white-space:nowrap;margin-right:-60px}
+.hero{grid-template-columns:1.15fr 1fr;padding-bottom:120px}
+.hero>.globe{bottom:-20px;height:190px;box-shadow:0 -8px 50px #3d8bff99}.cats{margin-bottom:64px}
+.hero>.collage{right:-70px;top:-86px;width:270px;opacity:.55;transform:perspective(700px) rotateY(-30deg) rotateX(4deg)}
+.brand{padding-top:60px}
+.brand svg.p3d{width:min(230px,52%)}
+.brand .name{font-size:clamp(36px,5vw,58px)}
+.brand .tag{font-size:11px;white-space:nowrap;gap:10px}
+.brand .tag:before,.brand .tag:after{width:24px}
+.cats{margin-top:-70px}
+@media(max-width:1000px){h1{white-space:normal;margin-right:0}.hero{padding-bottom:60px}.hero>.globe{bottom:-120px}}
+
+/* v7 */
+.soc{width:160px;height:30px;background:url(/home-social.jpg) center/100% 100% no-repeat;position:relative;border-radius:6px;mix-blend-mode:screen}
+.soc a{position:absolute;top:0;bottom:0;width:20%;background:none}
+.soc a:nth-child(1){left:0}.soc a:nth-child(2){left:20%}.soc a:nth-child(3){left:40%}.soc a:nth-child(4){left:60%}.soc a:nth-child(5){left:80%}
+.premium h2{font-size:28px;line-height:1.12}
+.cta{padding:22px 34px;height:100px;align-items:center;flex-wrap:nowrap}.cta .btn{white-space:nowrap;margin-right:330px}
+.cta .btn{margin-left:auto;margin-right:300px;position:relative;z-index:2}
+.cta .devimg{position:absolute;right:0;top:0;height:100%;width:340px;object-fit:cover;object-position:center;margin:0;mix-blend-mode:normal;-webkit-mask:linear-gradient(90deg,transparent,#000 22%);mask:linear-gradient(90deg,transparent,#000 22%)}
+@media(max-width:1000px){.cta{height:auto;flex-wrap:wrap}.cta .btn{margin:0}}
+/* v6 */
+.art{height:86px;aspect-ratio:auto}
+.pick{justify-content:flex-start}.pick p{flex:1;min-height:0}.pick .btn{margin-top:8px}
+.hlogo,.flogo{-webkit-mask:radial-gradient(ellipse 54% 62% at 50% 50%,#000 72%,transparent);mask:radial-gradient(ellipse 54% 62% at 50% 50%,#000 72%,transparent);mix-blend-mode:normal}
+.hlogo{height:56px;margin:-3px 0 -3px -8px}
+/* v5 */
+.art{height:auto;aspect-ratio:1.6;display:block;background:#0b1535;margin-bottom:12px}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+.pick{--ac:#2f7bff}.pick:hover .art img{filter:brightness(1.12)}
+.hlogo{height:50px;width:auto;display:block;mix-blend-mode:screen}.flogo{height:46px;width:auto;display:block;mix-blend-mode:screen}
+/* v4 cut-out artwork */
+.hero{overflow:visible}.brand{margin:-60px -40px 0 0}
+.hero>.collage{width:215px;height:auto;aspect-ratio:auto;display:block;opacity:1;transform:none;right:-40px;top:-84px;border-radius:0;-webkit-mask:linear-gradient(90deg,transparent,#000 35%);mask:linear-gradient(90deg,transparent,#000 35%)}
+.brand{padding-top:0;margin-top:-10px}
+.logoimg{width:100%;max-width:560px;display:block;margin-left:auto;-webkit-mask:linear-gradient(90deg,transparent,#000 14%),linear-gradient(0deg,transparent,#000 5%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 14%),linear-gradient(0deg,transparent,#000 5%);mask-composite:intersect}
+.premimg{width:100%;border-radius:12px;display:block;-webkit-mask:radial-gradient(ellipse closest-side at 50% 50%,#000 78%,transparent);mask:radial-gradient(ellipse closest-side at 50% 50%,#000 78%,transparent)}
+.devimg{height:84px;margin-left:auto;display:block;mix-blend-mode:screen;-webkit-mask:linear-gradient(90deg,transparent,#000 25%);mask:linear-gradient(90deg,transparent,#000 25%)}
+@media(max-width:1000px){.collage,.devimg{display:none}.logoimg{max-width:300px}}
+@media(max-width:1000px){.collage{display:none}.shots{display:none}.cta .devices{display:none}.brand{padding-top:10px}}
+@media(max-width:1000px){.picks{grid-template-columns:repeat(4,1fr)}.cats{grid-template-columns:repeat(4,1fr)}.cats a{border-bottom:1px solid #1b3a85}.hero,.premium,.why{grid-template-columns:1fr}.feat{grid-template-columns:1fr 1fr}footer{grid-template-columns:1fr 1fr}nav{display:none}}
+@media(max-width:600px){.picks{grid-template-columns:repeat(2,1fr)}.cats{grid-template-columns:repeat(2,1fr)}.feat,.stats{grid-template-columns:1fr}.stats div{border:0;padding:8px}.search{display:none}.btn.line{margin:12px 0 0}.cta .btn{margin:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* PB-PREMIUM-STOREFRONT — PlayBeat Premium accent layer (applied 2026-11-28)
+   Direction from the owner-approved admin theme: navy foundation (kept),
+   blue #2563eb primary, cyan #22d3ee accent lighting, silver/chrome text
+   surfaces. Delete this block to restore the previous gold accents. */
+:root{--gold:#22d3ee;--gold2:#0ea5e9}
+body{font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif}
+:focus-visible{outline:2px solid #22d3ee;outline-offset:2px}
+.btn.gold{background:linear-gradient(135deg,#2f7cf6 0%,#2563eb 55%,#1d4ed8 100%);color:#fff;box-shadow:0 6px 16px -6px #2563eb99,0 0 22px #22d3ee33}
+.btn.gold:hover{transform:translateY(-2px);box-shadow:0 0 30px #22d3ee66,0 10px 24px -8px #2563ebcc}
+.btn.line{background:#081c4a;border-color:#2563eb;transition:border-color .15s,box-shadow .15s}
+.btn.line:hover{border-color:#22d3ee;box-shadow:0 0 18px #22d3ee44}
+.globe:before{background:radial-gradient(circle,#bfeaff 0 1px,transparent 1.5px) 0 0/22px 17px,radial-gradient(circle,#9cd0ff 0 1px,transparent 1.5px) 9px 7px/31px 23px;opacity:.55;-webkit-mask:linear-gradient(#000,transparent 55%);mask:linear-gradient(#000,transparent 55%)}
+.cta{background:radial-gradient(500px 200px at 85% 50%,#22d3ee3d,transparent),linear-gradient(90deg,#0a2a8a,#0b1a55 60%,#082465)}
+.feat div{border-radius:14px}
+.search:focus-within,.news:focus-within{border-color:#22d3ee;box-shadow:0 0 14px #22d3ee33}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="pb" viewBox="0 0 64 64"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd0ff"/><stop offset=".35" stop-color="#2f7bff"/><stop offset="1" stop-color="#0a2fb5"/></linearGradient><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a8"/><stop offset=".4" stop-color="#ffc61a"/><stop offset="1" stop-color="#ff8a00"/></linearGradient></defs><path d="M13 6h24c13 0 21 7 21 18s-8 18-21 18H28v16H13z" fill="url(#gb)" stroke="#d9efff" stroke-width="1.4" stroke-linejoin="round"/><path d="M28 17h9c4 0 6 3 6 7s-2 7-6 7h-9z" fill="#07143d"/><path d="M30 4 9 36h13l-6 24 27-33H29z" fill="url(#gg)" stroke="#fff6c8" stroke-width="1" stroke-linejoin="round"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/></symbol>
+<symbol id="i-head" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="4" height="6" rx="2"/><rect x="17" y="14" width="4" height="6" rx="2"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></symbol>
+<symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+<symbol id="i-lap" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 20h20"/></symbol>
+<symbol id="i-pad" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M16 11.5h.01M18 13.5h.01"/></symbol>
+<symbol id="i-dev" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4" height="6" rx="2"/><rect x="17" y="14" width="4" height="6" rx="2"/></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 19l3-1 8-8c2-2 3-6 3-6s-4 1-6 3l-8 8-1 3z"/><circle cx="15" cy="9" r="1.2"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M18 14c3 0 4 2 4 5"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+<symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></symbol>
+<symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 4h12l4 5-10 12L2 9z"/><path d="M2 9h20M9 4l3 5 3-5M12 9v12"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h3l2.5 11h10L21 7H7"/><circle cx="10" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+</defs></svg>
+
+<div class="wrap">
+<svg class="swoosh" viewBox="0 0 1440 90" preserveAspectRatio="none"><defs><linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="#2f7bff" stop-opacity="0"/><stop offset=".5" stop-color="#58a8ff"/><stop offset="1" stop-color="#2f7bff" stop-opacity="0"/></linearGradient></defs><path d="M0 70C300 10 700 90 1440 20" fill="none" stroke="url(#sw)" stroke-width="2"/></svg>
+<header>
+  <a class="logo" href="/" aria-label="Playbeat Digital"><img class="hlogo" alt="Playbeat Digital" src="/home-logo-head.jpg"></a>
+  <nav><a href="/">Home</a><a href="#picks">Products</a><a href="#cats">Categories</a><a href="#about">About Us</a><a href="#contact">Contact</a></nav>
+  <label class="search"><svg class="ico"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search products..." aria-label="Search products"></label>
+  <a href="/account" aria-label="Account"><svg class="ico" style="width:28px;height:28px"><use href="#i-user"/></svg></a>
+  <a class="cart" href="/store" aria-label="Cart"><svg class="ico" style="width:28px;height:28px"><use href="#i-cart"/></svg><i id="count">0</i></a>
+</header>
+
+<section class="hero">
+  <div class="globe"></div>
+  
+  <div>
+    <small>PREMIUM DIGITAL PRODUCTS &amp; SUBSCRIPTIONS</small>
+    <h1>YOUR WORLD OF<br>DIGITAL POSSIBILITIES</h1>
+    <p>Movies • Streaming • Software • Games • Gadgets</p>
+    <p>All in One Place. Genuine Products. Instant Delivery. Best Rates.</p>
+    <div class="trust">
+      <div><span><svg class="ico"><use href="#i-shield"/></svg></span>Genuine<br>Products</div>
+      <div><span><svg class="ico"><use href="#i-bolt"/></svg></span>Instant<br>Delivery</div>
+      <div><span><svg class="ico"><use href="#i-tag"/></svg></span>Best<br>Rates</div>
+      <div><span><svg class="ico"><use href="#i-head"/></svg></span>24/7<br>Support</div>
+    </div>
+    <a class="btn gold" href="#picks">Explore Products →</a><a class="btn line" href="#cats">Browse Categories</a>
+  </div>
+  <div class="brand"><img class="logoimg" alt="Playbeat Digital – The gateway to digital subscriptions" src="/home-logo-brand.jpg"></div>
+</section>
+
+<nav class="cats" id="cats" aria-label="Categories" style="margin-left:0">
+  <a href="/live-tv"><svg class="ico"><use href="#i-play"/></svg>Streaming<br>Products</a>
+  <a href="/ai"><svg class="ico"><use href="#i-chip"/></svg>AI Tools</a>
+  <a href="/store"><svg class="ico"><use href="#i-lap"/></svg>Software</a>
+  <a href="/store"><svg class="ico"><use href="#i-pad"/></svg>Games &amp; Credits</a>
+  <a href="/store"><svg class="ico"><use href="#i-tag"/></svg>Gift Cards</a>
+  <a href="/store"><svg class="ico"><use href="#i-shield"/></svg>Security &amp; VPN</a>
+  <a href="/services"><svg class="ico"><use href="#i-rocket"/></svg>Business<br>Services</a>
+  <a href="/store"><svg class="ico"><use href="#i-grid"/></svg>All Products</a>
+</nav>
+
+<section id="picks">
+  <div class="sec-h"><div><small>FEATURED PRODUCTS</small><h2>Top Picks <em>for You</em></h2><p>The most loved digital products. Trusted by millions worldwide.</p></div><a href="/store">View All Products →</a></div>
+  <div class="picks" id="grid"></div>
+</section>
+
+<section class="panel premium" id="about">
+  <div><small>UNLOCK PREMIUM ACCESS</small><h2>Premium Access Worldwide</h2><p>Get the best digital subscriptions, software, and entertainment — all in one place. Instant delivery, secure payments, and unbeatable prices.</p><a class="btn gold" href="#picks">Get Started Now →</a></div>
+  <img class="premimg" alt="Streaming, gaming and entertainment subscriptions" src="/home-premium.jpg">
+  <ul class="checks"><li>100% Genuine Products</li><li>Instant Delivery</li><li>Best Prices</li><li>Secure Payments</li><li>24/7 Support</li></ul>
+</section>
+
+<section class="panel stats">
+  <div><svg class="ico"><use href="#i-users"/></svg><p><b>100K+</b><span>Happy Customers</span></p></div>
+  <div><svg class="ico"><use href="#i-globe"/></svg><p><b>180+</b><span>Countries Covered</span></p></div>
+  <div><svg class="ico"><use href="#i-bolt"/></svg><p><b>99%</b><span>Positive Reviews</span></p></div>
+  <div><svg class="ico"><use href="#i-shield"/></svg><p><b>100%</b><span>Secure &amp; Guaranteed</span></p></div>
+</section>
+
+<section class="why">
+  <div><small>WHY CHOOSE PLAYBEAT?</small><h2 style="margin-top:6px">Built for a Smarter Digital Life</h2><p>From entertainment to productivity, gaming to gadgets — Playbeat brings the digital world closer to you.</p><a class="btn gold" style="padding:9px 20px;font-size:13px" href="#cats">Explore All Categories →</a></div>
+  <div class="feat">
+    <div><svg class="ico"><use href="#i-crown"/></svg><p><b>Premium Quality</b><span>100% original products</span></p></div>
+    <div><svg class="ico"><use href="#i-bolt"/></svg><p><b>Instant Delivery</b><span>Get access in minutes</span></p></div>
+    <div><svg class="ico"><use href="#i-shield"/></svg><p><b>Secure Payments</b><span>Multiple payment options</span></p></div>
+    <div><svg class="ico"><use href="#i-head"/></svg><p><b>24/7 Support</b><span>We're always here</span></p></div>
+    <div><svg class="ico"><use href="#i-user"/></svg><p><b>User Friendly</b><span>Simple &amp; easy to use</span></p></div>
+    <div><svg class="ico"><use href="#i-gem"/></svg><p><b>Best Prices</b><span>More value, less cost</span></p></div>
+  </div>
+</section>
+
+<section class="cta">
+  <div><h3>Ready to Level Up?</h3><p>Join Playbeat today and unlock a world of endless possibilities.</p></div>
+  <a class="btn gold" href="/store">Get Started Now →</a>
+  <img class="devimg" alt="" src="/home-devices.jpg">
+</section>
+
+<footer id="contact">
+  <div><a class="logo" href="/" aria-label="Playbeat Digital"><img class="flogo" alt="Playbeat Digital" src="/home-logo-footer.jpg"></a><p style="margin-top:10px;color:var(--mut);font-size:12px">The Gateway to Digital Subscriptions</p>
+    <div data-pb-contact-identity style="margin-top:14px;font-size:12px;line-height:1.9">
+      <p style="color:var(--mut)">Sales &amp; partnerships: <a href="mailto:sales@playbeat.digital" style="color:var(--gold);text-decoration:none">sales@playbeat.digital</a></p>
+      <p style="color:var(--mut)">Support: <a href="mailto:support@playbeat.digital" style="color:var(--gold);text-decoration:none">support@playbeat.digital</a></p>
+            <p style="color:var(--mut)">WhatsApp Business: <a href="https://wa.me/923199980011" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+92 319 9980011</a></p>
+      <p style="color:var(--mut)">WhatsApp Business: <a href="https://wa.me/923341079333" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+92 334 1079333</a></p>
+    </div></div>
+  <div><h4>Quick Links</h4><ul><li><a href="/">Home</a></li><li><a href="#picks">Products</a></li><li><a href="#cats">Categories</a></li><li><a href="#about">About Us</a></li><li><a href="#contact">Contact</a></li></ul></div>
+  <div><h4>Help &amp; Support</h4><ul><li><a href="/terms">FAQs</a></li><li><a href="/terms">Terms &amp; Conditions</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Refund Policy</a></li><li><a href="/terms">Shipping Policy</a></li></ul></div>
+  <div><h4>Follow Us</h4><div class="soc"><a href="#" aria-label="Facebook"></a><a href="#" aria-label="YouTube"></a><a href="#" aria-label="Instagram"></a><a href="#" aria-label="TikTok"></a><a href="#" aria-label="X"></a></div></div>
+  <div><h4>Stay Updated</h4><p style="font-size:12px;color:var(--mut)">Get the latest deals and updates.</p><form class="news" onsubmit="return false"><input type="email" placeholder="Enter your email address" aria-label="Email address"><button aria-label="Subscribe">➤</button></form></div>
+</footer>
+<div class="legal"><span>© 2026 Playbeat Digital. All rights reserved.</span><span>Playbeat.Digital &nbsp;|&nbsp; Your Trusted Digital Partner</span></div>
+</div>
+
+<script>
+(function(){
+var grid=document.getElementById('grid'),count=document.getElementById('count');var n=0;
+var CATALOG=[],TVPLANS=[];
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});}
+function card(p){
+ var sku=p.sku||p.publicCode||p.id||'';
+ var c=p.c||'#2f7bff';
+ var art=(p.img||p.imageUrl)?'<img src="'+esc(p.img||p.imageUrl)+'" alt="'+esc(p.name)+'" loading="lazy">':'<div class="mark" style="background:linear-gradient(160deg,'+c+',#0b1535)">'+esc((p.m||(p.name||'?').charAt(0)))+'</div>';
+ var price=(p.priceUsd!=null&&p.priceUsd!=='')?('$ '+Number(p.priceUsd).toFixed(2)):'';
+ var orig=(p.originalPriceUsd&&p.priceUsd&&Number(p.originalPriceUsd)>Number(p.priceUsd))?('<s style="color:#8fa0c0;font-weight:400;margin-right:6px">$ '+Number(p.originalPriceUsd).toFixed(2)+'</s>'):'';
+ return '<article class="pick" style="--ac:'+c+'66"><div class="art">'+art+'</div><h3>'+esc(p.name)+'</h3><p>'+esc(p.tag||p.category||'')+'</p><div class="price">'+orig+price+'</div><a class="btn gold" href="/product/'+encodeURIComponent(sku)+'"><svg class="ico" style="width:14px;height:14px"><use href="#i-cart"/></svg>Buy Now</a></article>';
+}
+function tvItem(){var t=(TVPLANS||[]).find(function(x){return x.featured;})||TVPLANS[0];if(!t)return null;
+ return {name:t.name,tag:'Live TV · '+t.channelsCount,priceUsd:t.priceUsd,originalPriceUsd:t.originalPriceUsd,img:null,c:'#7a35ff',m:'TV',sku:t.sku||t.id};}
+function defaults(){var seen={},out=[];function add(p){if(!p)return;var k=p.sku||p.publicCode||p.id||p.name;if(seen[k])return;seen[k]=1;out.push(p);}
+ add(tvItem());
+ CATALOG.filter(function(p){return p.featured;}).slice(0,4).forEach(add);
+ CATALOG.filter(function(p){return p.category==='Gift Cards';}).sort(function(a,b){return (b.discountPercent||0)-(a.discountPercent||0);}).slice(0,4).forEach(add);
+ CATALOG.filter(function(p){return p.category==='Console Subscriptions';}).slice(0,2).forEach(add);
+ return out.slice(0,7);}
+function render(list){grid.innerHTML=list.map(card).join('');}
+function loading(msg){grid.innerHTML='<p style="color:#9fb2d9;font-size:13px;grid-column:1/-1">'+esc(msg)+'</p>';}
+loading('Loading catalog…');
+fetch('/api/storefront/catalog').then(function(r){return r.ok?r.json():null;}).then(function(j){
+ if(j){CATALOG=(j.section1DigitalProducts||[]).filter(function(p){return p&&p.name&&p.published!==false;});TVPLANS=j.section3LiveTvPlans||[];}
+ render(defaults().length?defaults():[]);
+ if(!CATALOG.length)loading('Catalog is warming up — open the full store for the complete catalog.');
+}).catch(function(){loading('Could not load the catalog — open the full store.');});
+grid.addEventListener('click',function(e){if(e.target.closest('a.btn')){count.textContent=++n;}});
+document.getElementById('q').addEventListener('input',function(e){
+ var v=e.target.value.toLowerCase().trim();
+ if(!v){render(defaults());return;}
+ var hits=CATALOG.filter(function(p){return((p.name||'')+' '+(p.category||'')+' '+(p.platform||'')).toLowerCase().indexOf(v)>=0;}).slice(0,12);
+ if(hits.length)render(hits);else grid.innerHTML='<p style="color:#9fb2d9;font-size:13px;grid-column:1/-1">No matches here — browse the full store for 6,500+ SKUs.</p>';
+});
+})();
+</script>
+</body>
+</html>

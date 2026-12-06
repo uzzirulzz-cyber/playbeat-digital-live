@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#030a1f" />
+    <title>Playbeat Digital — ElectronicFirst Worldwide Storefront</title>
+    <meta
+      name="description"
+      content="Playbeat Digital — ElectronicFirst Worldwide digital keys, game passes, gift cards, and software with Rapid Gateway PKR, PayPal USD, and Manual checkout."
+    />
+    <meta property="og:title" content="Playbeat Digital — ElectronicFirst Worldwide Storefront" />
+    <meta
+      property="og:description"
+      content="Genuine ElectronicFirst Worldwide digital keys with instant delivery, Rapid Gateway PKR, PayPal International, and Manual checkout."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Google Analytics 4 (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-J3DJM463ZH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'G-J3DJM463ZH');
+      // SPA route tracking: fire page_view on every client-side navigation
+      (function () {
+        var lastPath = null;
+        function trackSpaPage() {
+          var path = window.location.pathname + window.location.search + window.location.hash;
+          if (path === lastPath) return;
+          lastPath = path;
+          gtag('event', 'page_view', {
+            page_title: document.title,
+            page_location: window.location.href,
+            page_path: window.location.pathname + window.location.search,
+          });
+        }
+        var origPush = history.pushState;
+        history.pushState = function () {
+          origPush.apply(this, arguments);
+          trackSpaPage();
+        };
+        var origReplace = history.replaceState;
+        history.replaceState = function () {
+          origReplace.apply(this, arguments);
+          trackSpaPage();
+        };
+        window.addEventListener('popstate', trackSpaPage);
+        window.addEventListener('hashchange', trackSpaPage);
+      })();
+    </script>
+    <!-- Google AdSense: site ownership verification + Auto Ads loader (ca-pub-9777611286139666) -->
+    <meta name="google-adsense-account" content="ca-pub-9777611286139666" />
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9777611286139666"
+      crossorigin="anonymous"
+    ></script>
+    <script type="module" crossorigin src="/assets/index-CB80RdSZ.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-n7cnFZQZ.css">
+  <!-- Playbeat marketing pixels -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2326310381542786');fbq('track','PageView');</script>
+<script>!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e};ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=r;ttq._t=ttq._t||{};ttq._t[e]=+new Date;ttq._o=ttq._o||{};ttq._o[e]=n||{};var s=d.createElement("script");s.type="text/javascript";s.async=!0;s.src=r+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(s,a)};ttq.load('DC3J0CBC77U6OQMIKJ80');ttq.page();}(window,document,'ttq');</script></head>
+  <body>
+    <div id="root"></div>
+  <div id="pb-auth-chip" style="position:fixed;right:18px;bottom:18px;z-index:2147483000;"><a id="pb-auth-chip-link" href="/login" style="display:inline-block;background:#101c3f;color:#ffffff;border:1px solid #2c3f77;border-radius:999px;padding:10px 18px;font:600 14px/1 Inter,system-ui,-apple-system,sans-serif;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,0.45);">Sign in</a></div>
+<script>
+(function () {
+  var link = document.getElementById("pb-auth-chip-link");
+  function escHtml(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function setNativeValue(el, value) {
+    var desc = Object.getOwnPropertyDescriptor(el, "value") || Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el), "value");
+    if (desc && desc.set) desc.set.call(el, value); else el.value = value;
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+  var SEL = '[aria-label="Playbeat Digital Secure Checkout"]';
+  function prefill(u) {
+    if (!u || !u.email) return;
+    var em = document.querySelector(SEL + ' input[type="email"]') || document.querySelector(SEL + ' input[autocomplete="email"]');
+    if (em && !em.value) setNativeValue(em, u.email);
+    var tel = document.querySelector(SEL + ' input[type="tel"]');
+    if (tel && !tel.value && u.phoneNumber) setNativeValue(tel, u.phoneNumber);
+  }
+  fetch("/api/auth/me").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    if (j && j.ok && j.user) {
+      var u = j.user;
+      window.PB_AUTH = { user: u };
+      if (link) {
+        link.textContent = u.displayName || u.email || u.phoneNumber || "Account";
+        link.setAttribute("href", "/account");
+      }
+      prefill(u);
+    }
+  }).catch(function () {});
+  function findPanel(modal) {
+    for (var i = 0; i < modal.children.length; i++) {
+      var cls = String(modal.children[i].className || "");
+      if (cls.indexOf("relative") >= 0 && cls.indexOf("z-10") >= 0) return modal.children[i];
+    }
+    return null;
+  }
+  function enhanceModal() {
+    var modal = document.querySelector(SEL);
+    if (!modal) return;
+    var u = window.PB_AUTH && window.PB_AUTH.user;
+    if (u) prefill(u);
+    var panel = findPanel(modal);
+    if (!panel) return;
+    if (panel.querySelector("#pb-checkout-auth-bar")) return;
+    var bar = document.createElement("div");
+    bar.id = "pb-checkout-auth-bar";
+    bar.style.cssText = "margin:10px 0 2px;padding:10px 14px;border-radius:10px;border:1px solid #2c3f77;background:#050d24;color:#c6cede;font:13px/1.5 Inter,system-ui,-apple-system,sans-serif;";
+    if (u) {
+      bar.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;"><span>Signed in as <b style="color:#ffffff">' + escHtml(u.displayName || u.email || u.phoneNumber || "account") + '</b> - your orders and keys are saved to this account.</span><a href="/account" style="color:#8fa8ff;text-decoration:none;white-space:nowrap;">Manage account</a></div>';
+    } else {
+      bar.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;"><span>Create an account so your orders and license keys stay in one place.</span><a href="/login?next=%2F" style="background:#7f9bff;color:#030a1f;border-radius:8px;padding:8px 14px;font-weight:600;text-decoration:none;white-space:nowrap;">Sign up / Sign in</a></div>';
+    }
+    var h2 = panel.querySelector("h2");
+    var p = panel.querySelector("p");
+    if (p && h2) p.insertAdjacentElement("afterend", bar);
+    else if (h2) h2.insertAdjacentElement("afterend", bar);
+    else panel.insertBefore(bar, panel.firstChild);
+  }
+  setInterval(enhanceModal, 800);
+})();
+</script></body>
+</html>

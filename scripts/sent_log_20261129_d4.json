@@ -1,0 +1,48 @@
+{
+ "date": "2026-11-29",
+ "dispatch": 4,
+ "sender": "sales@playbeat.digital",
+ "sentAtUtc": "06:49",
+ "results": [
+  {
+   "leadId": "PB-L-0018",
+   "to": "enquiries@londondoctorsclinic.co.uk",
+   "subject": "Patient enquiry routing across your clinics, open up to 14 hours a day",
+   "file": "2026-11-29_PB-L-0018_London-Doctors-Clinic_first-touch.md",
+   "status": "SENT",
+   "messageId": "<179593493176.4230.2490135265986974150@playbeat.digital>"
+  },
+  {
+   "leadId": "PB-L-0010",
+   "to": "info@skola.co.uk",
+   "subject": "One enrolment and course-delivery system across SKOLA's four programmes",
+   "file": "2026-11-29_PB-L-0010_SKOLA_first-touch.md",
+   "status": "SENT",
+   "messageId": "<179593493456.4230.7135382172007472251@playbeat.digital>"
+  },
+  {
+   "leadId": "PB-L-0051",
+   "to": "info@mfd-services.com",
+   "subject": "A gated client portal for your audit and consultancy engagements",
+   "file": "2026-11-29_PB-L-0051_MFD-Services_first-touch.md",
+   "status": "SENT",
+   "messageId": "<179593493834.4230.11541463069136435366@playbeat.digital>"
+  },
+  {
+   "leadId": "PB-L-0034",
+   "to": "home@dijones.com.au",
+   "subject": "Per-agent lead tracking across DJ Jones' sales, management and developments desks",
+   "file": "2026-11-29_PB-L-0034_DJ-Jones-Real-Estate_first-touch.md",
+   "status": "SENT",
+   "messageId": "<179593494214.4230.16042059788413337716@playbeat.digital>"
+  },
+  {
+   "leadId": "PB-L-0017",
+   "to": "enquiry@amaaudit.com",
+   "subject": "Publishing regulatory updates on amaaudit.com without waiting on developers",
+   "file": "2026-11-29_PB-L-0017_AMA-Global-Auditing_first-touch.md",
+   "status": "SENT",
+   "messageId": "<179593494594.4230.15117782617101227031@playbeat.digital>"
+  }
+ ]
+}

@@ -1,0 +1,326 @@
+[
+ {
+  "sent_at": "2026-11-29",
+  "lead_id": "PB-L-0001",
+  "recipient": "info.dubai@barnes-international.com",
+  "kind": "Sent log — 2026-11-29 (first dispatch)",
+  "result": "SENT",
+  "message_id": "<179591484267.1613.11965074527124618950@playbeat.digital>",
+  "summary": null
+ },
+ {
+  "sent_at": "2026-11-29",
+  "lead_id": "PB-L-0032",
+  "recipient": "info@fundedtradingplus.com",
+  "kind": "Sent log — 2026-11-29 (first dispatch)",
+  "result": "SENT",
+  "message_id": "<179591484546.1613.8156521826959446045@playbeat.digital>",
+  "summary": null
+ },
+ {
+  "sent_at": "2026-11-29",
+  "lead_id": "PB-L-0005",
+  "recipient": "info@providentestate.com",
+  "kind": "Sent log — 2026-11-29 (first dispatch)",
+  "result": "SENT",
+  "message_id": "<179591484924.1613.9431229999500319169@playbeat.digital>",
+  "summary": null
+ },
+ {
+  "sent_at": "2026-11-29",
+  "lead_id": "PB-L-0012",
+  "recipient": "support@digitalnexa.com",
+  "kind": "Sent log — 2026-11-29 (first dispatch)",
+  "result": "SENT",
+  "message_id": "<179591485301.1613.8928745344528688610@playbeat.digital>",
+  "summary": null
+ },
+ {
+  "sent_at": "2026-11-29",
+  "lead_id": "PB-L-0009",
+  "recipient": "info@discoverysummer.com",
+  "kind": "Sent log — 2026-11-29 (first dispatch)",
+  "result": "SENT",
+  "message_id": "<179591485679.1613.16573062875341201082@playbeat.digital>",
+  "summary": null
+ },
+ {
+  "sent_at": "2026-11-29",
+  "lead_id": "PB-L-0023",
+  "recipient": "leads@leadsdubai.com",
+  "kind": "Sent log — 2026-11-29 (first dispatch)",
+  "result": "SENT",
+  "message_id": "<179591486057.1613.4870931349445235840@playbeat.digital>",
+  "summary": null
+ },
+ {
+  "sent_at": "2026-11-29",
+  "lead_id": "PB-L-0033",
+  "recipient": "info@ibt.global",
+  "kind": "Sent log — 2026-11-29 (first dispatch)",
+  "result": "SENT",
+  "message_id": "<179591486434.1613.4308493701575209300@playbeat.digital>",
+  "summary": null
+ },
+ {
+  "sent_at": "2026-11-29",
+  "lead_id": "PB-L-0001",
+  "recipient": "info.dubai@barnes-international.com",
+  "kind": "POST-MORTEM (added 2026-11-29, ~1h after send) — ALL 7 BOUNCED, 0 DELIVERED",
+  "result": "BOUNCED",
+  "message_id": null,
+  "summary": "info.dubai@barnes-international.com — postmaster@barnes-international.com — 550 5.7.509 Access denied — sending domain playbeat.digital does not pass DMARC verification"
+ },
+ {
+  "sent_at": "2026-11-29",
+  "lead_id": "PB-L-0032",
+  "recipient": "info@fundedtradingplus.com",
+  "kind": "POST-MORTEM (added 2026-11-29, ~1h after send) — ALL 7 BOUNCED, 0 DELIVERED",
+  "result": "BOUNCED",
+  "message_id": null,
+  "summary": "info@fundedtradingplus.com — DSN (bounces.jellyfish.systems) — 550 5.7.26 Unauthenticated email from playbeat.digital not accepted due to domain's DMARC policy"
+ },
+ {
+  "sent_at": "2026-11-29",
+  "lead_id": "PB-L-0005",
+  "recipient": "info@providentestate.com",
+  "kind": "POST-MORTEM (added 2026-11-29, ~1h after send) — ALL 7 BOUNCED, 0 DELIVERED",
+  "result": "BOUNCED",
+  "message_id": null,
+  "summary": "info@providentestate.com — DSN — 550 5.7.26 (same)"
+ },
+ {
+  "sent_at": "2026-11-29",
+  "lead_id": "PB-L-0012",
+  "recipient": "support@digitalnexa.com",
+  "kind": "POST-MORTEM (added 2026-11-29, ~1h after send) — ALL 7 BOUNCED, 0 DELIVERED",
+  "result": "BOUNCED",
+  "message_id": null,
+  "summary": "support@digitalnexa.com — DSN — 550 5.7.26 (same)"
+ },
+ {
+  "sent_at": "2026-11-29",
+  "lead_id": "PB-L-0009",
+  "recipient": "info@discoverysummer.com",
+  "kind": "POST-MORTEM (added 2026-11-29, ~1h after send) — ALL 7 BOUNCED, 0 DELIVERED",
+  "result": "BOUNCED",
+  "message_id": null,
+  "summary": "info@discoverysummer.com — DSN — 550 5.7.26 (same)"
+ },
+ {
+  "sent_at": "2026-11-29",
+  "lead_id": "PB-L-0023",
+  "recipient": "leads@leadsdubai.com",
+  "kind": "POST-MORTEM (added 2026-11-29, ~1h after send) — ALL 7 BOUNCED, 0 DELIVERED",
+  "result": "BOUNCED",
+  "message_id": null,
+  "summary": "leads@leadsdubai.com — DSN — 550 5.7.26 (same)"
+ },
+ {
+  "sent_at": "2026-11-29",
+  "lead_id": "PB-L-0033",
+  "recipient": "info@ibt.global",
+  "kind": "POST-MORTEM (added 2026-11-29, ~1h after send) — ALL 7 BOUNCED, 0 DELIVERED",
+  "result": "BOUNCED",
+  "message_id": null,
+  "summary": "info@ibt.global — postmaster@ibt.global (×2 notices) — 550 5.7.509 Access denied — playbeat.digital does not pass DMARC verification"
+ },
+ {
+  "sent_at": "2026-11-29",
+  "lead_id": "PB-L-0001",
+  "recipient": "info.dubai@barnes-international.com",
+  "kind": "DISPATCH 2 — 2026-11-29, post-DNS-fix re-send of the same 7 drafts",
+  "result": "SENT",
+  "message_id": "<179592873616.2843.8847757063524578620@playbeat.digital>",
+  "summary": null
+ },
+ {
+  "sent_at": "2026-11-29",
+  "lead_id": "PB-L-0032",
+  "recipient": "info@fundedtradingplus.com",
+  "kind": "DISPATCH 2 — 2026-11-29, post-DNS-fix re-send of the same 7 drafts",
+  "result": "SENT",
+  "message_id": "<179592873894.2843.14073377736418198850@playbeat.digital>",
+  "summary": null
+ },
+ {
+  "sent_at": "2026-11-29",
+  "lead_id": "PB-L-0005",
+  "recipient": "info@providentestate.com",
+  "kind": "DISPATCH 2 — 2026-11-29, post-DNS-fix re-send of the same 7 drafts",
+  "result": "SENT",
+  "message_id": "<179592874272.2843.11763067565230580781@playbeat.digital>",
+  "summary": null
+ },
+ {
+  "sent_at": "2026-11-29",
+  "lead_id": "PB-L-0012",
+  "recipient": "support@digitalnexa.com",
+  "kind": "DISPATCH 2 — 2026-11-29, post-DNS-fix re-send of the same 7 drafts",
+  "result": "SENT",
+  "message_id": "<179592874649.2843.914659023089783446@playbeat.digital>",
+  "summary": null
+ },
+ {
+  "sent_at": "2026-11-29",
+  "lead_id": "PB-L-0009",
+  "recipient": "info@discoverysummer.com",
+  "kind": "DISPATCH 2 — 2026-11-29, post-DNS-fix re-send of the same 7 drafts",
+  "result": "SENT",
+  "message_id": "<179592875026.2843.6073524034385061731@playbeat.digital>",
+  "summary": null
+ },
+ {
+  "sent_at": "2026-11-29",
+  "lead_id": "PB-L-0023",
+  "recipient": "leads@leadsdubai.com",
+  "kind": "DISPATCH 2 — 2026-11-29, post-DNS-fix re-send of the same 7 drafts",
+  "result": "SENT",
+  "message_id": "<179592875409.2843.969600651250109117@playbeat.digital>",
+  "summary": null
+ },
+ {
+  "sent_at": "2026-11-29",
+  "lead_id": "PB-L-0033",
+  "recipient": "info@ibt.global",
+  "kind": "DISPATCH 2 — 2026-11-29, post-DNS-fix re-send of the same 7 drafts",
+  "result": "SENT",
+  "message_id": "<179592875787.2843.5239803627347487480@playbeat.digital>",
+  "summary": null
+ },
+ {
+  "sent_at": "2026-11-29",
+  "lead_id": "PB-L-0047",
+  "recipient": "jason@cfemarketingservices.com",
+  "kind": "DISPATCH 3 — 2026-11-29 ~05:3x UTC: 4 NEW first-touch drafts (widening the funnel)",
+  "result": "SENT",
+  "message_id": "<179592943105.3375.11771914685545118191@playbeat.digital>",
+  "summary": null
+ },
+ {
+  "sent_at": "2026-11-29",
+  "lead_id": "PB-L-0048",
+  "recipient": "aaron@aaronauxier.com",
+  "kind": "DISPATCH 3 — 2026-11-29 ~05:3x UTC: 4 NEW first-touch drafts (widening the funnel)",
+  "result": "SENT",
+  "message_id": "<179592943386.3375.15002732575070520695@playbeat.digital>",
+  "summary": null
+ },
+ {
+  "sent_at": "2026-11-29",
+  "lead_id": "PB-L-0049",
+  "recipient": "manchester@devsdata.com",
+  "kind": "DISPATCH 3 — 2026-11-29 ~05:3x UTC: 4 NEW first-touch drafts (widening the funnel)",
+  "result": "SENT",
+  "message_id": "<179592943767.3375.2817712786169763930@playbeat.digital>",
+  "summary": null
+ },
+ {
+  "sent_at": "2026-11-29",
+  "lead_id": "PB-L-0022",
+  "recipient": "info@ren-properties.com",
+  "kind": "DISPATCH 3 — 2026-11-29 ~05:3x UTC: 4 NEW first-touch drafts (widening the funnel)",
+  "result": "SENT",
+  "message_id": "<179592944147.3375.4559061398733037170@playbeat.digital>",
+  "summary": null
+ },
+ {
+  "sent_at": "2026-11-29",
+  "lead_id": "PB-L-0018",
+  "recipient": "enquiries@londondoctorsclinic.co.uk",
+  "kind": "DISPATCH 4 — 2026-11-29 ~06:49 UTC: 5 first-touch drafts, all recipients verified-published emails",
+  "result": "SENT",
+  "message_id": "<179593493176.4230.2490135265986974150@playbeat.digital>",
+  "summary": null
+ },
+ {
+  "sent_at": "2026-11-29",
+  "lead_id": "PB-L-0010",
+  "recipient": "info@skola.co.uk",
+  "kind": "DISPATCH 4 — 2026-11-29 ~06:49 UTC: 5 first-touch drafts, all recipients verified-published emails",
+  "result": "SENT",
+  "message_id": "<179593493456.4230.7135382172007472251@playbeat.digital>",
+  "summary": null
+ },
+ {
+  "sent_at": "2026-11-29",
+  "lead_id": "PB-L-0051",
+  "recipient": "info@mfd-services.com",
+  "kind": "DISPATCH 4 — 2026-11-29 ~06:49 UTC: 5 first-touch drafts, all recipients verified-published emails",
+  "result": "SENT",
+  "message_id": "<179593493834.4230.11541463069136435366@playbeat.digital>",
+  "summary": null
+ },
+ {
+  "sent_at": "2026-11-29",
+  "lead_id": "PB-L-0034",
+  "recipient": "home@dijones.com.au",
+  "kind": "DISPATCH 4 — 2026-11-29 ~06:49 UTC: 5 first-touch drafts, all recipients verified-published emails",
+  "result": "SENT",
+  "message_id": "<179593494214.4230.16042059788413337716@playbeat.digital>",
+  "summary": null
+ },
+ {
+  "sent_at": "2026-11-29",
+  "lead_id": "PB-L-0017",
+  "recipient": "enquiry@amaaudit.com",
+  "kind": "DISPATCH 4 — 2026-11-29 ~06:49 UTC: 5 first-touch drafts, all recipients verified-published emails",
+  "result": "SENT",
+  "message_id": "<179593494594.4230.15117782617101227031@playbeat.digital>",
+  "summary": null
+ },
+ {
+  "sent_at": "2026-11-29",
+  "lead_id": "PB-L-0051",
+  "recipient": "ehsan@finsoulnetwork.com",
+  "kind": "REPLY 1 / QUOTATION — PB-L-0051 MFD Services — 2026-11-29 ~07:02 UTC",
+  "result": "SENT",
+  "message_id": "<179593571915.4818.2057030584252152193@playbeat.digital>",
+  "summary": null
+ },
+ {
+  "sent_at": "2026-11-30",
+  "lead_id": "PB-L-0051",
+  "recipient": "ehsan@finsoulnetwork.com",
+  "kind": "FOLLOW-UP 1 — PB-L-0051 MFD Services (Ehsan) — quotation nudge — 2026-11-30 ~10:44 UTC",
+  "result": "SENT",
+  "message_id": "<179603546326.1457.17949859870306080112@playbeat.digital>",
+  "summary": "Quotation nudge: Package A $6,400 ref PB-20261129-001 + Package B $3,100 ref PB-20261129-002; 15-min walkthrough offer; white-label/retainer scoping; ask re onboarding"
+ },
+ {
+  "sent_at": "2026-12-01",
+  "lead_id": "PB-L-0059",
+  "recipient": "info@summerboardingcourses.co.uk",
+  "kind": "DISPATCH 5 — owner-approved first-touch batch — 2026-12-01 ~17:15 UTC",
+  "result": "SENT",
+  "message_id": "<179605893823.4156.7726906464167533211@playbeat.digital>",
+  "summary": null
+ },
+ {
+  "sent_at": "2026-12-01",
+  "lead_id": "PB-L-0072",
+  "recipient": "info@matrix.edu.au",
+  "kind": "DISPATCH 5 — owner-approved first-touch batch — 2026-12-01 ~17:15 UTC",
+  "result": "SENT",
+  "message_id": "<179605894102.4156.10847679598105602185@playbeat.digital>",
+  "summary": null
+ },
+ {
+  "sent_at": "2026-12-01",
+  "lead_id": "PB-L-0073",
+  "recipient": "marketing@protraining.net",
+  "kind": "DISPATCH 5 — owner-approved first-touch batch — 2026-12-01 ~17:15 UTC",
+  "result": "SENT",
+  "message_id": "<179605894481.4156.2414432097304733481@playbeat.digital>",
+  "summary": null
+ },
+ {
+  "sent_at": "2026-12-01",
+  "lead_id": "PB-L-0074",
+  "recipient": "info@fire-saudi.com",
+  "kind": "DISPATCH 5 — owner-approved first-touch batch — 2026-12-01 ~17:15 UTC",
+  "result": "SENT",
+  "message_id": "<179605894897.4156.12391936549103701267@playbeat.digital>",
+  "summary": null
+ }
+]

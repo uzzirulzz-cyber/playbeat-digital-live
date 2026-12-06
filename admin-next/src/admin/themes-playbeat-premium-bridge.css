@@ -1,0 +1,390 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ============================================================
+   PLAYBEAT PREMIUM — ADAPTATION BRIDGE
+   ------------------------------------------------------------
+   The canonical token layer lives in themes-playbeat-premium.css
+   (copied VERBATIM from the theme package; do not edit). That file
+   speaks the `pa-*` contract of the original 14-theme kit, which
+   this codebase does not use. This bridge translates the same
+   premium visual language (navy / silver / blue+cyan / glass /
+   16px family) onto the REAL Tailwind-Admin template DOM:
+
+     · shadcn-style CSS variables from src/app/css/globals.css
+       (--background, --card, --primary, --border, --sidebar-* …)
+     · template components: Sidebar (tailwind-sidebar data-slots),
+       Header (sticky glass topbar), CardBox (.card), ui Card
+       ([data-slot="card"]), catalog tables ([data-slot="table"]),
+       dashboard KPI swiper (.mySwiper), primary Buttons.
+
+   SCOPING CONTRACT
+   ----------------
+   1. Main shell  → .pbadmin[data-pb-theme="playbeat-premium"]
+      (the (DashboardLayout) wrapper div). The Default theme and
+      its light/dark toggle are untouched: every rule below
+      requires the [data-pb-theme="playbeat-premium"] attribute.
+   2. Portal overlays → Radix portals dialogs/menus/Selects outside
+      the wrapper at document.body. The hook mirrors the theme onto
+      <html data-pb-theme="…"> so a clearly-marked PORTAL MIRROR
+      section can restyle those overlays with the same light
+      contract. /login never mounts the hook and never matches.
+
+   LIGHT CONTRACT
+   --------------
+   Premium is dark:false. The template's next-themes `.dark` class
+   may still sit on <html>; every dark: utility used by the shell
+   resolves through the variables re-declared below (--background,
+   --card, --dark, --sidebar-*, …), so premium always renders its
+   light contract while the Default theme's own toggle keeps
+   working exactly as before. This file is UNLAYERED, so it wins
+   over the template's layer(utilities) cascade without hacks;
+   !important is used only against inline styles (CardBox's 7px
+   radius, tailwind-sidebar's inline active-item colors) and as
+   belt-and-braces on the navy sidebar surfaces.
+   ============================================================ */
+
+/* ------------------------------------------------------------------
+   1. TOKEN OVERRIDES — scoped re-declaration of the template's
+      design tokens (approach a). Mirrors the premium token contract.
+   ------------------------------------------------------------------ */
+.pbadmin[data-pb-theme="playbeat-premium"] {
+  /* canvas — cool silver with navy/cyan ambient light */
+  --background: #edf1f8;
+  --foreground: #16203a;
+
+  /* surfaces */
+  --card: #ffffff;
+  --card-foreground: #16203a;
+  --popover: #ffffff;
+  --popover-foreground: #16203a;
+  --muted: #f3f6fb;
+  --muted-foreground: #64748b;
+  --accent: rgba(37, 99, 235, 0.08);
+  --accent-foreground: #2563eb;
+
+  /* accent — PlayBeat blue with cyan light */
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #0891b2;
+  --secondary-foreground: #ffffff;
+  --ring: rgba(37, 99, 235, 0.22);
+  --destructive: #e11d48;
+  --destructive-foreground: #ffffff;
+
+  /* hairlines */
+  --border: #e3e8f2;
+  --input: #dbe3f0;
+
+  /* chart aliases (hand-written SVG charts use var(--color-*)) */
+  --chart-1: #2563eb;
+  --chart-2: #0891b2;
+  --chart-3: #059669;
+  --chart-4: #d97706;
+  --chart-5: #e11d48;
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-border: var(--border);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  /* template custom colors (light contract — "dark" surfaces go white) */
+  --info: #0891b2;
+  --success: #059669;
+  --warning: #d97706;
+  --error: #e11d48;
+  --white: #ffffff;
+  --dark: #ffffff;
+  --bodytext: #44506b;
+
+  /* light variants — recomputed from the premium primaries */
+  --lightprimary: color-mix(in oklab, var(--primary) 10%, transparent);
+  --lightsecondary: color-mix(in oklab, var(--secondary) 12%, transparent);
+  --lightsuccess: color-mix(in oklab, var(--success) 12%, transparent);
+  --lightwarning: color-mix(in oklab, var(--warning) 12%, transparent);
+  --lighterror: color-mix(in oklab, var(--error) 10%, transparent);
+  --lightinfo: color-mix(in oklab, var(--info) 12%, transparent);
+
+  /* emphasis variants */
+  --primary-emphasis: color-mix(in oklab, var(--primary) 82%, black);
+  --secondary-emphasis: color-mix(in oklab, var(--secondary) 82%, black);
+  --success-emphasis: color-mix(in oklab, var(--success) 82%, black);
+  --warning-emphasis: color-mix(in oklab, var(--warning) 82%, black);
+  --error-emphasis: color-mix(in oklab, var(--error) 82%, black);
+  --info-emphasis: color-mix(in oklab, var(--info) 82%, black);
+
+  /* radius family — 14-18px card contract (sm/md/lg already set by the
+     verbatim token layer: 8/12/16px); xl rounds raw ui Cards to 16px */
+  --radius-xl: 16px;
+
+  /* premium elevation + chrome (same values as the canonical layer) */
+  --pa-line: #e3e8f2;
+  --pa-glow: 0 0 24px -6px rgba(34, 211, 238, 0.50);
+  --pb-topbar-bg: rgba(255, 255, 255, 0.78);
+  --pb-glass-border: rgba(227, 232, 242, 0.9);
+  --pb-card-shadow: 0 1px 2px rgba(16, 32, 68, 0.04), 0 10px 28px -14px rgba(16, 32, 68, 0.14);
+  --pb-card-shadow-hover: 0 2px 5px rgba(16, 32, 68, 0.06), 0 18px 42px -16px rgba(16, 32, 68, 0.22);
+  --pb-wash-row: rgba(37, 99, 235, 0.045);
+  --pb-navy-side: linear-gradient(180deg, #10203f 0%, #0a1630 55%, #081226 100%);
+
+  /* typography — Inter-first (the @import above loads Inter) */
+  font-family: 'Inter', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* ink — the wrapper must carry the light contract's text colour itself:
+     under html.dark the body inherits white ink, and bare text nodes inside
+     the shell would otherwise inherit it */
+  color: var(--foreground);
+}
+
+/* canvas ambient light on the content area (mirrors --pa-canvas-fx) */
+.pbadmin[data-pb-theme="playbeat-premium"] .body-wrapper {
+  background:
+    radial-gradient(48% 36% at 6% -4%, rgba(37, 99, 235, 0.07) 0%, transparent 60%),
+    radial-gradient(42% 32% at 97% -2%, rgba(34, 211, 238, 0.06) 0%, transparent 58%),
+    var(--background);
+}
+
+/* ------------------------------------------------------------------
+   2. SIDEBAR — deep midnight navy chrome. With collapsible='none' the
+      tailwind-sidebar package renders ONE panel element
+      div[data-slot="sidebar"] (bg-sidebar + inline color/width) both
+      on desktop and inside the mobile drawer's portal.
+   ------------------------------------------------------------------ */
+.pbadmin[data-pb-theme="playbeat-premium"] [data-slot="sidebar"],
+[data-pb-theme="playbeat-premium"] [role="dialog"] [data-slot="sidebar"] {
+  /* literal gradient: the portal drawer sits outside the wrapper scope, so
+     wrapper-scoped custom properties are not visible here */
+  background: linear-gradient(180deg, #10203f 0%, #0a1630 55%, #081226 100%) !important;
+  border-color: rgba(8, 18, 38, 0.9);
+  box-shadow: 10px 0 34px -20px rgba(8, 18, 38, 0.55);
+  color: #a9b8e0 !important; /* beats tailwind-sidebar's inline color:#2b2b2b */
+
+  /* navy-scoped tokens for everything inside the rail */
+  --sidebar-foreground: #a9b8e0;
+  --sidebar-txtclr: #a9b8e0;
+  --sidebar-primary: #5b8dff;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgba(148, 184, 255, 0.10);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.10);
+  --sidebar-ring: rgba(34, 211, 238, 0.35);
+  --primary: #5b8dff;
+  --primary-foreground: #ffffff;
+  --lightprimary: rgba(91, 141, 255, 0.16);
+  --color-border: #3d4f78; /* simplebar thumb inside the rail */
+}
+
+/* active nav item — cyan-edged gradient pill with glow
+   (mirrors .pa-nav-item--active; !important beats the inline
+   background-color tailwind-sidebar paints on the selected item) */
+.pbadmin[data-pb-theme="playbeat-premium"] [data-slot="sidebar-menu-button"][data-active="true"],
+.pbadmin[data-pb-theme="playbeat-premium"] [data-slot="sidebar-menu-button"][data-active="true"] > div,
+[data-pb-theme="playbeat-premium"] [role="dialog"] [data-slot="sidebar-menu-button"][data-active="true"],
+[data-pb-theme="playbeat-premium"] [role="dialog"] [data-slot="sidebar-menu-button"][data-active="true"] > div {
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.20) 0%, rgba(37, 99, 235, 0.14) 100%) !important;
+  color: #ffffff !important;
+  box-shadow:
+    inset 3px 0 0 #22d3ee,
+    0 0 18px -6px rgba(34, 211, 238, 0.55);
+  border-radius: 10px;
+}
+
+/* nav item transitions (motion-safe only) */
+@media (prefers-reduced-motion: no-preference) {
+  .pbadmin[data-pb-theme="playbeat-premium"] [data-slot="sidebar-menu-button"],
+  [data-pb-theme="playbeat-premium"] [role="dialog"] [data-slot="sidebar-menu-button"] {
+    transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  }
+}
+
+/* section headings — pale blue caps (mirrors the tracking-wider rule) */
+.pbadmin[data-pb-theme="playbeat-premium"] [data-slot="sidebar"] .hide-menu,
+[data-pb-theme="playbeat-premium"] [role="dialog"] [data-slot="sidebar"] .hide-menu {
+  color: rgba(148, 184, 255, 0.55);
+  letter-spacing: 0.12em;
+}
+
+/* wordmark on navy — FullLogo uses text-foreground (navy ink) */
+.pbadmin[data-pb-theme="playbeat-premium"] [data-slot="sidebar"] .text-foreground,
+[data-pb-theme="playbeat-premium"] [role="dialog"] [data-slot="sidebar"] .text-foreground {
+  color: #ffffff;
+}
+
+/* ------------------------------------------------------------------
+   3. TOPBAR — floating glass bar while sticky (mirrors .pa-topbar +
+      --pa-topbar-bg 78% white + 14px blur). The non-sticky header is
+      transparent in the template; that behaviour is preserved.
+   ------------------------------------------------------------------ */
+.pbadmin[data-pb-theme="playbeat-premium"] header.bg-background {
+  background-color: var(--pb-topbar-bg);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 8px 26px -16px rgba(16, 32, 68, 0.25);
+  border-bottom: 1px solid var(--pb-glass-border);
+}
+
+/* neutralise dark:bg-dark on the nav row — the glass bar above shows */
+.pbadmin[data-pb-theme="playbeat-premium"] header nav {
+  background-color: transparent;
+}
+
+/* ------------------------------------------------------------------
+   4. CARDS — 16px radius family + soft layered shadows
+      (mirrors .pa-card / --pa-card-shadow). CardBox paints an inline
+      7px radius, hence the !important.
+   ------------------------------------------------------------------ */
+.pbadmin[data-pb-theme="playbeat-premium"] .card,
+.pbadmin[data-pb-theme="playbeat-premium"] [data-slot="card"] {
+  border-radius: 16px !important;
+  border-color: var(--pa-line);
+  box-shadow: var(--pb-card-shadow);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pbadmin[data-pb-theme="playbeat-premium"] .card,
+  .pbadmin[data-pb-theme="playbeat-premium"] [data-slot="card"] {
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  /* hover elevation on interactive shells only: KPI swiper cards and
+     cards that host a data table (mirrors .pa-card--hover) */
+  .pbadmin[data-pb-theme="playbeat-premium"] .mySwiper .card:hover,
+  .pbadmin[data-pb-theme="playbeat-premium"] .card:has([data-slot="table"]):hover {
+    transform: translateY(-2px);
+    box-shadow: var(--pb-card-shadow-hover);
+  }
+}
+
+/* KPI cards — accent rail: glowing cyan→blue spine (mirrors .pa-kpi::after) */
+.pbadmin[data-pb-theme="playbeat-premium"] .mySwiper .card {
+  position: relative;
+  overflow: hidden;
+}
+.pbadmin[data-pb-theme="playbeat-premium"] .mySwiper .card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: linear-gradient(180deg, #22d3ee 0%, #2563eb 100%);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.55);
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------
+   5. TABLES — cool silver header band + washed row lines/hover
+      (mirrors .pa-table thead th / --rm-row-line / --wash-row)
+   ------------------------------------------------------------------ */
+.pbadmin[data-pb-theme="playbeat-premium"] [data-slot="table"] thead th {
+  background: #f5f7fc;
+  border-bottom: 1px solid var(--pa-line);
+}
+.pbadmin[data-pb-theme="playbeat-premium"] [data-slot="table-row"] {
+  border-color: #e9edf6;
+}
+@media (hover: hover) {
+  .pbadmin[data-pb-theme="playbeat-premium"] [data-slot="table-row"]:hover {
+    background: var(--pb-wash-row);
+  }
+}
+
+/* ------------------------------------------------------------------
+   6. PRIMARY BUTTONS — blue→cyan-ish gradient with hover lift
+      (mirrors .pa-btn-gold). The gradient is built from the scoped
+      --primary so it stays coherent inside the navy sidebar rail.
+   ------------------------------------------------------------------ */
+.pbadmin[data-pb-theme="playbeat-premium"] button.bg-primary,
+.pbadmin[data-pb-theme="playbeat-premium"] a.bg-primary {
+  background-image: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--primary) 88%, white) 0%,
+    var(--primary) 55%,
+    color-mix(in oklab, var(--primary) 78%, black) 100%
+  );
+  box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.55);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pbadmin[data-pb-theme="playbeat-premium"] button.bg-primary:hover,
+  .pbadmin[data-pb-theme="playbeat-premium"] a.bg-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px -8px rgba(37, 99, 235, 0.60);
+    filter: brightness(1.04);
+  }
+}
+
+/* ------------------------------------------------------------------
+   7. PORTAL MIRROR — Radix portals (dialogs, sheets, dropdown menus,
+      select lists, popovers) mount outside .pbadmin at document.body.
+      The hook mirrors data-pb-theme onto <html>, letting this section
+      apply the SAME light contract to overlays. /login is unaffected:
+      the attribute only exists while the dashboard hook is mounted.
+   ------------------------------------------------------------------ */
+[data-pb-theme="playbeat-premium"] :is([role="dialog"], [role="menu"], [role="listbox"], [data-radix-popper-content-wrapper]) {
+  --background: #ffffff;
+  --foreground: #16203a;
+  --card: #ffffff;
+  --card-foreground: #16203a;
+  --popover: #ffffff;
+  --popover-foreground: #16203a;
+  --muted: #f3f6fb;
+  --muted-foreground: #64748b;
+  --accent: rgba(37, 99, 235, 0.08);
+  --accent-foreground: #2563eb;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #0891b2;
+  --secondary-foreground: #ffffff;
+  --border: #e3e8f2;
+  --input: #dbe3f0;
+  --ring: rgba(37, 99, 235, 0.22);
+  --info: #0891b2;
+  --success: #059669;
+  --warning: #d97706;
+  --error: #e11d48;
+  --white: #ffffff;
+  --dark: #ffffff;
+  --lightprimary: color-mix(in oklab, var(--primary) 10%, transparent);
+  --lightsecondary: color-mix(in oklab, var(--secondary) 12%, transparent);
+  --lightsuccess: color-mix(in oklab, var(--success) 12%, transparent);
+  --lightwarning: color-mix(in oklab, var(--warning) 12%, transparent);
+  --lighterror: color-mix(in oklab, var(--error) 10%, transparent);
+  --lightinfo: color-mix(in oklab, var(--info) 12%, transparent);
+  --primary-emphasis: color-mix(in oklab, var(--primary) 82%, black);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 16px;
+  color-scheme: light;
+  font-family: 'Inter', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--foreground); /* overlays inherit body's dark-mode white ink otherwise */
+}
+
+/* dialogs & the mobile-drawer sheet shell — white surfaces, navy rail inside */
+[data-pb-theme="playbeat-premium"] [role="dialog"] {
+  background-color: #ffffff; /* beats bg-white / dark:bg-dark / dark:bg-neutral-950 */
+  color: #16203a;
+  border-color: var(--border);
+}
+
+/* primary buttons inside overlays keep the gradient */
+[data-pb-theme="playbeat-premium"] [role="dialog"] button.bg-primary,
+[data-pb-theme="playbeat-premium"] [data-radix-popper-content-wrapper] button.bg-primary {
+  background-image: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--primary) 88%, white) 0%,
+    var(--primary) 55%,
+    color-mix(in oklab, var(--primary) 78%, black) 100%
+  );
+  box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.55);
+}
+
+/* ------------------------------------------------------------------
+   8. Reduced motion is respected: every transition/transform this
+      bridge adds sits inside @media (prefers-reduced-motion:
+      no-preference) guards above. Focus-visible rings come from the
+      template's outline-ring utilities and stay visible — the scoped
+      --ring is a soft premium blue.
+   ------------------------------------------------------------------ */

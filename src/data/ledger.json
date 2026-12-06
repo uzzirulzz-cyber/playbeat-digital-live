@@ -1,0 +1,35 @@
+{
+ "generatedAt": "2026-11-30T11:02:51Z",
+ "source": "download/usdt-invoice-ledger.json",
+ "wallet": "TGTiqyvzVeJ2epbcugsY5o2YdbAX6k4M59",
+ "contract": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+ "network": "TRON / TRC-20",
+ "minConfirmations": 15,
+ "explorer": "https://tronscan.org/#/address/TGTiqyvzVeJ2epbcugsY5o2YdbAX6k4M59",
+ "invoices": [
+  {
+   "reference": "PB-20261129-001",
+   "leadId": "PB-L-0051",
+   "company": "MFD Solution Services",
+   "sku": "PB-SVC-BW-PORTAL",
+   "tier": "Enterprise",
+   "amountUsd": 6400.0,
+   "issuedAt": "2026-11-29",
+   "status": "offered",
+   "sentTo": "ehsan@finsoulnetwork.com",
+   "quotationMessageId": "<179593571915.4818.2057030584252152193@playbeat.digital>"
+  },
+  {
+   "reference": "PB-20261129-002",
+   "leadId": "PB-L-0051",
+   "company": "MFD Solution Services",
+   "sku": "PB-SVC-BW-CMS",
+   "tier": "Professional",
+   "amountUsd": 3100.0,
+   "issuedAt": "2026-11-29",
+   "status": "offered",
+   "sentTo": "ehsan@finsoulnetwork.com",
+   "quotationMessageId": "<179593571915.4818.2057030584252152193@playbeat.digital>"
+  }
+ ]
+}

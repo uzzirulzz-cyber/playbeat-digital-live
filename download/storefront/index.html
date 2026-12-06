@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlayBeat Digital — Product Storefront</title>
+<meta name="description" content="PlayBeat Digital B2B product storefront: business websites, e-commerce, CRM, lead generation, real estate, education, fintech dashboards, admin systems, automation, custom development and white-label platform licences. Quotation-based ordering with USDT TRC-20 settlement per invoice.">
+<style>
+:root{
+  --bg:#0b1020; --bg2:#0d1226; --surface:#121a30; --surface2:#16203a;
+  --border:rgba(148,163,199,.16); --border2:rgba(148,163,199,.30);
+  --text:#e8ecf8; --muted:#94a0be; --accent:#6d5ef2; --accent2:#2dd4bf;
+  --gold:#f0b429; --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+  line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+nav{position:sticky;top:0;z-index:50;background:rgba(11,16,32,.86);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border)}
+.nrow{display:flex;align-items:center;gap:14px;padding:12px 0}
+.brand{display:flex;align-items:baseline;gap:9px;font-weight:800;letter-spacing:.2px;white-space:nowrap}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));align-self:center}
+.brand small{color:var(--muted);font-weight:600}
+.nspacer{flex:1}
+.nsearch{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:10px;
+  padding:8px 12px;min-width:210px;font-size:.9rem;outline:none}
+.nsearch:focus{border-color:var(--accent)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 12px;scrollbar-width:thin}
+.chip{border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:5px 12px;font-size:.82rem;white-space:nowrap}
+.chip:hover{color:var(--text);border-color:var(--border2)}
+
+.hero{padding:64px 0 34px}
+.hero h1{font-size:2.35rem;line-height:1.15;margin:0 0 14px;max-width:820px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:var(--muted);max-width:760px;margin:0 0 22px;font-size:1.04rem}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:7px 14px;font-size:.86rem;color:var(--muted)}
+.stat b{color:var(--text)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:10px;
+  padding:9px 16px;font-size:.9rem;font-weight:600;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn.accent{background:linear-gradient(135deg,var(--accent),#8b5cf6);color:#fff}
+.btn.accent:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;border-color:var(--border2);color:var(--text)}
+.btn.ghost:hover{border-color:var(--accent)}
+.btn.link{background:transparent;border-color:transparent;color:var(--muted);padding:9px 8px}
+.btn.link:hover{color:var(--accent2)}
+
+.how{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:26px;margin:26px 0 8px}
+.how h2{margin:0 0 6px;font-size:1.25rem}
+.how p.note{color:var(--muted);margin:0 0 18px;font-size:.92rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.step{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.step .n{display:inline-flex;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:700;font-size:.85rem;margin-bottom:9px}
+.step h3{margin:0 0 6px;font-size:.98rem}
+.step p{margin:0;color:var(--muted);font-size:.87rem}
+.rails{margin-top:16px;color:var(--muted);font-size:.86rem;border-top:1px dashed var(--border);padding-top:13px}
+.rails code{color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:1px 7px;font-size:.82rem}
+
+main{padding:10px 0 40px}
+.catsec{margin-top:42px}
+.shead{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:18px}
+.shead h2{margin:0;font-size:1.3rem}
+.count{color:var(--muted);font-size:.85rem;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:3px 11px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;
+  display:flex;flex-direction:column;gap:9px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.ctop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tier{border-radius:999px;padding:2px 10px;font-size:.72rem;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+.t-basic{color:#7dd3fc;border:1px solid rgba(125,211,252,.4)}
+.t-pro{color:#a5b4fc;border:1px solid rgba(165,180,252,.45)}
+.t-ent{color:var(--gold);border:1px solid rgba(240,180,41,.45)}
+.ccat{color:var(--muted);font-size:.78rem}
+.card h3{margin:0;font-size:1.06rem;line-height:1.3}
+.sku{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.76rem;color:var(--accent2);letter-spacing:.4px}
+.price{display:flex;align-items:baseline;gap:9px}
+.price strong{font-size:1.45rem}
+.price span{color:var(--muted);font-size:.78rem}
+.outcome{color:var(--muted);font-size:.88rem;margin:0}
+.feats{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.feats li{color:var(--text);font-size:.85rem;padding-left:16px;position:relative}
+.feats li::before{content:"›";position:absolute;left:0;color:var(--accent2);font-weight:700}
+.meta{color:var(--muted);font-size:.8rem}
+.actions{display:flex;gap:8px;align-items:center;margin-top:auto;flex-wrap:wrap}
+.actions .accent{padding:8px 13px;font-size:.85rem}
+.actions .ghost{padding:8px 13px;font-size:.85rem}
+
+footer{border-top:1px solid var(--border);margin-top:50px;padding:26px 0 40px;color:var(--muted);font-size:.88rem}
+footer .fcols{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between}
+footer a{color:var(--accent2)}
+.fnote{margin-top:14px;font-size:.8rem;color:#6f7a95}
+
+.modal{position:fixed;inset:0;z-index:100;display:none}
+.modal.open{display:block}
+.mback{position:absolute;inset:0;background:rgba(4,8,20,.72)}
+.mpanel{position:relative;max-width:780px;margin:46px auto;background:var(--bg2);border:1px solid var(--border2);
+  border-radius:18px;padding:26px 28px;max-height:calc(100vh - 92px);overflow-y:auto}
+.mclose{position:absolute;top:14px;right:16px;background:var(--surface);border:1px solid var(--border2);color:var(--text);
+  border-radius:8px;width:32px;height:32px;font-size:1rem;cursor:pointer}
+.mpanel h3{margin:4px 0 2px;font-size:1.3rem}
+.mpanel .ctop{padding-right:44px}
+.msku{color:var(--accent2);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem}
+.mprice{display:flex;align-items:baseline;gap:10px;margin:14px 0}
+.mprice strong{font-size:1.6rem}
+.mprice span{color:var(--muted);font-size:.82rem}
+.mdesc{color:var(--text);margin:0 0 14px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:0 0 14px}
+.mcell{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.mcell .k{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.mcell .v{font-size:.9rem}
+.msec{margin:12px 0}
+.msec .k{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.msec ul{list-style:none;margin:0;padding:0}
+.msec li{padding-left:16px;position:relative;font-size:.9rem;margin-bottom:4px}
+.msec li::before{content:"›";position:absolute;left:0;color:var(--accent2);font-weight:700}
+.macts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.mnote{margin-top:14px;color:var(--muted);font-size:.8rem;border-top:1px dashed var(--border);padding-top:12px}
+#nores{display:none;color:var(--muted);padding:30px 0;text-align:center}
+@media (max-width:640px){
+  .hero h1{font-size:1.7rem}
+  .nsearch{min-width:130px;flex:1}
+  .mpanel{margin:14px;padding:20px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nrow">
+      <a class="brand" href="#top"><span class="dot"></span>PlayBeat Digital <small>product storefront</small></a>
+      <span class="nspacer"></span>
+      <input id="q" class="nsearch" type="search" placeholder="Search products, SKUs, categories" aria-label="Search products">
+      <a class="btn ghost" href="#ordering">Ordering &amp; payment</a>
+    </div>
+    <div class="chips">
+      <a class="chip" href="#sec-business-websites">Business Websites</a>
+<a class="chip" href="#sec-e-commerce">E-Commerce</a>
+<a class="chip" href="#sec-crm---operations">CRM &amp; Operations</a>
+<a class="chip" href="#sec-lead-generation">Lead Generation</a>
+<a class="chip" href="#sec-real-estate">Real Estate</a>
+<a class="chip" href="#sec-education">Education</a>
+<a class="chip" href="#sec-fintech---dashboards">FinTech / Dashboards</a>
+<a class="chip" href="#sec-admin-systems">Admin Systems</a>
+<a class="chip" href="#sec-automation">Automation</a>
+<a class="chip" href="#sec-custom-development">Custom Development</a>
+<a class="chip" href="#sec-platform-license">Platform License</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap" id="top">
+  <h1>B2B web products &amp; platforms, <em>delivered as managed builds</em></h1>
+  <p class="lead">A single catalog of production-ready business websites, e-commerce builds, CRM and operations
+  systems, lead-generation platforms, LMS and education portals, fintech dashboards, admin panels, automation
+  suites and white-label platform licences — scoped, priced and delivered by PlayBeat Digital.</p>
+  <div class="stats">
+    <span class="stat"><b>44</b> products</span>
+    <span class="stat"><b>11</b> product families</span>
+    <span class="stat"><b>32</b> ready-to-deploy builds</span>
+    <span class="stat"><b>12</b> white-label platform licences</span>
+    <span class="stat">USD pricing · <b>USDT TRC-20</b> settlement per invoice</span>
+  </div>
+  <div class="cta">
+    <a class="btn accent" href="#sec-business-websites">Browse products</a>
+    <a class="btn ghost" href="mailto:sales@playbeat.digital?subject=PlayBeat%20Digital%20—%20quote%20request">Email sales@playbeat.digital</a>
+  </div>
+</header>
+
+<section class="wrap how" id="ordering">
+  <h2>How ordering works</h2>
+  <p class="note">Quotation-based ordering — every order is invoiced with a unique PlayBeat reference before any payment is made.</p>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><h3>Pick your product</h3>
+      <p>Browse the catalog, open <b>Details</b> for scope, delivery window and support terms.</p></div>
+    <div class="step"><span class="n">2</span><h3>Request your quote</h3>
+      <p>Use <b>Request quote</b> on any card or email sales@playbeat.digital. You receive a written quotation and an invoice with a unique reference (PB-YYYYMMDD-NNN).</p></div>
+    <div class="step"><span class="n">3</span><h3>Pay per invoice</h3>
+      <p>Settle in <b>USDT (TRC-20)</b> — or PayPal / bank transfer where your invoice allows it. The paid amount must match the invoice to the cent.</p></div>
+    <div class="step"><span class="n">4</span><h3>Delivery starts on verification</h3>
+      <p>Your payment is verified on-chain (15+ TRON confirmations) and matched to your invoice reference — then the delivery clock starts per the product card.</p></div>
+  </div>
+  <div class="rails">Settlement rails (per invoice): <code>USDT TRC-20</code> · <code>PayPal</code> · <code>Bank transfer</code>
+  &nbsp;—&nbsp; we never collect ad-hoc transfers without an invoice reference; the official receiving wallet is stated on your invoice.</div>
+</section>
+
+<main class="wrap" id="catalog">
+  <div id="nores">No products match your search.</div>
+  <section class="catsec" id="sec-business-websites">
+  <div class="shead"><h2>Business Websites</h2><span class="count">3 products</span></div>
+  <div class="grid">
+<article class="card" id="PB-SVC-BW-CORP" data-search="pb-svc-bw-corp premium corporate business website business websites basic">
+  <div class="ctop"><span class="tier t-basic">Basic</span><span class="ccat">Business Websites</span></div>
+  <h3>Premium Corporate Business Website</h3>
+  <div class="sku">PB-SVC-BW-CORP</div>
+  <div class="price"><strong>$540</strong><span>storefront list · USD</span></div>
+  <p class="outcome">A conversion-engineered authority website that turns executive brand trust into qualified inbound leads.</p>
+  <ul class="feats">
+<li>8 custom-designed pages</li>
+<li>Lead capture with WhatsApp &amp; email routing</li>
+<li>Technical SEO schema + Core Web Vitals</li>
+  </ul>
+  <div class="meta"><span>Delivery: 10–14 Days</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-SVC-BW-CORP')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-SVC-BW-CORP%20%E2%80%94%20Premium%20Corporate%20Business%20Website&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20Premium%20Corporate%20Business%20Website%0ASKU%3A%20PB-SVC-BW-CORP%0AList%20price%20shown%20on%20storefront%3A%20%24540%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-SVC-BW-CORP')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+<article class="card" id="PB-SVC-BW-CMS" data-search="pb-svc-bw-cms enterprise company website + admin cms business websites professional">
+  <div class="ctop"><span class="tier t-pro">Professional</span><span class="ccat">Business Websites</span></div>
+  <h3>Enterprise Company Website + Admin CMS</h3>
+  <div class="sku">PB-SVC-BW-CMS</div>
+  <div class="price"><strong>$900</strong><span>storefront list · USD</span></div>
+  <p class="outcome">Corporate website plus a publishing dashboard so marketing teams ship pages, press releases and case studies without developers.</p>
+  <ul class="feats">
+<li>12+ modular sections with CMS collections</li>
+<li>Role-based admin publishing studio</li>
+<li>Multi-language readiness + SEO automation</li>
+  </ul>
+  <div class="meta"><span>Delivery: 2–3 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-SVC-BW-CMS')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-SVC-BW-CMS%20%E2%80%94%20Enterprise%20Company%20Website%20%2B%20Admin%20CMS&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20Enterprise%20Company%20Website%20%2B%20Admin%20CMS%0ASKU%3A%20PB-SVC-BW-CMS%0AList%20price%20shown%20on%20storefront%3A%20%24900%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-SVC-BW-CMS')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+<article class="card" id="PB-SVC-BW-PORTAL" data-search="pb-svc-bw-portal custom multi-page business portal business websites enterprise">
+  <div class="ctop"><span class="tier t-ent">Enterprise</span><span class="ccat">Business Websites</span></div>
+  <h3>Custom Multi-page Business Portal</h3>
+  <div class="sku">PB-SVC-BW-PORTAL</div>
+  <div class="price"><strong>$1,080</strong><span>storefront list · USD</span></div>
+  <p class="outcome">A gated digital workspace where clients and partners log in, download documents, open tickets and track requests.</p>
+  <ul class="feats">
+<li>Authenticated client/partner workspaces</li>
+<li>Document vault + support routing</li>
+<li>Audit-trail moderation console</li>
+  </ul>
+  <div class="meta"><span>Delivery: 3–4 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-SVC-BW-PORTAL')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-SVC-BW-PORTAL%20%E2%80%94%20Custom%20Multi-page%20Business%20Portal&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20Custom%20Multi-page%20Business%20Portal%0ASKU%3A%20PB-SVC-BW-PORTAL%0AList%20price%20shown%20on%20storefront%3A%20%241%2C080%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-SVC-BW-PORTAL')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+  </div>
+</section>
+<section class="catsec" id="sec-e-commerce">
+  <div class="shead"><h2>E-Commerce</h2><span class="count">4 products</span></div>
+  <div class="grid">
+<article class="card" id="PB-SVC-EC-STORE" data-search="pb-svc-ec-store premium e-commerce store e-commerce basic">
+  <div class="ctop"><span class="tier t-basic">Basic</span><span class="ccat">E-Commerce</span></div>
+  <h3>Premium E-Commerce Store</h3>
+  <div class="sku">PB-SVC-EC-STORE</div>
+  <div class="price"><strong>$720</strong><span>storefront list · USD</span></div>
+  <p class="outcome">A fast, mobile-first online store engineered for checkout completion, with local and international payment rails built in.</p>
+  <ul class="feats">
+<li>Category/search/quick-view storefront UX</li>
+<li>Cart, discount codes, multi-rail checkout</li>
+<li>Order dashboard + automated receipts</li>
+  </ul>
+  <div class="meta"><span>Delivery: 2–3 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-SVC-EC-STORE')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-SVC-EC-STORE%20%E2%80%94%20Premium%20E-Commerce%20Store&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20Premium%20E-Commerce%20Store%0ASKU%3A%20PB-SVC-EC-STORE%0AList%20price%20shown%20on%20storefront%3A%20%24720%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-SVC-EC-STORE')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+<article class="card" id="PB-SVC-EC-DIGI" data-search="pb-svc-ec-digi digital products marketplace e-commerce professional">
+  <div class="ctop"><span class="tier t-pro">Professional</span><span class="ccat">E-Commerce</span></div>
+  <h3>Digital Products Marketplace</h3>
+  <div class="sku">PB-SVC-EC-DIGI</div>
+  <div class="price"><strong>$990</strong><span>storefront list · USD</span></div>
+  <p class="outcome">A storefront purpose-built for selling digital keys and licenses with instant automated fulfillment after payment.</p>
+  <ul class="feats">
+<li>Automated key vault + instant fulfillment</li>
+<li>Supplier API sync + margin pricing engine</li>
+<li>Multi-currency PKR/USD checkout</li>
+  </ul>
+  <div class="meta"><span>Delivery: 3–4 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-SVC-EC-DIGI')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-SVC-EC-DIGI%20%E2%80%94%20Digital%20Products%20Marketplace&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20Digital%20Products%20Marketplace%0ASKU%3A%20PB-SVC-EC-DIGI%0AList%20price%20shown%20on%20storefront%3A%20%24990%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-SVC-EC-DIGI')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+<article class="card" id="PB-SVC-EC-PLAT" data-search="pb-svc-ec-plat premium e-commerce platform (products + services + admin cms) e-commerce professional">
+  <div class="ctop"><span class="tier t-pro">Professional</span><span class="ccat">E-Commerce</span></div>
+  <h3>Premium E-Commerce Platform (Products + Services + Admin CMS)</h3>
+  <div class="sku">PB-SVC-EC-PLAT</div>
+  <div class="price"><strong>$1,080</strong><span>storefront list · USD</span></div>
+  <p class="outcome">Unified commerce for mixed digital+physical catalogs and service packages, with one admin console for everything.</p>
+  <ul class="feats">
+<li>Multi-category catalog architecture</li>
+<li>Integrated checkout + order verification</li>
+<li>Storefront CMS with live inventory</li>
+  </ul>
+  <div class="meta"><span>Delivery: 3–4 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-SVC-EC-PLAT')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-SVC-EC-PLAT%20%E2%80%94%20Premium%20E-Commerce%20Platform%20%28Products%20%2B%20Services%20%2B%20Admin%20CMS%29&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20Premium%20E-Commerce%20Platform%20%28Products%20%2B%20Services%20%2B%20Admin%20CMS%29%0ASKU%3A%20PB-SVC-EC-PLAT%0AList%20price%20shown%20on%20storefront%3A%20%241%2C080%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-SVC-EC-PLAT')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+<article class="card" id="PB-SVC-EC-MULTI" data-search="pb-svc-ec-multi multi-category marketplace + admin e-commerce enterprise">
+  <div class="ctop"><span class="tier t-ent">Enterprise</span><span class="ccat">E-Commerce</span></div>
+  <h3>Multi-category Marketplace + Admin</h3>
+  <div class="sku">PB-SVC-EC-MULTI</div>
+  <div class="price"><strong>$1,440</strong><span>storefront list · USD</span></div>
+  <p class="outcome">A multi-vendor marketplace with vendor onboarding, commission tracking, settlements and moderation — the full operator stack.</p>
+  <ul class="feats">
+<li>Vendor portals + payout ledgers</li>
+<li>Split commission engine + invoicing</li>
+<li>Executive analytics + dispute workflows</li>
+  </ul>
+  <div class="meta"><span>Delivery: 4–6 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-SVC-EC-MULTI')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-SVC-EC-MULTI%20%E2%80%94%20Multi-category%20Marketplace%20%2B%20Admin&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20Multi-category%20Marketplace%20%2B%20Admin%0ASKU%3A%20PB-SVC-EC-MULTI%0AList%20price%20shown%20on%20storefront%3A%20%241%2C440%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-SVC-EC-MULTI')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+  </div>
+</section>
+<section class="catsec" id="sec-crm---operations">
+  <div class="shead"><h2>CRM &amp; Operations</h2><span class="count">4 products</span></div>
+  <div class="grid">
+<article class="card" id="PB-SVC-CRM-DASH" data-search="pb-svc-crm-dash business crm dashboard crm &amp; operations basic">
+  <div class="ctop"><span class="tier t-basic">Basic</span><span class="ccat">CRM &amp; Operations</span></div>
+  <h3>Business CRM Dashboard</h3>
+  <div class="sku">PB-SVC-CRM-DASH</div>
+  <div class="price"><strong>$810</strong><span>storefront list · USD</span></div>
+  <p class="outcome">One clean command center for every customer, deal stage, follow-up and staff activity — no more scattered spreadsheets.</p>
+  <ul class="feats">
+<li>Contact/account directory + tags</li>
+<li>Visual Kanban pipeline + stage metrics</li>
+<li>Task assignments + reminders</li>
+  </ul>
+  <div class="meta"><span>Delivery: 2–3 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-SVC-CRM-DASH')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-SVC-CRM-DASH%20%E2%80%94%20Business%20CRM%20Dashboard&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20Business%20CRM%20Dashboard%0ASKU%3A%20PB-SVC-CRM-DASH%0AList%20price%20shown%20on%20storefront%3A%20%24810%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-SVC-CRM-DASH')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+<article class="card" id="PB-SVC-CRM-SALES" data-search="pb-svc-crm-sales sales + leads crm crm &amp; operations professional">
+  <div class="ctop"><span class="tier t-pro">Professional</span><span class="ccat">CRM &amp; Operations</span></div>
+  <h3>Sales + Leads CRM</h3>
+  <div class="sku">PB-SVC-CRM-SALES</div>
+  <div class="price"><strong>$1,080</strong><span>storefront list · USD</span></div>
+  <p class="outcome">A high-velocity pipeline that captures leads from web forms, ads and WhatsApp, scores them and routes them to reps automatically.</p>
+  <ul class="feats">
+<li>Webform/ad/WhatsApp lead ingestion</li>
+<li>Round-robin routing + SLA timers</li>
+<li>Quotation builder + forecasting</li>
+  </ul>
+  <div class="meta"><span>Delivery: 3–4 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-SVC-CRM-SALES')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-SVC-CRM-SALES%20%E2%80%94%20Sales%20%2B%20Leads%20CRM&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20Sales%20%2B%20Leads%20CRM%0ASKU%3A%20PB-SVC-CRM-SALES%0AList%20price%20shown%20on%20storefront%3A%20%241%2C080%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-SVC-CRM-SALES')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+<article class="card" id="PB-SVC-CRM-OMNI" data-search="pb-svc-crm-omni omnichannel crm — email + whatsapp + leads crm &amp; operations enterprise">
+  <div class="ctop"><span class="tier t-ent">Enterprise</span><span class="ccat">CRM &amp; Operations</span></div>
+  <h3>Omnichannel CRM — Email + WhatsApp + Leads</h3>
+  <div class="sku">PB-SVC-CRM-OMNI</div>
+  <div class="price"><strong>$1,620</strong><span>storefront list · USD</span></div>
+  <p class="outcome">Email, WhatsApp Business and web inquiries unified into one real-time team inbox with automated qualification and drips.</p>
+  <ul class="feats">
+<li>Unified team inbox</li>
+<li>Automated qualification + drip sequences</li>
+<li>Agent analytics + SLA escalation</li>
+  </ul>
+  <div class="meta"><span>Delivery: 4–6 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-SVC-CRM-OMNI')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-SVC-CRM-OMNI%20%E2%80%94%20Omnichannel%20CRM%20%E2%80%94%20Email%20%2B%20WhatsApp%20%2B%20Leads&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20Omnichannel%20CRM%20%E2%80%94%20Email%20%2B%20WhatsApp%20%2B%20Leads%0ASKU%3A%20PB-SVC-CRM-OMNI%0AList%20price%20shown%20on%20storefront%3A%20%241%2C620%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-SVC-CRM-OMNI')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+<article class="card" id="PB-SVC-CRM-ENT" data-search="pb-svc-crm-ent enterprise operations &amp; communication crm crm &amp; operations enterprise">
+  <div class="ctop"><span class="tier t-ent">Enterprise</span><span class="ccat">CRM &amp; Operations</span></div>
+  <h3>Enterprise Operations &amp; Communication CRM</h3>
+  <div class="sku">PB-SVC-CRM-ENT</div>
+  <div class="price"><strong>$2,160</strong><span>storefront list · USD</span></div>
+  <p class="outcome">The full operational backbone: omnichannel CRM, billing, ticketing, branch operations and executive BI in one governed system.</p>
+  <ul class="feats">
+<li>Multi-branch console + SLA ticketing</li>
+<li>Automated WhatsApp/Email/SMS orchestration</li>
+<li>Custom BI reports + ERP connectors</li>
+  </ul>
+  <div class="meta"><span>Delivery: 6–8 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-SVC-CRM-ENT')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-SVC-CRM-ENT%20%E2%80%94%20Enterprise%20Operations%20%26%20Communication%20CRM&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20Enterprise%20Operations%20%26%20Communication%20CRM%0ASKU%3A%20PB-SVC-CRM-ENT%0AList%20price%20shown%20on%20storefront%3A%20%242%2C160%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-SVC-CRM-ENT')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+  </div>
+</section>
+<section class="catsec" id="sec-lead-generation">
+  <div class="shead"><h2>Lead Generation</h2><span class="count">3 products</span></div>
+  <div class="grid">
+<article class="card" id="PB-SVC-LEAD-DASH" data-search="pb-svc-lead-dash lead management dashboard lead generation basic">
+  <div class="ctop"><span class="tier t-basic">Basic</span><span class="ccat">Lead Generation</span></div>
+  <h3>Lead Management Dashboard</h3>
+  <div class="sku">PB-SVC-LEAD-DASH</div>
+  <div class="price"><strong>$720</strong><span>storefront list · USD</span></div>
+  <p class="outcome">A clean hub to organize prospect lists, deduplicate, track outreach stages and export clean campaign segments.</p>
+  <ul class="feats">
+<li>Multi-source import + dedup</li>
+<li>Industry/city/score filtering</li>
+<li>CSV/Excel exports + quotas</li>
+  </ul>
+  <div class="meta"><span>Delivery: 2 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-SVC-LEAD-DASH')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-SVC-LEAD-DASH%20%E2%80%94%20Lead%20Management%20Dashboard&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20Lead%20Management%20Dashboard%0ASKU%3A%20PB-SVC-LEAD-DASH%0AList%20price%20shown%20on%20storefront%3A%20%24720%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-SVC-LEAD-DASH')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+<article class="card" id="PB-SVC-LEAD-AUTO" data-search="pb-svc-lead-auto automated lead intelligence platform lead generation professional">
+  <div class="ctop"><span class="tier t-pro">Professional</span><span class="ccat">Lead Generation</span></div>
+  <h3>Automated Lead Intelligence Platform</h3>
+  <div class="sku">PB-SVC-LEAD-AUTO</div>
+  <div class="price"><strong>$1,260</strong><span>storefront list · USD</span></div>
+  <p class="outcome">Automated prospect discovery, contact enrichment and email/phone verification pushed straight into your CRM.</p>
+  <ul class="feats">
+<li>Scheduled discovery + enrichment jobs</li>
+<li>MX/SMTP email &amp; phone validation</li>
+<li>Campaign segmentation + CRM sync</li>
+  </ul>
+  <div class="meta"><span>Delivery: 3–5 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-SVC-LEAD-AUTO')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-SVC-LEAD-AUTO%20%E2%80%94%20Automated%20Lead%20Intelligence%20Platform&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20Automated%20Lead%20Intelligence%20Platform%0ASKU%3A%20PB-SVC-LEAD-AUTO%0AList%20price%20shown%20on%20storefront%3A%20%241%2C260%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-SVC-LEAD-AUTO')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+<article class="card" id="PB-SVC-LEAD-PULSE" data-search="pb-svc-lead-pulse enterprise lead pulse system lead generation enterprise">
+  <div class="ctop"><span class="tier t-ent">Enterprise</span><span class="ccat">Lead Generation</span></div>
+  <h3>Enterprise Lead Pulse System</h3>
+  <div class="sku">PB-SVC-LEAD-PULSE</div>
+  <div class="price"><strong>$1,980</strong><span>storefront list · USD</span></div>
+  <p class="outcome">High-density lead discovery, multi-step verification, pipeline, campaigns and multi-seat governance in one platform (45,000+ records/cycle).</p>
+  <ul class="feats">
+<li>Extraction jobs + worker orchestration</li>
+<li>Multi-step verification pipelines</li>
+<li>Multi-seat permissions + quotas</li>
+  </ul>
+  <div class="meta"><span>Delivery: 5–7 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-SVC-LEAD-PULSE')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-SVC-LEAD-PULSE%20%E2%80%94%20Enterprise%20Lead%20Pulse%20System&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20Enterprise%20Lead%20Pulse%20System%0ASKU%3A%20PB-SVC-LEAD-PULSE%0AList%20price%20shown%20on%20storefront%3A%20%241%2C980%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-SVC-LEAD-PULSE')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+  </div>
+</section>
+<section class="catsec" id="sec-real-estate">
+  <div class="shead"><h2>Real Estate</h2><span class="count">3 products</span></div>
+  <div class="grid">
+<article class="card" id="PB-SVC-RE-AGENCY" data-search="pb-svc-re-agency real estate agency website real estate basic">
+  <div class="ctop"><span class="tier t-basic">Basic</span><span class="ccat">Real Estate</span></div>
+  <h3>Real Estate Agency Website</h3>
+  <div class="sku">PB-SVC-RE-AGENCY</div>
+  <div class="price"><strong>$720</strong><span>storefront list · USD</span></div>
+  <p class="outcome">A luxury property showcase with installment calculators and instant WhatsApp inquiry routing per listing.</p>
+  <ul class="feats">
+<li>Project galleries + listing sliders</li>
+<li>Installment calculator widget</li>
+<li>Per-listing WhatsApp routing + CMS</li>
+  </ul>
+  <div class="meta"><span>Delivery: 2–3 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-SVC-RE-AGENCY')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-SVC-RE-AGENCY%20%E2%80%94%20Real%20Estate%20Agency%20Website&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20Real%20Estate%20Agency%20Website%0ASKU%3A%20PB-SVC-RE-AGENCY%0AList%20price%20shown%20on%20storefront%3A%20%24720%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-SVC-RE-AGENCY')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+<article class="card" id="PB-SVC-RE-PORTAL" data-search="pb-svc-re-portal property listing portal + admin real estate professional">
+  <div class="ctop"><span class="tier t-pro">Professional</span><span class="ccat">Real Estate</span></div>
+  <h3>Property Listing Portal + Admin</h3>
+  <div class="sku">PB-SVC-RE-PORTAL</div>
+  <div class="price"><strong>$1,260</strong><span>storefront list · USD</span></div>
+  <p class="outcome">A searchable regional portal with multi-filter discovery, agent submission dashboards and lead tracking per agent.</p>
+  <ul class="feats">
+<li>Multi-facet search + saved favorites</li>
+<li>Agent registration + approval queue</li>
+<li>Per-agent lead tracking + SEO landing pages</li>
+  </ul>
+  <div class="meta"><span>Delivery: 4–5 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-SVC-RE-PORTAL')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-SVC-RE-PORTAL%20%E2%80%94%20Property%20Listing%20Portal%20%2B%20Admin&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20Property%20Listing%20Portal%20%2B%20Admin%0ASKU%3A%20PB-SVC-RE-PORTAL%0AList%20price%20shown%20on%20storefront%3A%20%241%2C260%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-SVC-RE-PORTAL')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+<article class="card" id="PB-SVC-RE-MAPS" data-search="pb-svc-re-maps premium property marketplace + maps/agents real estate enterprise">
+  <div class="ctop"><span class="tier t-ent">Enterprise</span><span class="ccat">Real Estate</span></div>
+  <h3>Premium Property Marketplace + Maps/Agents</h3>
+  <div class="sku">PB-SVC-RE-MAPS</div>
+  <div class="price"><strong>$1,790</strong><span>storefront list · USD</span></div>
+  <p class="outcome">Interactive map search, verified agent directory, valuation workflows and scheduled site visits — a complete property marketplace.</p>
+  <ul class="feats">
+<li>Interactive map search</li>
+<li>Verified agent directory + valuations</li>
+<li>Site-visit scheduling + agency console</li>
+  </ul>
+  <div class="meta"><span>Delivery: 5–6 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-SVC-RE-MAPS')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-SVC-RE-MAPS%20%E2%80%94%20Premium%20Property%20Marketplace%20%2B%20Maps%2FAgents&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20Premium%20Property%20Marketplace%20%2B%20Maps%2FAgents%0ASKU%3A%20PB-SVC-RE-MAPS%0AList%20price%20shown%20on%20storefront%3A%20%241%2C790%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-SVC-RE-MAPS')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+  </div>
+</section>
+<section class="catsec" id="sec-education">
+  <div class="shead"><h2>Education</h2><span class="count">3 products</span></div>
+  <div class="grid">
+<article class="card" id="PB-SVC-EDU-WEB" data-search="pb-svc-edu-web online course website education basic">
+  <div class="ctop"><span class="tier t-basic">Basic</span><span class="ccat">Education</span></div>
+  <h3>Online Course Website</h3>
+  <div class="sku">PB-SVC-EDU-WEB</div>
+  <div class="price"><strong>$720</strong><span>storefront list · USD</span></div>
+  <p class="outcome">A modern academy storefront that sells recorded courses, live cohorts and bootcamps with student portal access.</p>
+  <ul class="feats">
+<li>Course catalog + syllabus previews</li>
+<li>Enrollment checkout + student portal</li>
+<li>Protected video lessons + admin panel</li>
+  </ul>
+  <div class="meta"><span>Delivery: 2–3 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-SVC-EDU-WEB')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-SVC-EDU-WEB%20%E2%80%94%20Online%20Course%20Website&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20Online%20Course%20Website%0ASKU%3A%20PB-SVC-EDU-WEB%0AList%20price%20shown%20on%20storefront%3A%20%24720%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-SVC-EDU-WEB')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+<article class="card" id="PB-SVC-EDU-LMS" data-search="pb-svc-edu-lms learning management system (lms) education professional">
+  <div class="ctop"><span class="tier t-pro">Professional</span><span class="ccat">Education</span></div>
+  <h3>Learning Management System (LMS)</h3>
+  <div class="sku">PB-SVC-EDU-LMS</div>
+  <div class="price"><strong>$1,260</strong><span>storefront list · USD</span></div>
+  <p class="outcome">A complete institutional LMS: multi-instructor courses, quizzes, grading, attendance and automated verifiable certificates.</p>
+  <ul class="feats">
+<li>Modules, quizzes, assignments, gradebooks</li>
+<li>Instructor/student/admin dashboards</li>
+<li>Automated certificates with verification IDs</li>
+  </ul>
+  <div class="meta"><span>Delivery: 4–5 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-SVC-EDU-LMS')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-SVC-EDU-LMS%20%E2%80%94%20Learning%20Management%20System%20%28LMS%29&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20Learning%20Management%20System%20%28LMS%29%0ASKU%3A%20PB-SVC-EDU-LMS%0AList%20price%20shown%20on%20storefront%3A%20%241%2C260%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-SVC-EDU-LMS')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+<article class="card" id="PB-SVC-EDU-AI" data-search="pb-svc-edu-ai ai language learning platform education enterprise">
+  <div class="ctop"><span class="tier t-ent">Enterprise</span><span class="ccat">Education</span></div>
+  <h3>AI Language Learning Platform</h3>
+  <div class="sku">PB-SVC-EDU-AI</div>
+  <div class="price"><strong>$1,790</strong><span>storefront list · USD</span></div>
+  <p class="outcome">Multilingual course platform with an AI conversation tutor, proctored assessments and verifiable digital certificates.</p>
+  <ul class="feats">
+<li>Multilingual curriculum modules</li>
+<li>AI tutor + automated proficiency grading</li>
+<li>Proctored exams + verifiable certificates</li>
+  </ul>
+  <div class="meta"><span>Delivery: 5–6 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-SVC-EDU-AI')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-SVC-EDU-AI%20%E2%80%94%20AI%20Language%20Learning%20Platform&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20AI%20Language%20Learning%20Platform%0ASKU%3A%20PB-SVC-EDU-AI%0AList%20price%20shown%20on%20storefront%3A%20%241%2C790%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-SVC-EDU-AI')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+  </div>
+</section>
+<section class="catsec" id="sec-fintech---dashboards">
+  <div class="shead"><h2>FinTech / Dashboards</h2><span class="count">3 products</span></div>
+  <div class="grid">
+<article class="card" id="PB-SVC-FIN-DASH" data-search="pb-svc-fin-dash financial analytics dashboard fintech / dashboards basic">
+  <div class="ctop"><span class="tier t-basic">Basic</span><span class="ccat">FinTech / Dashboards</span></div>
+  <h3>Financial Analytics Dashboard</h3>
+  <div class="sku">PB-SVC-FIN-DASH</div>
+  <div class="price"><strong>$900</strong><span>storefront list · USD</span></div>
+  <p class="outcome">Real-time executive visibility of revenue ledgers, cash-flow trends and settlement reconciliation with exportable statements.</p>
+  <ul class="feats">
+<li>Multi-currency KPI telemetry</li>
+<li>Automated ledger categorization</li>
+<li>Role-scoped finance views + alerts</li>
+  </ul>
+  <div class="meta"><span>Delivery: 3 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-SVC-FIN-DASH')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-SVC-FIN-DASH%20%E2%80%94%20Financial%20Analytics%20Dashboard&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20Financial%20Analytics%20Dashboard%0ASKU%3A%20PB-SVC-FIN-DASH%0AList%20price%20shown%20on%20storefront%3A%20%24900%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-SVC-FIN-DASH')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+<article class="card" id="PB-SVC-FIN-ASSET" data-search="pb-svc-fin-asset digital asset market dashboard fintech / dashboards professional">
+  <div class="ctop"><span class="tier t-pro">Professional</span><span class="ccat">FinTech / Dashboards</span></div>
+  <h3>Digital Asset Market Dashboard</h3>
+  <div class="sku">PB-SVC-FIN-ASSET</div>
+  <div class="price"><strong>$1,260</strong><span>storefront list · USD</span></div>
+  <p class="outcome">A live market tracking terminal with portfolio allocation, watchlists and price-alert engines for trading audiences.</p>
+  <ul class="feats">
+<li>Live tickers + candlestick views</li>
+<li>Watchlists + P&amp;L calculators</li>
+<li>Price-alert webhooks + feed health monitor</li>
+  </ul>
+  <div class="meta"><span>Delivery: 4–5 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-SVC-FIN-ASSET')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-SVC-FIN-ASSET%20%E2%80%94%20Digital%20Asset%20Market%20Dashboard&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20Digital%20Asset%20Market%20Dashboard%0ASKU%3A%20PB-SVC-FIN-ASSET%0AList%20price%20shown%20on%20storefront%3A%20%241%2C260%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-SVC-FIN-ASSET')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+<article class="card" id="PB-SVC-FIN-PLAT" data-search="pb-svc-fin-plat custom fintech web platform fintech / dashboards enterprise">
+  <div class="ctop"><span class="tier t-ent">Enterprise</span><span class="ccat">FinTech / Dashboards</span></div>
+  <h3>Custom FinTech Web Platform</h3>
+  <div class="sku">PB-SVC-FIN-PLAT</div>
+  <div class="price"><strong>$2,160</strong><span>storefront list · USD</span></div>
+  <p class="outcome">Compliance-ready fintech application: KYC onboarding, double-entry wallet ledgers, multi-rail payments and audit logging.</p>
+  <ul class="feats">
+<li>Double-entry ledger engine</li>
+<li>KYC review workflow + RBAC approvals</li>
+<li>Signed webhooks + secrets governance</li>
+  </ul>
+  <div class="meta"><span>Delivery: 6–8 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-SVC-FIN-PLAT')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-SVC-FIN-PLAT%20%E2%80%94%20Custom%20FinTech%20Web%20Platform&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20Custom%20FinTech%20Web%20Platform%0ASKU%3A%20PB-SVC-FIN-PLAT%0AList%20price%20shown%20on%20storefront%3A%20%242%2C160%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-SVC-FIN-PLAT')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+  </div>
+</section>
+<section class="catsec" id="sec-admin-systems">
+  <div class="shead"><h2>Admin Systems</h2><span class="count">3 products</span></div>
+  <div class="grid">
+<article class="card" id="PB-SVC-ADM-DASH" data-search="pb-svc-adm-dash custom admin dashboard admin systems basic">
+  <div class="ctop"><span class="tier t-basic">Basic</span><span class="ccat">Admin Systems</span></div>
+  <h3>Custom Admin Dashboard</h3>
+  <div class="sku">PB-SVC-ADM-DASH</div>
+  <div class="price"><strong>$540</strong><span>storefront list · USD</span></div>
+  <p class="outcome">A bespoke internal console to run products, customers, orders and reports from one clean responsive interface.</p>
+  <ul class="feats">
+<li>CRUD tables with search/filter/export</li>
+<li>KPI cards + status widgets</li>
+<li>Authenticated login + API integration</li>
+  </ul>
+  <div class="meta"><span>Delivery: 2 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-SVC-ADM-DASH')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-SVC-ADM-DASH%20%E2%80%94%20Custom%20Admin%20Dashboard&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20Custom%20Admin%20Dashboard%0ASKU%3A%20PB-SVC-ADM-DASH%0AList%20price%20shown%20on%20storefront%3A%20%24540%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-SVC-ADM-DASH')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+<article class="card" id="PB-SVC-ADM-RBAC" data-search="pb-svc-adm-rbac enterprise admin panel + rbac admin systems professional">
+  <div class="ctop"><span class="tier t-pro">Professional</span><span class="ccat">Admin Systems</span></div>
+  <h3>Enterprise Admin Panel + RBAC</h3>
+  <div class="sku">PB-SVC-ADM-RBAC</div>
+  <div class="price"><strong>$1,080</strong><span>storefront list · USD</span></div>
+  <p class="outcome">Granular role-based administration with immutable audit trails and approval workflows for refunds, payouts and publishing.</p>
+  <ul class="feats">
+<li>Role &amp; permission matrix</li>
+<li>Immutable audit logs</li>
+<li>Approval workflows + API health diagnostics</li>
+  </ul>
+  <div class="meta"><span>Delivery: 3–4 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-SVC-ADM-RBAC')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-SVC-ADM-RBAC%20%E2%80%94%20Enterprise%20Admin%20Panel%20%2B%20RBAC&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20Enterprise%20Admin%20Panel%20%2B%20RBAC%0ASKU%3A%20PB-SVC-ADM-RBAC%0AList%20price%20shown%20on%20storefront%3A%20%241%2C080%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-SVC-ADM-RBAC')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+<article class="card" id="PB-SVC-ADM-MULTI" data-search="pb-svc-adm-multi multi-role management platform admin systems enterprise">
+  <div class="ctop"><span class="tier t-ent">Enterprise</span><span class="ccat">Admin Systems</span></div>
+  <h3>Multi-role Management Platform</h3>
+  <div class="sku">PB-SVC-ADM-MULTI</div>
+  <div class="price"><strong>$1,620</strong><span>storefront list · USD</span></div>
+  <p class="outcome">Multi-tenant operations platform for franchises, branches and partner portals with consolidated HQ reporting.</p>
+  <ul class="feats">
+<li>Tenant-isolated branch/partner portals</li>
+<li>Consolidated HQ analytics + quotas</li>
+<li>SSO/OAuth2 + scheduled digests</li>
+  </ul>
+  <div class="meta"><span>Delivery: 5–6 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-SVC-ADM-MULTI')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-SVC-ADM-MULTI%20%E2%80%94%20Multi-role%20Management%20Platform&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20Multi-role%20Management%20Platform%0ASKU%3A%20PB-SVC-ADM-MULTI%0AList%20price%20shown%20on%20storefront%3A%20%241%2C620%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-SVC-ADM-MULTI')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+  </div>
+</section>
+<section class="catsec" id="sec-automation">
+  <div class="shead"><h2>Automation</h2><span class="count">3 products</span></div>
+  <div class="grid">
+<article class="card" id="PB-SVC-AUTO-WF" data-search="pb-svc-auto-wf business workflow automation automation basic">
+  <div class="ctop"><span class="tier t-basic">Basic</span><span class="ccat">Automation</span></div>
+  <h3>Business Workflow Automation</h3>
+  <div class="sku">PB-SVC-AUTO-WF</div>
+  <div class="price"><strong>$720</strong><span>storefront list · USD</span></div>
+  <p class="outcome">Eliminate manual copy-paste work by connecting forms, spreadsheets, invoicing and WhatsApp notifications end to end.</p>
+  <ul class="feats">
+<li>Up to 5 cross-app workflows</li>
+<li>Webhook listeners + retry queues</li>
+<li>Automated WhatsApp/Email status updates</li>
+  </ul>
+  <div class="meta"><span>Delivery: 10–14 Days</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-SVC-AUTO-WF')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-SVC-AUTO-WF%20%E2%80%94%20Business%20Workflow%20Automation&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20Business%20Workflow%20Automation%0ASKU%3A%20PB-SVC-AUTO-WF%0AList%20price%20shown%20on%20storefront%3A%20%24720%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-SVC-AUTO-WF')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+<article class="card" id="PB-SVC-AUTO-CRM" data-search="pb-svc-auto-crm crm + marketing automation automation professional">
+  <div class="ctop"><span class="tier t-pro">Professional</span><span class="ccat">Automation</span></div>
+  <h3>CRM + Marketing Automation</h3>
+  <div class="sku">PB-SVC-AUTO-CRM</div>
+  <div class="price"><strong>$1,260</strong><span>storefront list · USD</span></div>
+  <p class="outcome">Automated lead nurturing, abandoned-cart recovery and segmented WhatsApp/email campaigns tied to CRM revenue attribution.</p>
+  <ul class="feats">
+<li>Behavior-triggered journeys</li>
+<li>Abandoned-cart recovery + upsells</li>
+<li>Segmentation + UTM attribution</li>
+  </ul>
+  <div class="meta"><span>Delivery: 3–4 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-SVC-AUTO-CRM')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-SVC-AUTO-CRM%20%E2%80%94%20CRM%20%2B%20Marketing%20Automation&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20CRM%20%2B%20Marketing%20Automation%0ASKU%3A%20PB-SVC-AUTO-CRM%0AList%20price%20shown%20on%20storefront%3A%20%241%2C260%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-SVC-AUTO-CRM')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+<article class="card" id="PB-SVC-AUTO-ENT" data-search="pb-svc-auto-ent enterprise automation suite automation enterprise">
+  <div class="ctop"><span class="tier t-ent">Enterprise</span><span class="ccat">Automation</span></div>
+  <h3>Enterprise Automation Suite</h3>
+  <div class="sku">PB-SVC-AUTO-ENT</div>
+  <div class="price"><strong>$1,790</strong><span>storefront list · USD</span></div>
+  <p class="outcome">Background-worker architecture orchestrating inventory syncs, supplier dispatch, billing reconciliation and AI triage.</p>
+  <ul class="feats">
+<li>Distributed job queues + retries</li>
+<li>ERP/gateway/supplier orchestration</li>
+<li>AI ticket classification + SLA escalation</li>
+  </ul>
+  <div class="meta"><span>Delivery: 5–7 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-SVC-AUTO-ENT')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-SVC-AUTO-ENT%20%E2%80%94%20Enterprise%20Automation%20Suite&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20Enterprise%20Automation%20Suite%0ASKU%3A%20PB-SVC-AUTO-ENT%0AList%20price%20shown%20on%20storefront%3A%20%241%2C790%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-SVC-AUTO-ENT')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+  </div>
+</section>
+<section class="catsec" id="sec-custom-development">
+  <div class="shead"><h2>Custom Development</h2><span class="count">3 products</span></div>
+  <div class="grid">
+<article class="card" id="PB-SVC-CUST-MVP" data-search="pb-svc-cust-mvp mvp web application custom development basic">
+  <div class="ctop"><span class="tier t-basic">Basic</span><span class="ccat">Custom Development</span></div>
+  <h3>MVP Web Application</h3>
+  <div class="sku">PB-SVC-CUST-MVP</div>
+  <div class="price"><strong>$900</strong><span>storefront list · USD</span></div>
+  <p class="outcome">A launch-ready startup MVP with authentication, core workflows and cloud deployment — with full source ownership.</p>
+  <ul class="feats">
+<li>UI/UX implementation + core journeys</li>
+<li>Auth, database schema, REST APIs</li>
+<li>Production deploy + CI/CD + 2-week stabilization</li>
+  </ul>
+  <div class="meta"><span>Delivery: 3–4 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-SVC-CUST-MVP')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-SVC-CUST-MVP%20%E2%80%94%20MVP%20Web%20Application&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20MVP%20Web%20Application%0ASKU%3A%20PB-SVC-CUST-MVP%0AList%20price%20shown%20on%20storefront%3A%20%24900%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-SVC-CUST-MVP')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+<article class="card" id="PB-SVC-CUST-SAAS" data-search="pb-svc-cust-saas saas platform development custom development professional">
+  <div class="ctop"><span class="tier t-pro">Professional</span><span class="ccat">Custom Development</span></div>
+  <h3>SaaS Platform Development</h3>
+  <div class="sku">PB-SVC-CUST-SAAS</div>
+  <div class="price"><strong>$1,620</strong><span>storefront list · USD</span></div>
+  <p class="outcome">Subscription-ready multi-tenant SaaS with workspaces, recurring billing, usage limits, webhooks and admin controls.</p>
+  <ul class="feats">
+<li>Multi-tenant workspaces + plan entitlements</li>
+<li>Recurring billing (PayPal/Rapid/Stripe)</li>
+<li>Customer portal + super-admin MRR console</li>
+  </ul>
+  <div class="meta"><span>Delivery: 5–7 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-SVC-CUST-SAAS')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-SVC-CUST-SAAS%20%E2%80%94%20SaaS%20Platform%20Development&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20SaaS%20Platform%20Development%0ASKU%3A%20PB-SVC-CUST-SAAS%0AList%20price%20shown%20on%20storefront%3A%20%241%2C620%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-SVC-CUST-SAAS')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+<article class="card" id="PB-SVC-CUST-ENT" data-search="pb-svc-cust-ent enterprise custom web application custom development enterprise">
+  <div class="ctop"><span class="tier t-ent">Enterprise</span><span class="ccat">Custom Development</span></div>
+  <h3>Enterprise Custom Web Application</h3>
+  <div class="sku">PB-SVC-CUST-ENT</div>
+  <div class="price"><strong>$2,520</strong><span>storefront list · USD</span></div>
+  <p class="outcome">Fully bespoke engineering: dashboards, portals, SaaS systems, workflow automation, APIs and enterprise administration.</p>
+  <ul class="feats">
+<li>Custom database architecture + APIs</li>
+<li>Multi-tenant auth + RBAC + audit</li>
+<li>Dedicated deployment + SLA docs</li>
+  </ul>
+  <div class="meta"><span>Delivery: 6–10 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-SVC-CUST-ENT')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-SVC-CUST-ENT%20%E2%80%94%20Enterprise%20Custom%20Web%20Application&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20Enterprise%20Custom%20Web%20Application%0ASKU%3A%20PB-SVC-CUST-ENT%0AList%20price%20shown%20on%20storefront%3A%20%242%2C520%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-SVC-CUST-ENT')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+  </div>
+</section>
+<section class="catsec" id="sec-platform-license">
+  <div class="shead"><h2>Platform License</h2><span class="count">12 products</span></div>
+  <div class="grid">
+<article class="card" id="PB-WL-CRM" data-search="pb-wl-crm playbeat crm platform — white-label license platform license basic">
+  <div class="ctop"><span class="tier t-basic">Basic</span><span class="ccat">Platform License</span></div>
+  <h3>PlayBeat CRM Platform — White-Label License</h3>
+  <div class="sku">PB-WL-CRM</div>
+  <div class="price"><strong>Custom quote</strong><span>intl licence list $2,400 · USD</span></div>
+  <p class="outcome">Your own branded lead-management SaaS (leads, segments, campaigns, multi-seat users) deployed on your domain.</p>
+  <ul class="feats">
+<li>D1-backed lead platform with user roles</li>
+<li>Your brand + domain deployment</li>
+<li>Admin &amp; agent onboarding</li>
+  </ul>
+  <div class="meta"><span>Delivery: 3–4 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-WL-CRM')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-WL-CRM%20%E2%80%94%20PlayBeat%20CRM%20Platform%20%E2%80%94%20White-Label%20License&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20PlayBeat%20CRM%20Platform%20%E2%80%94%20White-Label%20License%0ASKU%3A%20PB-WL-CRM%0AList%20price%20shown%20on%20storefront%3A%20Custom%20quote%20%28intl%20licence%20list%20%242%2C400%29%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-WL-CRM')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+<article class="card" id="PB-WL-CRM-P" data-search="pb-wl-crm-p playbeat crm platform — managed professional platform license professional">
+  <div class="ctop"><span class="tier t-pro">Professional</span><span class="ccat">Platform License</span></div>
+  <h3>PlayBeat CRM Platform — Managed Professional</h3>
+  <div class="sku">PB-WL-CRM-P</div>
+  <div class="price"><strong>Custom quote</strong><span>intl licence list $5,800 · USD</span></div>
+  <p class="outcome">White-label CRM plus custom lead sources, enrichment pipeline and campaign automation configured for your niche.</p>
+  <ul class="feats">
+<li>Custom discovery sources</li>
+<li>Enrichment + verification pipeline</li>
+<li>Campaign automation + team training</li>
+  </ul>
+  <div class="meta"><span>Delivery: 4–6 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-WL-CRM-P')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-WL-CRM-P%20%E2%80%94%20PlayBeat%20CRM%20Platform%20%E2%80%94%20Managed%20Professional&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20PlayBeat%20CRM%20Platform%20%E2%80%94%20Managed%20Professional%0ASKU%3A%20PB-WL-CRM-P%0AList%20price%20shown%20on%20storefront%3A%20Custom%20quote%20%28intl%20licence%20list%20%245%2C800%29%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-WL-CRM-P')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+<article class="card" id="PB-WL-CRM-E" data-search="pb-wl-crm-e playbeat crm platform — enterprise multi-seat platform license enterprise">
+  <div class="ctop"><span class="tier t-ent">Enterprise</span><span class="ccat">Platform License</span></div>
+  <h3>PlayBeat CRM Platform — Enterprise Multi-Seat</h3>
+  <div class="sku">PB-WL-CRM-E</div>
+  <div class="price"><strong>Custom quote</strong><span>intl licence list $9,900 · USD</span></div>
+  <p class="outcome">Enterprise white-label CRM: custom modules, SLA support, security review and dedicated onboarding.</p>
+  <ul class="feats">
+<li>Custom modules + integrations</li>
+<li>Security review + SLA</li>
+<li>Dedicated onboarding + priority support</li>
+  </ul>
+  <div class="meta"><span>Delivery: 6–8 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-WL-CRM-E')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-WL-CRM-E%20%E2%80%94%20PlayBeat%20CRM%20Platform%20%E2%80%94%20Enterprise%20Multi-Seat&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20PlayBeat%20CRM%20Platform%20%E2%80%94%20Enterprise%20Multi-Seat%0ASKU%3A%20PB-WL-CRM-E%0AList%20price%20shown%20on%20storefront%3A%20Custom%20quote%20%28intl%20licence%20list%20%249%2C900%29%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-WL-CRM-E')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+<article class="card" id="PB-WL-COMM" data-search="pb-wl-comm playbeat commerce platform — white-label license platform license basic">
+  <div class="ctop"><span class="tier t-basic">Basic</span><span class="ccat">Platform License</span></div>
+  <h3>PlayBeat Commerce Platform — White-Label License</h3>
+  <div class="sku">PB-WL-COMM</div>
+  <div class="price"><strong>Custom quote</strong><span>intl licence list $2,200 · USD</span></div>
+  <p class="outcome">Deploy the proven PlayBeat commerce stack (storefront + admin + payment rails + catalog CMS) as your own branded store.</p>
+  <ul class="feats">
+<li>Storefront + admin deployment on your domain</li>
+<li>Payment rails configuration (Rapid/PayPal/manual)</li>
+<li>Catalog import + handover docs</li>
+  </ul>
+  <div class="meta"><span>Delivery: 3–4 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-WL-COMM')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-WL-COMM%20%E2%80%94%20PlayBeat%20Commerce%20Platform%20%E2%80%94%20White-Label%20License&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20PlayBeat%20Commerce%20Platform%20%E2%80%94%20White-Label%20License%0ASKU%3A%20PB-WL-COMM%0AList%20price%20shown%20on%20storefront%3A%20Custom%20quote%20%28intl%20licence%20list%20%242%2C200%29%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-WL-COMM')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+<article class="card" id="PB-WL-COMM-P" data-search="pb-wl-comm-p playbeat commerce platform — supplier-integrated platform license professional">
+  <div class="ctop"><span class="tier t-pro">Professional</span><span class="ccat">Platform License</span></div>
+  <h3>PlayBeat Commerce Platform — Supplier-Integrated</h3>
+  <div class="sku">PB-WL-COMM-P</div>
+  <div class="price"><strong>Custom quote</strong><span>intl licence list $5,200 · USD</span></div>
+  <p class="outcome">White-label commerce plus automated supplier catalog sync, margin pricing engine and Google Shopping feeds.</p>
+  <ul class="feats">
+<li>Supplier API catalog sync (6,500+ SKU capable)</li>
+<li>Automated margin pricing engine</li>
+<li>Google Shopping feed automation</li>
+  </ul>
+  <div class="meta"><span>Delivery: 4–6 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-WL-COMM-P')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-WL-COMM-P%20%E2%80%94%20PlayBeat%20Commerce%20Platform%20%E2%80%94%20Supplier-Integrated&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20PlayBeat%20Commerce%20Platform%20%E2%80%94%20Supplier-Integrated%0ASKU%3A%20PB-WL-COMM-P%0AList%20price%20shown%20on%20storefront%3A%20Custom%20quote%20%28intl%20licence%20list%20%245%2C200%29%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-WL-COMM-P')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+<article class="card" id="PB-WL-COMM-E" data-search="pb-wl-comm-e playbeat commerce platform — enterprise multi-store platform license enterprise">
+  <div class="ctop"><span class="tier t-ent">Enterprise</span><span class="ccat">Platform License</span></div>
+  <h3>PlayBeat Commerce Platform — Enterprise Multi-Store</h3>
+  <div class="sku">PB-WL-COMM-E</div>
+  <div class="price"><strong>Custom quote</strong><span>intl licence list $8,900 · USD</span></div>
+  <p class="outcome">Multi-store deployment, custom integrations, fraud workflow tuning and SLA support.</p>
+  <ul class="feats">
+<li>Multi-store architecture</li>
+<li>Custom gateway/integration work</li>
+<li>SLA support + ops runbooks</li>
+  </ul>
+  <div class="meta"><span>Delivery: 6–8 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-WL-COMM-E')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-WL-COMM-E%20%E2%80%94%20PlayBeat%20Commerce%20Platform%20%E2%80%94%20Enterprise%20Multi-Store&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20PlayBeat%20Commerce%20Platform%20%E2%80%94%20Enterprise%20Multi-Store%0ASKU%3A%20PB-WL-COMM-E%0AList%20price%20shown%20on%20storefront%3A%20Custom%20quote%20%28intl%20licence%20list%20%248%2C900%29%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-WL-COMM-E')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+<article class="card" id="PB-WL-TV" data-search="pb-wl-tv playbeat live tv platform — white-label license platform license basic">
+  <div class="ctop"><span class="tier t-basic">Basic</span><span class="ccat">Platform License</span></div>
+  <h3>PlayBeat LIVE TV Platform — White-Label License</h3>
+  <div class="sku">PB-WL-TV</div>
+  <div class="price"><strong>Custom quote</strong><span>intl licence list $1,900 · USD</span></div>
+  <p class="outcome">Your own branded streaming-subscription storefront with channel management and subscription plans.</p>
+  <ul class="feats">
+<li>Channel/plan catalog + storefront</li>
+<li>Subscription checkout integration</li>
+<li>Player + line management console</li>
+  </ul>
+  <div class="meta"><span>Delivery: 3 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-WL-TV')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-WL-TV%20%E2%80%94%20PlayBeat%20LIVE%20TV%20Platform%20%E2%80%94%20White-Label%20License&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20PlayBeat%20LIVE%20TV%20Platform%20%E2%80%94%20White-Label%20License%0ASKU%3A%20PB-WL-TV%0AList%20price%20shown%20on%20storefront%3A%20Custom%20quote%20%28intl%20licence%20list%20%241%2C900%29%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-WL-TV')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+<article class="card" id="PB-WL-TV-P" data-search="pb-wl-tv-p playbeat live tv platform — operator edition platform license professional">
+  <div class="ctop"><span class="tier t-pro">Professional</span><span class="ccat">Platform License</span></div>
+  <h3>PlayBeat LIVE TV Platform — Operator Edition</h3>
+  <div class="sku">PB-WL-TV-P</div>
+  <div class="price"><strong>Custom quote</strong><span>intl licence list $4,500 · USD</span></div>
+  <p class="outcome">White-label TV platform plus provisioning automation, reseller hierarchy and payment automation.</p>
+  <ul class="feats">
+<li>Automated line provisioning</li>
+<li>Reseller hierarchy + commissions</li>
+<li>Payment + renewal automation</li>
+  </ul>
+  <div class="meta"><span>Delivery: 4–5 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-WL-TV-P')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-WL-TV-P%20%E2%80%94%20PlayBeat%20LIVE%20TV%20Platform%20%E2%80%94%20Operator%20Edition&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20PlayBeat%20LIVE%20TV%20Platform%20%E2%80%94%20Operator%20Edition%0ASKU%3A%20PB-WL-TV-P%0AList%20price%20shown%20on%20storefront%3A%20Custom%20quote%20%28intl%20licence%20list%20%244%2C500%29%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-WL-TV-P')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+<article class="card" id="PB-WL-TV-E" data-search="pb-wl-tv-e playbeat live tv platform — network edition platform license enterprise">
+  <div class="ctop"><span class="tier t-ent">Enterprise</span><span class="ccat">Platform License</span></div>
+  <h3>PlayBeat LIVE TV Platform — Network Edition</h3>
+  <div class="sku">PB-WL-TV-E</div>
+  <div class="price"><strong>Custom quote</strong><span>intl licence list $7,500 · USD</span></div>
+  <p class="outcome">Full IPTV commerce network: multi-region plans, custom player integrations and SLA support.</p>
+  <ul class="feats">
+<li>Multi-region plan architecture</li>
+<li>Custom player/EPG integrations</li>
+<li>SLA + network ops support</li>
+  </ul>
+  <div class="meta"><span>Delivery: 6–8 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-WL-TV-E')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-WL-TV-E%20%E2%80%94%20PlayBeat%20LIVE%20TV%20Platform%20%E2%80%94%20Network%20Edition&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20PlayBeat%20LIVE%20TV%20Platform%20%E2%80%94%20Network%20Edition%0ASKU%3A%20PB-WL-TV-E%0AList%20price%20shown%20on%20storefront%3A%20Custom%20quote%20%28intl%20licence%20list%20%247%2C500%29%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-WL-TV-E')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+<article class="card" id="PB-WL-INBOX" data-search="pb-wl-inbox omnichannel inbox suite — white-label license platform license basic">
+  <div class="ctop"><span class="tier t-basic">Basic</span><span class="ccat">Platform License</span></div>
+  <h3>Omnichannel Inbox Suite — White-Label License</h3>
+  <div class="sku">PB-WL-INBOX</div>
+  <div class="price"><strong>Custom quote</strong><span>intl licence list $2,100 · USD</span></div>
+  <p class="outcome">Branded Facebook Messenger + WhatsApp + web-inquiry inbox with reply management for client teams.</p>
+  <ul class="feats">
+<li>Messenger/WhatsApp/web inbox</li>
+<li>Team replies + message history</li>
+<li>Domain + brand deployment</li>
+  </ul>
+  <div class="meta"><span>Delivery: 3–4 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-WL-INBOX')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-WL-INBOX%20%E2%80%94%20Omnichannel%20Inbox%20Suite%20%E2%80%94%20White-Label%20License&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20Omnichannel%20Inbox%20Suite%20%E2%80%94%20White-Label%20License%0ASKU%3A%20PB-WL-INBOX%0AList%20price%20shown%20on%20storefront%3A%20Custom%20quote%20%28intl%20licence%20list%20%242%2C100%29%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-WL-INBOX')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+<article class="card" id="PB-WL-INBOX-P" data-search="pb-wl-inbox-p omnichannel inbox suite — automation edition platform license professional">
+  <div class="ctop"><span class="tier t-pro">Professional</span><span class="ccat">Platform License</span></div>
+  <h3>Omnichannel Inbox Suite — Automation Edition</h3>
+  <div class="sku">PB-WL-INBOX-P</div>
+  <div class="price"><strong>Custom quote</strong><span>intl licence list $4,800 · USD</span></div>
+  <p class="outcome">White-label inbox plus auto-replies, lead qualification bots and CRM webhook sync.</p>
+  <ul class="feats">
+<li>Auto-reply + qualification bots</li>
+<li>CRM/webhook sync</li>
+<li>Conversation analytics</li>
+  </ul>
+  <div class="meta"><span>Delivery: 4–6 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-WL-INBOX-P')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-WL-INBOX-P%20%E2%80%94%20Omnichannel%20Inbox%20Suite%20%E2%80%94%20Automation%20Edition&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20Omnichannel%20Inbox%20Suite%20%E2%80%94%20Automation%20Edition%0ASKU%3A%20PB-WL-INBOX-P%0AList%20price%20shown%20on%20storefront%3A%20Custom%20quote%20%28intl%20licence%20list%20%244%2C800%29%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-WL-INBOX-P')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+<article class="card" id="PB-WL-INBOX-E" data-search="pb-wl-inbox-e omnichannel inbox suite — enterprise desk platform license enterprise">
+  <div class="ctop"><span class="tier t-ent">Enterprise</span><span class="ccat">Platform License</span></div>
+  <h3>Omnichannel Inbox Suite — Enterprise Desk</h3>
+  <div class="sku">PB-WL-INBOX-E</div>
+  <div class="price"><strong>Custom quote</strong><span>intl licence list $8,200 · USD</span></div>
+  <p class="outcome">Enterprise communication desk: custom channel integrations, compliance archives and SLA support.</p>
+  <ul class="feats">
+<li>Custom channel integrations</li>
+<li>Compliance message archives</li>
+<li>SLA + enterprise onboarding</li>
+  </ul>
+  <div class="meta"><span>Delivery: 6–8 Weeks</span></div>
+  <div class="actions">
+    <button class="btn ghost" type="button" onclick="openModal('PB-WL-INBOX-E')">Details</button>
+    <a class="btn accent" href="mailto:sales@playbeat.digital?subject=Quote%20request%20%E2%80%94%20PB-WL-INBOX-E%20%E2%80%94%20Omnichannel%20Inbox%20Suite%20%E2%80%94%20Enterprise%20Desk&body=Hello%20PlayBeat%20Digital%2C%0A%0AI%20would%20like%20a%20quotation%20for%20this%20storefront%20product%3A%0A%0AProduct%3A%20Omnichannel%20Inbox%20Suite%20%E2%80%94%20Enterprise%20Desk%0ASKU%3A%20PB-WL-INBOX-E%0AList%20price%20shown%20on%20storefront%3A%20Custom%20quote%20%28intl%20licence%20list%20%248%2C200%29%0A%0AName%20%2F%20Company%3A%20%0ACountry%20%2F%20City%3A%20%0ATimeline%20or%20notes%3A%20%0A%0AThank%20you%2C">Request quote</a>
+    <button class="btn link" type="button" onclick="copyLink('PB-WL-INBOX-E')" title="Copy product link">Copy link</button>
+  </div>
+</article>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div>
+        <div class="brand" style="margin-bottom:8px"><span class="dot"></span>PlayBeat Digital</div>
+        Sales &amp; quotations: <a href="mailto:sales@playbeat.digital">sales@playbeat.digital</a><br>
+        Ordering terms: <a href="#ordering">Ordering &amp; payment</a>
+      </div>
+      <div>
+        <b style="color:var(--text)">Product families</b><br>
+        Business Websites · E-Commerce · CRM &amp; Operations · Lead Generation · Real Estate · Education · FinTech / Dashboards · Admin Systems · Automation · Custom Development · Platform License
+      </div>
+    </div>
+    <div class="fnote">All prices in USD from the PlayBeat commercial catalog (storefront list prices; white-label licences quoted per project).
+    Product links follow the pattern <code>playbeat.digital/services/#SKU</code> — every product card is deep-linkable.
+    Storefront generated 2026-12-02.</div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="mback" onclick="closeModal()"></div>
+  <div class="mpanel">
+    <button class="mclose" type="button" onclick="closeModal()" aria-label="Close">✕</button>
+    <div id="mbody"></div>
+  </div>
+</div>
+
+<script>
+var PRODUCTS = [{"sku": "PB-SVC-BW-CORP", "name": "Premium Corporate Business Website", "cat": "Business Websites", "tier": "Basic", "desc": "A conversion-engineered authority website that turns executive brand trust into qualified inbound leads.", "feats": ["8 custom-designed pages", "Lead capture with WhatsApp & email routing", "Technical SEO schema + Core Web Vitals"], "fixes": "Manual work, weak online presence, scattered customer data, slow follow-up", "industry": "Cross-industry", "ideal": "SMBs and professional firms needing a credible online presence that generates inquiries", "deploy": "Cloud (Cloudflare/Vercel) — managed deploy", "delivery": "10–14 Days", "support": "30d defect fix (Basic) · 90d + config help (Pro) · SLA + priority (Ent)", "buy": "Quote via playbeat.digital/services or direct sales contact → USDT/PayPal/bank per invoice", "price": {"big": "$540", "sub": "storefront list · USD", "type": "storefront list", "display": "$540"}}, {"sku": "PB-SVC-BW-CMS", "name": "Enterprise Company Website + Admin CMS", "cat": "Business Websites", "tier": "Professional", "desc": "Corporate website plus a publishing dashboard so marketing teams ship pages, press releases and case studies without developers.", "feats": ["12+ modular sections with CMS collections", "Role-based admin publishing studio", "Multi-language readiness + SEO automation"], "fixes": "Fragmented systems, unautomated growth loops, capacity limits of manual operations", "industry": "Cross-industry", "ideal": "Mid-size companies with internal marketing teams that publish content regularly", "deploy": "Cloud (Cloudflare/Vercel) — managed deploy", "delivery": "2–3 Weeks", "support": "30d defect fix (Basic) · 90d + config help (Pro) · SLA + priority (Ent)", "buy": "Quote via playbeat.digital/services or direct sales contact → USDT/PayPal/bank per invoice", "price": {"big": "$900", "sub": "storefront list · USD", "type": "storefront list", "display": "$900"}}, {"sku": "PB-SVC-BW-PORTAL", "name": "Custom Multi-page Business Portal", "cat": "Business Websites", "tier": "Enterprise", "desc": "A gated digital workspace where clients and partners log in, download documents, open tickets and track requests.", "feats": ["Authenticated client/partner workspaces", "Document vault + support routing", "Audit-trail moderation console"], "fixes": "Multi-branch/enterprise complexity, governance gaps, integration debt", "industry": "Cross-industry", "ideal": "Firms serving repeat clients (legal, consulting, logistics) that need a secure client hub", "deploy": "Cloud (Cloudflare/Vercel) — managed deploy", "delivery": "3–4 Weeks", "support": "30d defect fix (Basic) · 90d + config help (Pro) · SLA + priority (Ent)", "buy": "Quote via playbeat.digital/services or direct sales contact → USDT/PayPal/bank per invoice", "price": {"big": "$1,080", "sub": "storefront list · USD", "type": "storefront list", "display": "$1,080"}}, {"sku": "PB-SVC-EC-STORE", "name": "Premium E-Commerce Store", "cat": "E-Commerce", "tier": "Basic", "desc": "A fast, mobile-first online store engineered for checkout completion, with local and international payment rails built in.", "feats": ["Category/search/quick-view storefront UX", "Cart, discount codes, multi-rail checkout", "Order dashboard + automated receipts"], "fixes": "Manual work, weak online presence, scattered customer data, slow follow-up", "industry": "Retail & D2C", "ideal": "Retailers and D2C brands launching or upgrading their online channel", "deploy": "Cloud (Cloudflare/Vercel) — managed deploy", "delivery": "2–3 Weeks", "support": "30d defect fix (Basic) · 90d + config help (Pro) · SLA + priority (Ent)", "buy": "Quote via playbeat.digital/services or direct sales contact → USDT/PayPal/bank per invoice", "price": {"big": "$720", "sub": "storefront list · USD", "type": "storefront list", "display": "$720"}}, {"sku": "PB-SVC-EC-DIGI", "name": "Digital Products Marketplace", "cat": "E-Commerce", "tier": "Professional", "desc": "A storefront purpose-built for selling digital keys and licenses with instant automated fulfillment after payment.", "feats": ["Automated key vault + instant fulfillment", "Supplier API sync + margin pricing engine", "Multi-currency PKR/USD checkout"], "fixes": "Fragmented systems, unautomated growth loops, capacity limits of manual operations", "industry": "Retail & D2C", "ideal": "Digital-goods resellers (game keys, software, gift cards) wanting automated delivery", "deploy": "Cloud (Cloudflare/Vercel) — managed deploy", "delivery": "3–4 Weeks", "support": "30d defect fix (Basic) · 90d + config help (Pro) · SLA + priority (Ent)", "buy": "Quote via playbeat.digital/services or direct sales contact → USDT/PayPal/bank per invoice", "price": {"big": "$990", "sub": "storefront list · USD", "type": "storefront list", "display": "$990"}}, {"sku": "PB-SVC-EC-PLAT", "name": "Premium E-Commerce Platform (Products + Services + Admin CMS)", "cat": "E-Commerce", "tier": "Professional", "desc": "Unified commerce for mixed digital+physical catalogs and service packages, with one admin console for everything.", "feats": ["Multi-category catalog architecture", "Integrated checkout + order verification", "Storefront CMS with live inventory"], "fixes": "Fragmented systems, unautomated growth loops, capacity limits of manual operations", "industry": "Retail & D2C", "ideal": "Established sellers combining products, services and subscriptions in one platform", "deploy": "Cloud (Cloudflare/Vercel) — managed deploy", "delivery": "3–4 Weeks", "support": "30d defect fix (Basic) · 90d + config help (Pro) · SLA + priority (Ent)", "buy": "Quote via playbeat.digital/services or direct sales contact → USDT/PayPal/bank per invoice", "price": {"big": "$1,080", "sub": "storefront list · USD", "type": "storefront list", "display": "$1,080"}}, {"sku": "PB-SVC-EC-MULTI", "name": "Multi-category Marketplace + Admin", "cat": "E-Commerce", "tier": "Enterprise", "desc": "A multi-vendor marketplace with vendor onboarding, commission tracking, settlements and moderation — the full operator stack.", "feats": ["Vendor portals + payout ledgers", "Split commission engine + invoicing", "Executive analytics + dispute workflows"], "fixes": "Multi-branch/enterprise complexity, governance gaps, integration debt", "industry": "Retail & D2C", "ideal": "Entrepreneurs and enterprises launching marketplace platforms in their niche", "deploy": "Cloud (Cloudflare/Vercel) — managed deploy", "delivery": "4–6 Weeks", "support": "30d defect fix (Basic) · 90d + config help (Pro) · SLA + priority (Ent)", "buy": "Quote via playbeat.digital/services or direct sales contact → USDT/PayPal/bank per invoice", "price": {"big": "$1,440", "sub": "storefront list · USD", "type": "storefront list", "display": "$1,440"}}, {"sku": "PB-SVC-CRM-DASH", "name": "Business CRM Dashboard", "cat": "CRM & Operations", "tier": "Basic", "desc": "One clean command center for every customer, deal stage, follow-up and staff activity — no more scattered spreadsheets.", "feats": ["Contact/account directory + tags", "Visual Kanban pipeline + stage metrics", "Task assignments + reminders"], "fixes": "Manual work, weak online presence, scattered customer data, slow follow-up", "industry": "Cross-industry B2B", "ideal": "Growing teams (5–50 seats) replacing spreadsheets with their first real CRM", "deploy": "Cloud (Cloudflare/Vercel) — managed deploy", "delivery": "2–3 Weeks", "support": "30d defect fix (Basic) · 90d + config help (Pro) · SLA + priority (Ent)", "buy": "Quote via playbeat.digital/services or direct sales contact → USDT/PayPal/bank per invoice", "price": {"big": "$810", "sub": "storefront list · USD", "type": "storefront list", "display": "$810"}}, {"sku": "PB-SVC-CRM-SALES", "name": "Sales + Leads CRM", "cat": "CRM & Operations", "tier": "Professional", "desc": "A high-velocity pipeline that captures leads from web forms, ads and WhatsApp, scores them and routes them to reps automatically.", "feats": ["Webform/ad/WhatsApp lead ingestion", "Round-robin routing + SLA timers", "Quotation builder + forecasting"], "fixes": "Fragmented systems, unautomated growth loops, capacity limits of manual operations", "industry": "Cross-industry B2B", "ideal": "Sales organizations (10+ reps) that live and die by response speed and pipeline discipline", "deploy": "Cloud (Cloudflare/Vercel) — managed deploy", "delivery": "3–4 Weeks", "support": "30d defect fix (Basic) · 90d + config help (Pro) · SLA + priority (Ent)", "buy": "Quote via playbeat.digital/services or direct sales contact → USDT/PayPal/bank per invoice", "price": {"big": "$1,080", "sub": "storefront list · USD", "type": "storefront list", "display": "$1,080"}}, {"sku": "PB-SVC-CRM-OMNI", "name": "Omnichannel CRM — Email + WhatsApp + Leads", "cat": "CRM & Operations", "tier": "Enterprise", "desc": "Email, WhatsApp Business and web inquiries unified into one real-time team inbox with automated qualification and drips.", "feats": ["Unified team inbox", "Automated qualification + drip sequences", "Agent analytics + SLA escalation"], "fixes": "Multi-branch/enterprise complexity, governance gaps, integration debt", "industry": "Cross-industry B2B", "ideal": "Customer-facing teams handling high message volume across channels", "deploy": "Cloud (Cloudflare/Vercel) — managed deploy", "delivery": "4–6 Weeks", "support": "30d defect fix (Basic) · 90d + config help (Pro) · SLA + priority (Ent)", "buy": "Quote via playbeat.digital/services or direct sales contact → USDT/PayPal/bank per invoice", "price": {"big": "$1,620", "sub": "storefront list · USD", "type": "storefront list", "display": "$1,620"}}, {"sku": "PB-SVC-CRM-ENT", "name": "Enterprise Operations & Communication CRM", "cat": "CRM & Operations", "tier": "Enterprise", "desc": "The full operational backbone: omnichannel CRM, billing, ticketing, branch operations and executive BI in one governed system.", "feats": ["Multi-branch console + SLA ticketing", "Automated WhatsApp/Email/SMS orchestration", "Custom BI reports + ERP connectors"], "fixes": "Multi-branch/enterprise complexity, governance gaps, integration debt", "industry": "Cross-industry B2B", "ideal": "Multi-branch enterprises needing one operational source of truth", "deploy": "Cloud (Cloudflare/Vercel) — managed deploy", "delivery": "6–8 Weeks", "support": "30d defect fix (Basic) · 90d + config help (Pro) · SLA + priority (Ent)", "buy": "Quote via playbeat.digital/services or direct sales contact → USDT/PayPal/bank per invoice", "price": {"big": "$2,160", "sub": "storefront list · USD", "type": "storefront list", "display": "$2,160"}}, {"sku": "PB-SVC-LEAD-DASH", "name": "Lead Management Dashboard", "cat": "Lead Generation", "tier": "Basic", "desc": "A clean hub to organize prospect lists, deduplicate, track outreach stages and export clean campaign segments.", "feats": ["Multi-source import + dedup", "Industry/city/score filtering", "CSV/Excel exports + quotas"], "fixes": "Manual work, weak online presence, scattered customer data, slow follow-up", "industry": "B2B services & agencies", "ideal": "Outbound sales teams that currently manage leads in spreadsheets", "deploy": "Cloud (Cloudflare/Vercel) — managed deploy", "delivery": "2 Weeks", "support": "30d defect fix (Basic) · 90d + config help (Pro) · SLA + priority (Ent)", "buy": "Quote via playbeat.digital/services or direct sales contact → USDT/PayPal/bank per invoice", "price": {"big": "$720", "sub": "storefront list · USD", "type": "storefront list", "display": "$720"}}, {"sku": "PB-SVC-LEAD-AUTO", "name": "Automated Lead Intelligence Platform", "cat": "Lead Generation", "tier": "Professional", "desc": "Automated prospect discovery, contact enrichment and email/phone verification pushed straight into your CRM.", "feats": ["Scheduled discovery + enrichment jobs", "MX/SMTP email & phone validation", "Campaign segmentation + CRM sync"], "fixes": "Fragmented systems, unautomated growth loops, capacity limits of manual operations", "industry": "B2B services & agencies", "ideal": "Growth teams doing consistent outbound who need verified contact data at scale", "deploy": "Cloud (Cloudflare/Vercel) — managed deploy", "delivery": "3–5 Weeks", "support": "30d defect fix (Basic) · 90d + config help (Pro) · SLA + priority (Ent)", "buy": "Quote via playbeat.digital/services or direct sales contact → USDT/PayPal/bank per invoice", "price": {"big": "$1,260", "sub": "storefront list · USD", "type": "storefront list", "display": "$1,260"}}, {"sku": "PB-SVC-LEAD-PULSE", "name": "Enterprise Lead Pulse System", "cat": "Lead Generation", "tier": "Enterprise", "desc": "High-density lead discovery, multi-step verification, pipeline, campaigns and multi-seat governance in one platform (45,000+ records/cycle).", "feats": ["Extraction jobs + worker orchestration", "Multi-step verification pipelines", "Multi-seat permissions + quotas"], "fixes": "Multi-branch/enterprise complexity, governance gaps, integration debt", "industry": "B2B services & agencies", "ideal": "Lead-gen agencies and enterprise sales orgs running volume outbound", "deploy": "Cloud (Cloudflare/Vercel) — managed deploy", "delivery": "5–7 Weeks", "support": "30d defect fix (Basic) · 90d + config help (Pro) · SLA + priority (Ent)", "buy": "Quote via playbeat.digital/services or direct sales contact → USDT/PayPal/bank per invoice", "price": {"big": "$1,980", "sub": "storefront list · USD", "type": "storefront list", "display": "$1,980"}}, {"sku": "PB-SVC-RE-AGENCY", "name": "Real Estate Agency Website", "cat": "Real Estate", "tier": "Basic", "desc": "A luxury property showcase with installment calculators and instant WhatsApp inquiry routing per listing.", "feats": ["Project galleries + listing sliders", "Installment calculator widget", "Per-listing WhatsApp routing + CMS"], "fixes": "Manual work, weak online presence, scattered customer data, slow follow-up", "industry": "Real estate", "ideal": "Real estate agencies and developers wanting listing-driven lead flow", "deploy": "Cloud (Cloudflare/Vercel) — managed deploy", "delivery": "2–3 Weeks", "support": "30d defect fix (Basic) · 90d + config help (Pro) · SLA + priority (Ent)", "buy": "Quote via playbeat.digital/services or direct sales contact → USDT/PayPal/bank per invoice", "price": {"big": "$720", "sub": "storefront list · USD", "type": "storefront list", "display": "$720"}}, {"sku": "PB-SVC-RE-PORTAL", "name": "Property Listing Portal + Admin", "cat": "Real Estate", "tier": "Professional", "desc": "A searchable regional portal with multi-filter discovery, agent submission dashboards and lead tracking per agent.", "feats": ["Multi-facet search + saved favorites", "Agent registration + approval queue", "Per-agent lead tracking + SEO landing pages"], "fixes": "Fragmented systems, unautomated growth loops, capacity limits of manual operations", "industry": "Real estate", "ideal": "Brokerage groups and property portals serving a full city or region", "deploy": "Cloud (Cloudflare/Vercel) — managed deploy", "delivery": "4–5 Weeks", "support": "30d defect fix (Basic) · 90d + config help (Pro) · SLA + priority (Ent)", "buy": "Quote via playbeat.digital/services or direct sales contact → USDT/PayPal/bank per invoice", "price": {"big": "$1,260", "sub": "storefront list · USD", "type": "storefront list", "display": "$1,260"}}, {"sku": "PB-SVC-RE-MAPS", "name": "Premium Property Marketplace + Maps/Agents", "cat": "Real Estate", "tier": "Enterprise", "desc": "Interactive map search, verified agent directory, valuation workflows and scheduled site visits — a complete property marketplace.", "feats": ["Interactive map search", "Verified agent directory + valuations", "Site-visit scheduling + agency console"], "fixes": "Multi-branch/enterprise complexity, governance gaps, integration debt", "industry": "Real estate", "ideal": "Property marketplaces and large brokerages in high-volume urban markets", "deploy": "Cloud (Cloudflare/Vercel) — managed deploy", "delivery": "5–6 Weeks", "support": "30d defect fix (Basic) · 90d + config help (Pro) · SLA + priority (Ent)", "buy": "Quote via playbeat.digital/services or direct sales contact → USDT/PayPal/bank per invoice", "price": {"big": "$1,790", "sub": "storefront list · USD", "type": "storefront list", "display": "$1,790"}}, {"sku": "PB-SVC-EDU-WEB", "name": "Online Course Website", "cat": "Education", "tier": "Basic", "desc": "A modern academy storefront that sells recorded courses, live cohorts and bootcamps with student portal access.", "feats": ["Course catalog + syllabus previews", "Enrollment checkout + student portal", "Protected video lessons + admin panel"], "fixes": "Manual work, weak online presence, scattered customer data, slow follow-up", "industry": "Education & training", "ideal": "Tutoring academies and independent educators monetizing courses online", "deploy": "Cloud (Cloudflare/Vercel) — managed deploy", "delivery": "2–3 Weeks", "support": "30d defect fix (Basic) · 90d + config help (Pro) · SLA + priority (Ent)", "buy": "Quote via playbeat.digital/services or direct sales contact → USDT/PayPal/bank per invoice", "price": {"big": "$720", "sub": "storefront list · USD", "type": "storefront list", "display": "$720"}}, {"sku": "PB-SVC-EDU-LMS", "name": "Learning Management System (LMS)", "cat": "Education", "tier": "Professional", "desc": "A complete institutional LMS: multi-instructor courses, quizzes, grading, attendance and automated verifiable certificates.", "feats": ["Modules, quizzes, assignments, gradebooks", "Instructor/student/admin dashboards", "Automated certificates with verification IDs"], "fixes": "Fragmented systems, unautomated growth loops, capacity limits of manual operations", "industry": "Education & training", "ideal": "Schools, academies and corporate training teams that need real course operations", "deploy": "Cloud (Cloudflare/Vercel) — managed deploy", "delivery": "4–5 Weeks", "support": "30d defect fix (Basic) · 90d + config help (Pro) · SLA + priority (Ent)", "buy": "Quote via playbeat.digital/services or direct sales contact → USDT/PayPal/bank per invoice", "price": {"big": "$1,260", "sub": "storefront list · USD", "type": "storefront list", "display": "$1,260"}}, {"sku": "PB-SVC-EDU-AI", "name": "AI Language Learning Platform", "cat": "Education", "tier": "Enterprise", "desc": "Multilingual course platform with an AI conversation tutor, proctored assessments and verifiable digital certificates.", "feats": ["Multilingual curriculum modules", "AI tutor + automated proficiency grading", "Proctored exams + verifiable certificates"], "fixes": "Multi-branch/enterprise complexity, governance gaps, integration debt", "industry": "Education & training", "ideal": "Language schools and edtech ventures differentiating with AI tutoring", "deploy": "Cloud (Cloudflare/Vercel) — managed deploy", "delivery": "5–6 Weeks", "support": "30d defect fix (Basic) · 90d + config help (Pro) · SLA + priority (Ent)", "buy": "Quote via playbeat.digital/services or direct sales contact → USDT/PayPal/bank per invoice", "price": {"big": "$1,790", "sub": "storefront list · USD", "type": "storefront list", "display": "$1,790"}}, {"sku": "PB-SVC-FIN-DASH", "name": "Financial Analytics Dashboard", "cat": "FinTech / Dashboards", "tier": "Basic", "desc": "Real-time executive visibility of revenue ledgers, cash-flow trends and settlement reconciliation with exportable statements.", "feats": ["Multi-currency KPI telemetry", "Automated ledger categorization", "Role-scoped finance views + alerts"], "fixes": "Manual work, weak online presence, scattered customer data, slow follow-up", "industry": "Financial services", "ideal": "Finance teams and CFOs drowning in manual spreadsheet reconciliation", "deploy": "Cloud (Cloudflare/Vercel) — managed deploy", "delivery": "3 Weeks", "support": "30d defect fix (Basic) · 90d + config help (Pro) · SLA + priority (Ent)", "buy": "Quote via playbeat.digital/services or direct sales contact → USDT/PayPal/bank per invoice", "price": {"big": "$900", "sub": "storefront list · USD", "type": "storefront list", "display": "$900"}}, {"sku": "PB-SVC-FIN-ASSET", "name": "Digital Asset Market Dashboard", "cat": "FinTech / Dashboards", "tier": "Professional", "desc": "A live market tracking terminal with portfolio allocation, watchlists and price-alert engines for trading audiences.", "feats": ["Live tickers + candlestick views", "Watchlists + P&L calculators", "Price-alert webhooks + feed health monitor"], "fixes": "Fragmented systems, unautomated growth loops, capacity limits of manual operations", "industry": "Financial services", "ideal": "Trading platforms, crypto communities and investment firms with retail users", "deploy": "Cloud (Cloudflare/Vercel) — managed deploy", "delivery": "4–5 Weeks", "support": "30d defect fix (Basic) · 90d + config help (Pro) · SLA + priority (Ent)", "buy": "Quote via playbeat.digital/services or direct sales contact → USDT/PayPal/bank per invoice", "price": {"big": "$1,260", "sub": "storefront list · USD", "type": "storefront list", "display": "$1,260"}}, {"sku": "PB-SVC-FIN-PLAT", "name": "Custom FinTech Web Platform", "cat": "FinTech / Dashboards", "tier": "Enterprise", "desc": "Compliance-ready fintech application: KYC onboarding, double-entry wallet ledgers, multi-rail payments and audit logging.", "feats": ["Double-entry ledger engine", "KYC review workflow + RBAC approvals", "Signed webhooks + secrets governance"], "fixes": "Multi-branch/enterprise complexity, governance gaps, integration debt", "industry": "Financial services", "ideal": "Fintech startups and financial service firms needing auditable money movement", "deploy": "Cloud (Cloudflare/Vercel) — managed deploy", "delivery": "6–8 Weeks", "support": "30d defect fix (Basic) · 90d + config help (Pro) · SLA + priority (Ent)", "buy": "Quote via playbeat.digital/services or direct sales contact → USDT/PayPal/bank per invoice", "price": {"big": "$2,160", "sub": "storefront list · USD", "type": "storefront list", "display": "$2,160"}}, {"sku": "PB-SVC-ADM-DASH", "name": "Custom Admin Dashboard", "cat": "Admin Systems", "tier": "Basic", "desc": "A bespoke internal console to run products, customers, orders and reports from one clean responsive interface.", "feats": ["CRUD tables with search/filter/export", "KPI cards + status widgets", "Authenticated login + API integration"], "fixes": "Manual work, weak online presence, scattered customer data, slow follow-up", "industry": "Cross-industry", "ideal": "Operations teams managing any business data currently locked in spreadsheets", "deploy": "Cloud (Cloudflare/Vercel) — managed deploy", "delivery": "2 Weeks", "support": "30d defect fix (Basic) · 90d + config help (Pro) · SLA + priority (Ent)", "buy": "Quote via playbeat.digital/services or direct sales contact → USDT/PayPal/bank per invoice", "price": {"big": "$540", "sub": "storefront list · USD", "type": "storefront list", "display": "$540"}}, {"sku": "PB-SVC-ADM-RBAC", "name": "Enterprise Admin Panel + RBAC", "cat": "Admin Systems", "tier": "Professional", "desc": "Granular role-based administration with immutable audit trails and approval workflows for refunds, payouts and publishing.", "feats": ["Role & permission matrix", "Immutable audit logs", "Approval workflows + API health diagnostics"], "fixes": "Fragmented systems, unautomated growth loops, capacity limits of manual operations", "industry": "Cross-industry", "ideal": "Companies with multiple staff roles that need governance and accountability", "deploy": "Cloud (Cloudflare/Vercel) — managed deploy", "delivery": "3–4 Weeks", "support": "30d defect fix (Basic) · 90d + config help (Pro) · SLA + priority (Ent)", "buy": "Quote via playbeat.digital/services or direct sales contact → USDT/PayPal/bank per invoice", "price": {"big": "$1,080", "sub": "storefront list · USD", "type": "storefront list", "display": "$1,080"}}, {"sku": "PB-SVC-ADM-MULTI", "name": "Multi-role Management Platform", "cat": "Admin Systems", "tier": "Enterprise", "desc": "Multi-tenant operations platform for franchises, branches and partner portals with consolidated HQ reporting.", "feats": ["Tenant-isolated branch/partner portals", "Consolidated HQ analytics + quotas", "SSO/OAuth2 + scheduled digests"], "fixes": "Multi-branch/enterprise complexity, governance gaps, integration debt", "industry": "Cross-industry", "ideal": "Franchises and multi-location businesses standardizing operations", "deploy": "Cloud (Cloudflare/Vercel) — managed deploy", "delivery": "5–6 Weeks", "support": "30d defect fix (Basic) · 90d + config help (Pro) · SLA + priority (Ent)", "buy": "Quote via playbeat.digital/services or direct sales contact → USDT/PayPal/bank per invoice", "price": {"big": "$1,620", "sub": "storefront list · USD", "type": "storefront list", "display": "$1,620"}}, {"sku": "PB-SVC-AUTO-WF", "name": "Business Workflow Automation", "cat": "Automation", "tier": "Basic", "desc": "Eliminate manual copy-paste work by connecting forms, spreadsheets, invoicing and WhatsApp notifications end to end.", "feats": ["Up to 5 cross-app workflows", "Webhook listeners + retry queues", "Automated WhatsApp/Email status updates"], "fixes": "Manual work, weak online presence, scattered customer data, slow follow-up", "industry": "Cross-industry", "ideal": "Any SMB with staff doing repetitive data-entry between systems", "deploy": "Cloud (Cloudflare/Vercel) — managed deploy", "delivery": "10–14 Days", "support": "30d defect fix (Basic) · 90d + config help (Pro) · SLA + priority (Ent)", "buy": "Quote via playbeat.digital/services or direct sales contact → USDT/PayPal/bank per invoice", "price": {"big": "$720", "sub": "storefront list · USD", "type": "storefront list", "display": "$720"}}, {"sku": "PB-SVC-AUTO-CRM", "name": "CRM + Marketing Automation", "cat": "Automation", "tier": "Professional", "desc": "Automated lead nurturing, abandoned-cart recovery and segmented WhatsApp/email campaigns tied to CRM revenue attribution.", "feats": ["Behavior-triggered journeys", "Abandoned-cart recovery + upsells", "Segmentation + UTM attribution"], "fixes": "Fragmented systems, unautomated growth loops, capacity limits of manual operations", "industry": "Cross-industry", "ideal": "E-commerce and service brands that lose revenue to manual follow-up", "deploy": "Cloud (Cloudflare/Vercel) — managed deploy", "delivery": "3–4 Weeks", "support": "30d defect fix (Basic) · 90d + config help (Pro) · SLA + priority (Ent)", "buy": "Quote via playbeat.digital/services or direct sales contact → USDT/PayPal/bank per invoice", "price": {"big": "$1,260", "sub": "storefront list · USD", "type": "storefront list", "display": "$1,260"}}, {"sku": "PB-SVC-AUTO-ENT", "name": "Enterprise Automation Suite", "cat": "Automation", "tier": "Enterprise", "desc": "Background-worker architecture orchestrating inventory syncs, supplier dispatch, billing reconciliation and AI triage.", "feats": ["Distributed job queues + retries", "ERP/gateway/supplier orchestration", "AI ticket classification + SLA escalation"], "fixes": "Multi-branch/enterprise complexity, governance gaps, integration debt", "industry": "Cross-industry", "ideal": "Enterprises with brittle manual integrations between multiple systems", "deploy": "Cloud (Cloudflare/Vercel) — managed deploy", "delivery": "5–7 Weeks", "support": "30d defect fix (Basic) · 90d + config help (Pro) · SLA + priority (Ent)", "buy": "Quote via playbeat.digital/services or direct sales contact → USDT/PayPal/bank per invoice", "price": {"big": "$1,790", "sub": "storefront list · USD", "type": "storefront list", "display": "$1,790"}}, {"sku": "PB-SVC-CUST-MVP", "name": "MVP Web Application", "cat": "Custom Development", "tier": "Basic", "desc": "A launch-ready startup MVP with authentication, core workflows and cloud deployment — with full source ownership.", "feats": ["UI/UX implementation + core journeys", "Auth, database schema, REST APIs", "Production deploy + CI/CD + 2-week stabilization"], "fixes": "Manual work, weak online presence, scattered customer data, slow follow-up", "industry": "Startups & enterprises", "ideal": "Startup founders validating a product without hiring a full engineering team", "deploy": "Cloud (Cloudflare/Vercel) — managed deploy", "delivery": "3–4 Weeks", "support": "30d defect fix (Basic) · 90d + config help (Pro) · SLA + priority (Ent)", "buy": "Quote via playbeat.digital/services or direct sales contact → USDT/PayPal/bank per invoice", "price": {"big": "$900", "sub": "storefront list · USD", "type": "storefront list", "display": "$900"}}, {"sku": "PB-SVC-CUST-SAAS", "name": "SaaS Platform Development", "cat": "Custom Development", "tier": "Professional", "desc": "Subscription-ready multi-tenant SaaS with workspaces, recurring billing, usage limits, webhooks and admin controls.", "feats": ["Multi-tenant workspaces + plan entitlements", "Recurring billing (PayPal/Rapid/Stripe)", "Customer portal + super-admin MRR console"], "fixes": "Fragmented systems, unautomated growth loops, capacity limits of manual operations", "industry": "Startups & enterprises", "ideal": "Founders and companies launching subscription products", "deploy": "Cloud (Cloudflare/Vercel) — managed deploy", "delivery": "5–7 Weeks", "support": "30d defect fix (Basic) · 90d + config help (Pro) · SLA + priority (Ent)", "buy": "Quote via playbeat.digital/services or direct sales contact → USDT/PayPal/bank per invoice", "price": {"big": "$1,620", "sub": "storefront list · USD", "type": "storefront list", "display": "$1,620"}}, {"sku": "PB-SVC-CUST-ENT", "name": "Enterprise Custom Web Application", "cat": "Custom Development", "tier": "Enterprise", "desc": "Fully bespoke engineering: dashboards, portals, SaaS systems, workflow automation, APIs and enterprise administration.", "feats": ["Custom database architecture + APIs", "Multi-tenant auth + RBAC + audit", "Dedicated deployment + SLA docs"], "fixes": "Multi-branch/enterprise complexity, governance gaps, integration debt", "industry": "Startups & enterprises", "ideal": "Enterprises needing tailored systems no off-the-shelf product covers", "deploy": "Cloud (Cloudflare/Vercel) — managed deploy", "delivery": "6–10 Weeks", "support": "30d defect fix (Basic) · 90d + config help (Pro) · SLA + priority (Ent)", "buy": "Quote via playbeat.digital/services or direct sales contact → USDT/PayPal/bank per invoice", "price": {"big": "$2,520", "sub": "storefront list · USD", "type": "storefront list", "display": "$2,520"}}, {"sku": "PB-WL-CRM", "name": "PlayBeat CRM Platform — White-Label License", "cat": "Platform License", "tier": "Basic", "desc": "Your own branded lead-management SaaS (leads, segments, campaigns, multi-seat users) deployed on your domain.", "feats": ["D1-backed lead platform with user roles", "Your brand + domain deployment", "Admin & agent onboarding"], "fixes": "Build-vs-buy cost & time-to-market", "industry": "Agencies, operators & resellers", "ideal": "Marketing agencies and lead-gen businesses reselling CRM capability under their own brand", "deploy": "Your domain, self-hosted or managed", "delivery": "3–4 Weeks", "support": "90d defect fix + updates (Pro/Ent: SLA + priority)", "buy": "Direct sales contact → USDT per invoice", "price": {"big": "Custom quote", "sub": "intl licence list $2,400 · USD", "type": "custom quote", "display": "Custom quote (intl licence list $2,400)"}}, {"sku": "PB-WL-CRM-P", "name": "PlayBeat CRM Platform — Managed Professional", "cat": "Platform License", "tier": "Professional", "desc": "White-label CRM plus custom lead sources, enrichment pipeline and campaign automation configured for your niche.", "feats": ["Custom discovery sources", "Enrichment + verification pipeline", "Campaign automation + team training"], "fixes": "Build-vs-buy cost & time-to-market", "industry": "Agencies, operators & resellers", "ideal": "Lead-gen agencies scaling outbound for multiple clients", "deploy": "Your domain, self-hosted or managed", "delivery": "4–6 Weeks", "support": "90d defect fix + updates (Pro/Ent: SLA + priority)", "buy": "Direct sales contact → USDT per invoice", "price": {"big": "Custom quote", "sub": "intl licence list $5,800 · USD", "type": "custom quote", "display": "Custom quote (intl licence list $5,800)"}}, {"sku": "PB-WL-CRM-E", "name": "PlayBeat CRM Platform — Enterprise Multi-Seat", "cat": "Platform License", "tier": "Enterprise", "desc": "Enterprise white-label CRM: custom modules, SLA support, security review and dedicated onboarding.", "feats": ["Custom modules + integrations", "Security review + SLA", "Dedicated onboarding + priority support"], "fixes": "Build-vs-buy cost & time-to-market", "industry": "Agencies, operators & resellers", "ideal": "Enterprise sales organizations and BPOs standardizing multi-team outbound", "deploy": "Your domain, self-hosted or managed", "delivery": "6–8 Weeks", "support": "90d defect fix + updates (Pro/Ent: SLA + priority)", "buy": "Direct sales contact → USDT per invoice", "price": {"big": "Custom quote", "sub": "intl licence list $9,900 · USD", "type": "custom quote", "display": "Custom quote (intl licence list $9,900)"}}, {"sku": "PB-WL-COMM", "name": "PlayBeat Commerce Platform — White-Label License", "cat": "Platform License", "tier": "Basic", "desc": "Deploy the proven PlayBeat commerce stack (storefront + admin + payment rails + catalog CMS) as your own branded store.", "feats": ["Storefront + admin deployment on your domain", "Payment rails configuration (Rapid/PayPal/manual)", "Catalog import + handover docs"], "fixes": "Build-vs-buy cost & time-to-market", "industry": "Agencies, operators & resellers", "ideal": "Entrepreneurs launching a digital-products or retail store without building from zero", "deploy": "Your domain, self-hosted or managed", "delivery": "3–4 Weeks", "support": "90d defect fix + updates (Pro/Ent: SLA + priority)", "buy": "Direct sales contact → USDT per invoice", "price": {"big": "Custom quote", "sub": "intl licence list $2,200 · USD", "type": "custom quote", "display": "Custom quote (intl licence list $2,200)"}}, {"sku": "PB-WL-COMM-P", "name": "PlayBeat Commerce Platform — Supplier-Integrated", "cat": "Platform License", "tier": "Professional", "desc": "White-label commerce plus automated supplier catalog sync, margin pricing engine and Google Shopping feeds.", "feats": ["Supplier API catalog sync (6,500+ SKU capable)", "Automated margin pricing engine", "Google Shopping feed automation"], "fixes": "Build-vs-buy cost & time-to-market", "industry": "Agencies, operators & resellers", "ideal": "Established digital-goods retailers automating catalog and fulfillment", "deploy": "Your domain, self-hosted or managed", "delivery": "4–6 Weeks", "support": "90d defect fix + updates (Pro/Ent: SLA + priority)", "buy": "Direct sales contact → USDT per invoice", "price": {"big": "Custom quote", "sub": "intl licence list $5,200 · USD", "type": "custom quote", "display": "Custom quote (intl licence list $5,200)"}}, {"sku": "PB-WL-COMM-E", "name": "PlayBeat Commerce Platform — Enterprise Multi-Store", "cat": "Platform License", "tier": "Enterprise", "desc": "Multi-store deployment, custom integrations, fraud workflow tuning and SLA support.", "feats": ["Multi-store architecture", "Custom gateway/integration work", "SLA support + ops runbooks"], "fixes": "Build-vs-buy cost & time-to-market", "industry": "Agencies, operators & resellers", "ideal": "Marketplace operators and retail groups running multiple storefronts", "deploy": "Your domain, self-hosted or managed", "delivery": "6–8 Weeks", "support": "90d defect fix + updates (Pro/Ent: SLA + priority)", "buy": "Direct sales contact → USDT per invoice", "price": {"big": "Custom quote", "sub": "intl licence list $8,900 · USD", "type": "custom quote", "display": "Custom quote (intl licence list $8,900)"}}, {"sku": "PB-WL-TV", "name": "PlayBeat LIVE TV Platform — White-Label License", "cat": "Platform License", "tier": "Basic", "desc": "Your own branded streaming-subscription storefront with channel management and subscription plans.", "feats": ["Channel/plan catalog + storefront", "Subscription checkout integration", "Player + line management console"], "fixes": "Build-vs-buy cost & time-to-market", "industry": "Agencies, operators & resellers", "ideal": "IPTV resellers and media entrepreneurs needing a professional storefront", "deploy": "Your domain, self-hosted or managed", "delivery": "3 Weeks", "support": "90d defect fix + updates (Pro/Ent: SLA + priority)", "buy": "Direct sales contact → USDT per invoice", "price": {"big": "Custom quote", "sub": "intl licence list $1,900 · USD", "type": "custom quote", "display": "Custom quote (intl licence list $1,900)"}}, {"sku": "PB-WL-TV-P", "name": "PlayBeat LIVE TV Platform — Operator Edition", "cat": "Platform License", "tier": "Professional", "desc": "White-label TV platform plus provisioning automation, reseller hierarchy and payment automation.", "feats": ["Automated line provisioning", "Reseller hierarchy + commissions", "Payment + renewal automation"], "fixes": "Build-vs-buy cost & time-to-market", "industry": "Agencies, operators & resellers", "ideal": "IPTV operators managing reseller networks", "deploy": "Your domain, self-hosted or managed", "delivery": "4–5 Weeks", "support": "90d defect fix + updates (Pro/Ent: SLA + priority)", "buy": "Direct sales contact → USDT per invoice", "price": {"big": "Custom quote", "sub": "intl licence list $4,500 · USD", "type": "custom quote", "display": "Custom quote (intl licence list $4,500)"}}, {"sku": "PB-WL-TV-E", "name": "PlayBeat LIVE TV Platform — Network Edition", "cat": "Platform License", "tier": "Enterprise", "desc": "Full IPTV commerce network: multi-region plans, custom player integrations and SLA support.", "feats": ["Multi-region plan architecture", "Custom player/EPG integrations", "SLA + network ops support"], "fixes": "Build-vs-buy cost & time-to-market", "industry": "Agencies, operators & resellers", "ideal": "Established IPTV networks commercializing at scale", "deploy": "Your domain, self-hosted or managed", "delivery": "6–8 Weeks", "support": "90d defect fix + updates (Pro/Ent: SLA + priority)", "buy": "Direct sales contact → USDT per invoice", "price": {"big": "Custom quote", "sub": "intl licence list $7,500 · USD", "type": "custom quote", "display": "Custom quote (intl licence list $7,500)"}}, {"sku": "PB-WL-INBOX", "name": "Omnichannel Inbox Suite — White-Label License", "cat": "Platform License", "tier": "Basic", "desc": "Branded Facebook Messenger + WhatsApp + web-inquiry inbox with reply management for client teams.", "feats": ["Messenger/WhatsApp/web inbox", "Team replies + message history", "Domain + brand deployment"], "fixes": "Build-vs-buy cost & time-to-market", "industry": "Agencies, operators & resellers", "ideal": "Agencies and support teams centralizing client conversations", "deploy": "Your domain, self-hosted or managed", "delivery": "3–4 Weeks", "support": "90d defect fix + updates (Pro/Ent: SLA + priority)", "buy": "Direct sales contact → USDT per invoice", "price": {"big": "Custom quote", "sub": "intl licence list $2,100 · USD", "type": "custom quote", "display": "Custom quote (intl licence list $2,100)"}}, {"sku": "PB-WL-INBOX-P", "name": "Omnichannel Inbox Suite — Automation Edition", "cat": "Platform License", "tier": "Professional", "desc": "White-label inbox plus auto-replies, lead qualification bots and CRM webhook sync.", "feats": ["Auto-reply + qualification bots", "CRM/webhook sync", "Conversation analytics"], "fixes": "Build-vs-buy cost & time-to-market", "industry": "Agencies, operators & resellers", "ideal": "Customer-service outsourcing teams standardizing channel operations", "deploy": "Your domain, self-hosted or managed", "delivery": "4–6 Weeks", "support": "90d defect fix + updates (Pro/Ent: SLA + priority)", "buy": "Direct sales contact → USDT per invoice", "price": {"big": "Custom quote", "sub": "intl licence list $4,800 · USD", "type": "custom quote", "display": "Custom quote (intl licence list $4,800)"}}, {"sku": "PB-WL-INBOX-E", "name": "Omnichannel Inbox Suite — Enterprise Desk", "cat": "Platform License", "tier": "Enterprise", "desc": "Enterprise communication desk: custom channel integrations, compliance archives and SLA support.", "feats": ["Custom channel integrations", "Compliance message archives", "SLA + enterprise onboarding"], "fixes": "Build-vs-buy cost & time-to-market", "industry": "Agencies, operators & resellers", "ideal": "Multi-brand enterprises unifying customer communication", "deploy": "Your domain, self-hosted or managed", "delivery": "6–8 Weeks", "support": "90d defect fix + updates (Pro/Ent: SLA + priority)", "buy": "Direct sales contact → USDT per invoice", "price": {"big": "Custom quote", "sub": "intl licence list $8,200 · USD", "type": "custom quote", "display": "Custom quote (intl licence list $8,200)"}}];
+var CANON_BASE = 'https://playbeat.digital/services/';
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function findP(sku){for(var i=0;i<PRODUCTS.length;i++){if(PRODUCTS[i].sku===sku)return PRODUCTS[i];}return null;}
+function openModal(sku){
+  var p=findP(sku); if(!p)return;
+  var feats=(p.feats||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('');
+  document.getElementById('mbody').innerHTML =
+    '<div class="ctop"><span class="tier">'+esc(p.tier)+'</span><span class="ccat">'+esc(p.cat)+'</span></div>'
+    +'<h3>'+esc(p.name)+'</h3>'
+    +'<div class="msku">'+esc(p.sku)+'</div>'
+    +'<div class="mprice"><strong>'+esc(p.price.big)+'</strong><span>'+esc(p.price.sub)+'</span></div>'
+    +'<p class="mdesc">'+esc(p.desc)+'</p>'
+    +'<div class="mgrid">'
+    +'<div class="mcell"><div class="k">Delivery</div><div class="v">'+esc(p.delivery)+'</div></div>'
+    +'<div class="mcell"><div class="k">Support</div><div class="v">'+esc(p.support)+'</div></div>'
+    +'<div class="mcell"><div class="k">Deployment</div><div class="v">'+esc(p.deploy)+'</div></div>'
+    +'<div class="mcell"><div class="k">Target industry</div><div class="v">'+esc(p.industry)+'</div></div>'
+    +'<div class="mcell"><div class="k">Ideal customer</div><div class="v">'+esc(p.ideal)+'</div></div>'
+    +'<div class="mcell"><div class="k">What it fixes</div><div class="v">'+esc(p.fixes)+'</div></div>'
+    +'</div>'
+    +'<div class="msec"><div class="k">What is included</div><ul>'+feats+'</ul></div>'
+    +'<div class="msec"><div class="k">How to buy</div><div style="font-size:.9rem;color:var(--muted)">'+esc(p.buy)+'</div></div>'
+    +'<div class="macts">'
+    +'<button class="btn ghost" type="button" onclick="copyLink(\''+p.sku+'\')">Copy product link</button>'
+    +'<button class="btn ghost" type="button" onclick="closeModal()">Back to catalog</button>'
+    +'</div>'
+    +'<div class="mnote">Ordering is quotation-based: you receive an invoice with a unique reference (PB-YYYYMMDD-NNN) before payment; USDT TRC-20 amounts must match the invoice to the cent; delivery starts after on-chain verification (15+ TRON confirmations).</div>';
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow='';
+}
+function productUrl(sku){
+  if(location.protocol==='http:'||location.protocol==='https:'){
+    return location.href.split('#')[0]+'#'+sku;
+  }
+  return CANON_BASE+'#'+sku;
+}
+function copyLink(sku){
+  var url=productUrl(sku);
+  function done(){var b=event.target&&event.target; if(b){var t=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=t;},1400);}}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(function(){done();},function(){fallback();});
+  }else{fallback();}
+  function fallback(){
+    var ta=document.createElement('textarea');ta.value=url;document.body.appendChild(ta);
+    ta.select();try{document.execCommand('copy');done();}catch(e){window.prompt('Copy this product link:',url);}
+    document.body.removeChild(ta);
+  }
+}
+function filterCards(){
+  var qv=document.getElementById('q').value.trim().toLowerCase();
+  var cards=document.querySelectorAll('.card');
+  var shown=0;
+  cards.forEach(function(c){
+    var hit=!qv||c.getAttribute('data-search').indexOf(qv)!==-1;
+    c.style.display=hit?'':'none';
+    if(hit)shown++;
+  });
+  document.getElementById('nores').style.display=shown?'none':'block';
+}
+document.getElementById('q').addEventListener('input',filterCards);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+function openFromHash(){
+  var h=decodeURIComponent((location.hash||'').replace(/^#/,''));
+  if(h&&findP(h))openModal(h);
+}
+window.addEventListener('hashchange',openFromHash);
+window.addEventListener('load',openFromHash);
+</script>
+</body>
+</html>

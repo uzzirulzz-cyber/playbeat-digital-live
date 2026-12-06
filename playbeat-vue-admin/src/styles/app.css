@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-gray-50 text-gray-700 text-sm;
+  }
+}
+
+@layer components {
+  .pb-card {
+    @apply bg-white border border-gray-200 rounded-xl;
+  }
+  .pb-table {
+    @apply min-w-full divide-y divide-gray-200;
+  }
+  .pb-table thead th {
+    @apply px-4 py-2.5 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap;
+  }
+  .pb-table tbody td {
+    @apply px-4 py-2.5 text-sm text-gray-600 whitespace-nowrap;
+  }
+  .pb-table tbody tr:hover {
+    @apply bg-gray-50/60;
+  }
+  .pb-input {
+    @apply w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-400 disabled:bg-gray-100 disabled:cursor-not-allowed;
+  }
+}

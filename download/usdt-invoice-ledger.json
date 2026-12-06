@@ -1,0 +1,33 @@
+{
+ "_schema": "USDT invoice ledger \u2014 PlayBeat Digital. An invoice moves to paid-verified ONLY after: official USDT TRC-20 contract, recipient = official wallet, amount == invoiced to the cent, tx SUCCESS, >=15 TRON confirmations, and playbeat.digital /api/payments/usdt/verify returns verified:true. Explorer hash is the only accepted proof.",
+ "_referenceScheme": "PB-YYYYMMDD-NNN",
+ "_watcher": "scripts/usdt_watch_1129.py",
+ "asOf": "2026-11-29",
+ "invoices": [
+  {
+   "reference": "PB-20261129-001",
+   "leadId": "PB-L-0051",
+   "company": "MFD Solution Services",
+   "sku": "PB-SVC-BW-PORTAL",
+   "tier": "Enterprise",
+   "amountUsd": 6400.0,
+   "issuedAt": "2026-11-29",
+   "status": "offered",
+   "sentTo": "ehsan@finsoulnetwork.com",
+   "quotationMessageId": "<179593571915.4818.2057030584252152193@playbeat.digital>"
+  },
+  {
+   "reference": "PB-20261129-002",
+   "leadId": "PB-L-0051",
+   "company": "MFD Solution Services",
+   "sku": "PB-SVC-BW-CMS",
+   "tier": "Professional",
+   "amountUsd": 3100.0,
+   "issuedAt": "2026-11-29",
+   "status": "offered",
+   "sentTo": "ehsan@finsoulnetwork.com",
+   "quotationMessageId": "<179593571915.4818.2057030584252152193@playbeat.digital>"
+  }
+ ],
+ "revenueVerifiedUsd": 0.0
+}

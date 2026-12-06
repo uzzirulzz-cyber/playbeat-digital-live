@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ads-txt",
+  "main": "worker.js",
+  "compatibility_date": "2025-01-01",
+  "kv_namespaces": [
+    {
+      "binding": "PLAYBEAT_KV",
+      "id": "bcc870e4a4b24a08b7b110a1c86a7b3e"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}

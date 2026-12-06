@@ -1,0 +1,63 @@
+{
+ "date": "2026-11-29",
+ "dispatch": 2,
+ "sender": "sales@playbeat.digital",
+ "results": [
+  {
+   "leadId": "PB-L-0001",
+   "to": "info.dubai@barnes-international.com",
+   "subject": "BARNES Dubai \u2014 map search and per-agent portals for a 1B+ AED listings operation",
+   "file": "2026-11-25_PB-L-0001_BARNES-Dubai_first-touch.md",
+   "status": "SENT",
+   "messageId": "<179592873616.2843.8847757063524578620@playbeat.digital>"
+  },
+  {
+   "leadId": "PB-L-0032",
+   "to": "info@fundedtradingplus.com",
+   "subject": "A branded market terminal for your 60,000+ traders",
+   "file": "2026-11-29_PB-L-0032_Funded-Trading-Plus_first-touch.md",
+   "status": "SENT",
+   "messageId": "<179592873894.2843.14073377736418198850@playbeat.digital>"
+  },
+  {
+   "leadId": "PB-L-0005",
+   "to": "info@providentestate.com",
+   "subject": "Enquiry routing across your 4,000-listing portfolio",
+   "file": "2026-11-27_PB-L-0005_Provident-Estate_first-touch.md",
+   "status": "SENT",
+   "messageId": "<179592874272.2843.11763067565230580781@playbeat.digital>"
+  },
+  {
+   "leadId": "PB-L-0012",
+   "to": "support@digitalnexa.com",
+   "subject": "Enrichment and verification behind your 300+-client lead delivery",
+   "file": "2026-11-27_PB-L-0012_Digital-Nexa_first-touch.md",
+   "status": "SENT",
+   "messageId": "<179592874649.2843.914659023089783446@playbeat.digital>"
+  },
+  {
+   "leadId": "PB-L-0009",
+   "to": "info@discoverysummer.com",
+   "subject": "One system for your five summer locations plus online classes",
+   "file": "2026-11-27_PB-L-0009_Discovery-Summer_first-touch.md",
+   "status": "SENT",
+   "messageId": "<179592875026.2843.6073524034385061731@playbeat.digital>"
+  },
+  {
+   "leadId": "PB-L-0023",
+   "to": "leads@leadsdubai.com",
+   "subject": "Verification depth behind your pay-per-lead delivery",
+   "file": "2026-11-28_PB-L-0023_Leads-Dubai_first-touch.md",
+   "status": "SENT",
+   "messageId": "<179592875409.2843.969600651250109117@playbeat.digital>"
+  },
+  {
+   "leadId": "PB-L-0033",
+   "to": "info@ibt.global",
+   "subject": "One inbox for 100M+ interactions",
+   "file": "2026-11-29_PB-L-0033_IBT_first-touch.md",
+   "status": "SENT",
+   "messageId": "<179592875787.2843.5239803627347487480@playbeat.digital>"
+  }
+ ]
+}

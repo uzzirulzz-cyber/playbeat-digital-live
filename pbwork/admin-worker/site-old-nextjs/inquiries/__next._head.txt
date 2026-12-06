@@ -1,0 +1,5 @@
+1:"$Sreact.fragment"
+2:I[9755,["/_next/static/chunks/4536feab7746c5a9.js","/_next/static/chunks/6af41f9fc6b3d04b.js"],"ViewportBoundary"]
+3:I[9755,["/_next/static/chunks/4536feab7746c5a9.js","/_next/static/chunks/6af41f9fc6b3d04b.js"],"MetadataBoundary"]
+4:"$Sreact.suspense"
+0:{"buildId":"alTDV-ViqiO9IPsoSrcmx","rsc":["$","$1","h",{"children":[null,["$","$L2",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L3",null,{"children":["$","$4",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"PlayBeat Admin Console"}],["$","meta","1",{"name":"description","content":"PlayBeat merchant administration — orders, catalog, CRM and integrations."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"loading":null,"isPartial":false}

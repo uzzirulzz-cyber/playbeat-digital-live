@@ -1,0 +1,156 @@
+section,sku,name,priceUsd,pricePkr,pkg,url
+Business Service,PB-SVC-BW-CORP,Premium Corporate Business Website,540,149000,Basic,https://playbeat.digital/product/PB-SVC-BW-CORP
+Business Service,PB-SVC-BW-CMS,Enterprise Company Website + Admin CMS,900,249000,Professional,https://playbeat.digital/product/PB-SVC-BW-CMS
+Business Service,PB-SVC-BW-PORTAL,Custom Multi-page Business Portal,1080,299000,Enterprise,https://playbeat.digital/product/PB-SVC-BW-PORTAL
+Business Service,PB-SVC-EC-STORE,Premium E-Commerce Store,720,199000,Basic,https://playbeat.digital/product/PB-SVC-EC-STORE
+Business Service,PB-SVC-EC-DIGI,Digital Products Marketplace,990,275000,Professional,https://playbeat.digital/product/PB-SVC-EC-DIGI
+Business Service,PB-SVC-EC-PLAT,Premium E-Commerce Platform (Products + Services + Admin CMS),1080,299000,Professional,https://playbeat.digital/product/PB-SVC-EC-PLAT
+Business Service,PB-SVC-EC-MULTI,Multi-category Marketplace + Admin,1440,399000,Enterprise,https://playbeat.digital/product/PB-SVC-EC-MULTI
+Business Service,PB-SVC-CRM-DASH,Business CRM Dashboard,810,225000,Basic,https://playbeat.digital/product/PB-SVC-CRM-DASH
+Business Service,PB-SVC-CRM-SALES,Sales + Leads CRM,1080,299000,Professional,https://playbeat.digital/product/PB-SVC-CRM-SALES
+Business Service,PB-SVC-CRM-OMNI,Omnichannel CRM — Email + WhatsApp + Leads,1620,449000,Enterprise,https://playbeat.digital/product/PB-SVC-CRM-OMNI
+Business Service,PB-SVC-CRM-ENT,Enterprise Operations & Communication CRM,2160,599000,Enterprise,https://playbeat.digital/product/PB-SVC-CRM-ENT
+Business Service,PB-SVC-LEAD-DASH,Lead Management Dashboard,720,199000,Basic,https://playbeat.digital/product/PB-SVC-LEAD-DASH
+Business Service,PB-SVC-LEAD-AUTO,Automated Lead Intelligence Platform,1260,349000,Professional,https://playbeat.digital/product/PB-SVC-LEAD-AUTO
+Business Service,PB-SVC-LEAD-PULSE,Enterprise Lead Pulse System,1980,549000,Enterprise,https://playbeat.digital/product/PB-SVC-LEAD-PULSE
+Business Service,PB-SVC-RE-AGENCY,Real Estate Agency Website,720,199000,Basic,https://playbeat.digital/product/PB-SVC-RE-AGENCY
+Business Service,PB-SVC-RE-PORTAL,Property Listing Portal + Admin,1260,349000,Professional,https://playbeat.digital/product/PB-SVC-RE-PORTAL
+Business Service,PB-SVC-RE-MAPS,Premium Property Marketplace + Maps/Agents,1790,499000,Enterprise,https://playbeat.digital/product/PB-SVC-RE-MAPS
+Business Service,PB-SVC-EDU-WEB,Online Course Website,720,199000,Basic,https://playbeat.digital/product/PB-SVC-EDU-WEB
+Business Service,PB-SVC-EDU-LMS,Learning Management System (LMS),1260,349000,Professional,https://playbeat.digital/product/PB-SVC-EDU-LMS
+Business Service,PB-SVC-EDU-AI,AI Language Learning Platform,1790,499000,Enterprise,https://playbeat.digital/product/PB-SVC-EDU-AI
+Business Service,PB-SVC-FIN-DASH,Financial Analytics Dashboard,900,249000,Basic,https://playbeat.digital/product/PB-SVC-FIN-DASH
+Business Service,PB-SVC-FIN-ASSET,Digital Asset Market Dashboard,1260,349000,Professional,https://playbeat.digital/product/PB-SVC-FIN-ASSET
+Business Service,PB-SVC-FIN-PLAT,Custom FinTech Web Platform,2160,599000,Enterprise,https://playbeat.digital/product/PB-SVC-FIN-PLAT
+Business Service,PB-SVC-ADM-DASH,Custom Admin Dashboard,540,149000,Basic,https://playbeat.digital/product/PB-SVC-ADM-DASH
+Business Service,PB-SVC-ADM-RBAC,Enterprise Admin Panel + RBAC,1080,299000,Professional,https://playbeat.digital/product/PB-SVC-ADM-RBAC
+Business Service,PB-SVC-ADM-MULTI,Multi-role Management Platform,1620,449000,Enterprise,https://playbeat.digital/product/PB-SVC-ADM-MULTI
+Business Service,PB-SVC-AUTO-WF,Business Workflow Automation,720,199000,Basic,https://playbeat.digital/product/PB-SVC-AUTO-WF
+Business Service,PB-SVC-AUTO-CRM,CRM + Marketing Automation,1260,349000,Professional,https://playbeat.digital/product/PB-SVC-AUTO-CRM
+Business Service,PB-SVC-AUTO-ENT,Enterprise Automation Suite,1790,499000,Enterprise,https://playbeat.digital/product/PB-SVC-AUTO-ENT
+Business Service,PB-SVC-CUST-MVP,MVP Web Application,900,249000,Basic,https://playbeat.digital/product/PB-SVC-CUST-MVP
+Business Service,PB-SVC-CUST-SAAS,SaaS Platform Development,1620,449000,Professional,https://playbeat.digital/product/PB-SVC-CUST-SAAS
+Business Service,PB-SVC-CUST-ENT,Enterprise Custom Web Application,2520,699000,Enterprise,https://playbeat.digital/product/PB-SVC-CUST-ENT
+Digital Product,PB-DIG-101,The Forest PC Steam Pre Loaded Account,0.89,248,Steam,https://playbeat.digital/product/PB-DIG-101
+Digital Product,PB-DIG-102,Sid Meier's Civilization VI PC Steam Preloaded Account,2.99,833,Steam,https://playbeat.digital/product/PB-DIG-102
+Digital Product,PB-DIG-103,Sniper Ghost Warrior Contracts 2 PC Steam Pre Loaded Account,3.29,916,Steam,https://playbeat.digital/product/PB-DIG-103
+Digital Product,PB-DIG-104,Kingdom Come: Deliverance PC Steam Pre Loaded Account,3.99,1111,Steam,https://playbeat.digital/product/PB-DIG-104
+Digital Product,PB-DIG-105,Suicide Squad: Kill the Justice League PC Steam Preloaded Account,3.99,1111,Steam,https://playbeat.digital/product/PB-DIG-105
+Digital Product,PB-DIG-106,High On Life PC Steam Preloaded Account,6.99,1947,Steam,https://playbeat.digital/product/PB-DIG-106
+Digital Product,PB-DIG-107,Ready or Not PC Steam Preloaded Account,7.59,2114,Steam,https://playbeat.digital/product/PB-DIG-107
+Digital Product,PB-DIG-108,Battlefield 2042 XBOX One ARS,7.85,2186,Xbox,https://playbeat.digital/product/PB-DIG-108
+Digital Product,PB-DIG-109,X-Plane 11 PC Steam Preloaded Account,8.59,2392,Steam,https://playbeat.digital/product/PB-DIG-109
+Digital Product,PB-DIG-110,GRID Legends XBOX One / Series X|S ARS,9.39,2615,Xbox,https://playbeat.digital/product/PB-DIG-110
+Digital Product,PB-DIG-111,Battlefield 2042 XBOX Series X|S ARS,9.99,2782,Xbox,https://playbeat.digital/product/PB-DIG-111
+Digital Product,PB-DIG-112,iTunes SEK 50 SE Card,6.09,1696,PC,https://playbeat.digital/product/PB-DIG-112
+Digital Product,PB-DIG-113,R$30 PlayStation PSN Card BR,8.14,2267,PlayStation,https://playbeat.digital/product/PB-DIG-113
+Digital Product,PB-DIG-114,Steam Wallet Code 300 ARS - Argentina Peso,4.26,1186,Steam,https://playbeat.digital/product/PB-DIG-114
+Digital Product,PB-DIG-115,Steam Wallet Code 500 ARS - Argentina Peso,7.1,1977,Steam,https://playbeat.digital/product/PB-DIG-115
+Digital Product,PB-DIG-116,Amazon $1 Gift Card US,1.59,443,PC,https://playbeat.digital/product/PB-DIG-116
+Digital Product,PB-DIG-117,£50 PSN PlayStation Network Card UK,86.94,24213,PlayStation,https://playbeat.digital/product/PB-DIG-117
+Digital Product,PB-DIG-118,MotoGP 26 EU Nintendo Switch CD Key,38.37,10686,Nintendo,https://playbeat.digital/product/PB-DIG-118
+Digital Product,PB-DIG-119,Xbox Live 6 Month Gold Subscription (Turkey),18.99,5289,Xbox,https://playbeat.digital/product/PB-DIG-119
+Digital Product,PB-DIG-120,iTunes $2 USD Gift Code,2.49,693,PC,https://playbeat.digital/product/PB-DIG-120
+Digital Product,PB-DIG-121,Xbox Live Gold 12 Month Brazil Region,29.75,8285,Xbox,https://playbeat.digital/product/PB-DIG-121
+Digital Product,PB-DIG-122,Playstation Plus 1 (30 day) Month Membership Code (UK),10.7,2980,PlayStation,https://playbeat.digital/product/PB-DIG-122
+Digital Product,PB-DIG-123,£12 PlayStation PSN Card UK,29.9,8327,PlayStation,https://playbeat.digital/product/PB-DIG-123
+Digital Product,PB-DIG-124,Xbox Game Pass Ultimate - 1 Month XBOX One / Series X|S / Windows 10 CD Key (NON-STACKABLE) US,12.12,3375,Xbox,https://playbeat.digital/product/PB-DIG-124
+Digital Product,PB-DIG-125,£5 PlayStation PSN Card UK,6.39,1780,PlayStation,https://playbeat.digital/product/PB-DIG-125
+Digital Product,PB-DIG-126,£40 Xbox Gift Card UK,53.29,14841,Xbox,https://playbeat.digital/product/PB-DIG-126
+Digital Product,PB-DIG-127,Amazon SAR10 Gift Card KSA,3.99,1111,PC,https://playbeat.digital/product/PB-DIG-127
+Digital Product,PB-DIG-128,Google Play Gift Card TL100 Turkey,3.99,1111,PC,https://playbeat.digital/product/PB-DIG-128
+Digital Product,PB-DIG-129,iTunes $5 USD Gift Code,5.99,1668,PC,https://playbeat.digital/product/PB-DIG-129
+Digital Product,PB-DIG-130,Call of Duty: Black Ops 6 BETA Access CD Key (PSN/XBOX Only),9.99,2782,Xbox,https://playbeat.digital/product/PB-DIG-130
+Digital Product,PB-DIG-131,MotoGP 26 EU Nintendo Switch 2 CD Key,36.91,10279,Nintendo,https://playbeat.digital/product/PB-DIG-131
+Digital Product,PB-DIG-132,Amazon CAD$5 Gift Card Canada,5.62,1565,PC,https://playbeat.digital/product/PB-DIG-132
+Digital Product,PB-DIG-133,Google Play SAR20 KSA,6.99,1947,PC,https://playbeat.digital/product/PB-DIG-133
+Digital Product,PB-DIG-134,$3 PSN US Card,3.59,1000,PlayStation,https://playbeat.digital/product/PB-DIG-134
+Digital Product,PB-DIG-135,STEAM GIFT CARD $2 USD US,3.59,1000,Steam,https://playbeat.digital/product/PB-DIG-135
+Digital Product,PB-DIG-136,Steam Gift Card $10 HKD - For USD Currency Accounts,10.51,2927,Steam,https://playbeat.digital/product/PB-DIG-136
+Digital Product,PB-DIG-137,Playstation Plus 12 Month UK Offer,42.99,11973,PlayStation,https://playbeat.digital/product/PB-DIG-137
+Digital Product,PB-DIG-138,iTunes $10 USD Gift Code,10.99,3061,PC,https://playbeat.digital/product/PB-DIG-138
+Digital Product,PB-DIG-139,$20 Xbox Gift Card US,19.98,5564,Xbox,https://playbeat.digital/product/PB-DIG-139
+Digital Product,PB-DIG-140,Amazon $5 Gift Card US,5.99,1668,PC,https://playbeat.digital/product/PB-DIG-140
+Digital Product,PB-DIG-141,Amazon £5 Gift Card UK,7.59,2114,PC,https://playbeat.digital/product/PB-DIG-141
+Digital Product,PB-DIG-142,STEAM GIFT CARD $15 USD US,18.18,5063,Steam,https://playbeat.digital/product/PB-DIG-142
+Digital Product,PB-DIG-143,Xbox Gift Card Poland 20 PL,7.16,1994,Xbox,https://playbeat.digital/product/PB-DIG-143
+Digital Product,PB-DIG-144,Amazon CAD$10 Gift Card Canada,9.25,2576,PC,https://playbeat.digital/product/PB-DIG-144
+Digital Product,PB-DIG-145,Xbox Game Pass Essential - 1 Month IN,9.93,2766,Xbox,https://playbeat.digital/product/PB-DIG-145
+Digital Product,PB-DIG-146,Google Play SAR30 KSA,9.99,2782,PC,https://playbeat.digital/product/PB-DIG-146
+Digital Product,PB-DIG-147,Xbox Game Pass Core 3 Month MX,21.96,6116,Xbox,https://playbeat.digital/product/PB-DIG-147
+Digital Product,PB-DIG-148,Xbox Gift Card Poland 70 PL,22.07,6146,Xbox,https://playbeat.digital/product/PB-DIG-148
+Digital Product,PB-DIG-149,Steam Gift Card $160 HKD,26.38,7347,Steam,https://playbeat.digital/product/PB-DIG-149
+Digital Product,PB-DIG-150,Xbox €25 EUR Gift Card,35.43,9867,Xbox,https://playbeat.digital/product/PB-DIG-150
+Digital Product,PB-DIG-151,Steam Gift Card $30 HKD - For USD Currency Accounts,35.97,10018,Steam,https://playbeat.digital/product/PB-DIG-151
+Digital Product,PB-DIG-152,iTunes $6 US Card,6.99,1947,PC,https://playbeat.digital/product/PB-DIG-152
+Digital Product,PB-DIG-153,Xbox Game Pass Ultimate - 1 Month XBOX One / Series X|S / PC CD Key (NON-STACKABLE) IN,16.25,4526,Xbox,https://playbeat.digital/product/PB-DIG-153
+Digital Product,PB-DIG-154,Steam Wallet Card S$30 SG Activation Code,32.25,8982,Steam,https://playbeat.digital/product/PB-DIG-154
+Digital Product,PB-DIG-155,Steam Gift Card $300 HKD,51.52,14348,Steam,https://playbeat.digital/product/PB-DIG-155
+Digital Product,PB-DIG-156,Roblox Game eCard 4500 Robux US XBOX One Key,54.9,15290,Xbox,https://playbeat.digital/product/PB-DIG-156
+Digital Product,PB-DIG-157,Fortnite 1000 V-Bucks Epic Games CD Key,82.42,22954,PC,https://playbeat.digital/product/PB-DIG-157
+Digital Product,PB-DIG-158,EA SPORTS FC 26 - Pre-Order Bonus DLC EU Nintendo Switch CD Key,2.95,822,Nintendo,https://playbeat.digital/product/PB-DIG-158
+Digital Product,PB-DIG-159,Steam Gift Card ₹99 INR,3.35,933,Steam,https://playbeat.digital/product/PB-DIG-159
+Digital Product,PB-DIG-160,Steam Gift Card ₺100 TR,3.87,1078,Steam,https://playbeat.digital/product/PB-DIG-160
+Digital Product,PB-DIG-161,Spotify 3-month Premium EU Trial Pass (ONLY FOR NEW ACCOUNTS),8.26,2300,PC,https://playbeat.digital/product/PB-DIG-161
+Digital Product,PB-DIG-162,Xbox Game Pass Core 3 Month AR,11.26,3136,Xbox,https://playbeat.digital/product/PB-DIG-162
+Digital Product,PB-DIG-163,$10 Xbox Gift Card US,11.43,3183,Xbox,https://playbeat.digital/product/PB-DIG-163
+Digital Product,PB-DIG-164,Steam Gift Card $300 TWD,12.39,3451,Steam,https://playbeat.digital/product/PB-DIG-164
+Digital Product,PB-DIG-165,€10 XBOX LIVE Germany,12.59,3506,Xbox,https://playbeat.digital/product/PB-DIG-165
+Digital Product,PB-DIG-166,$10 Google Play Gift Card US,12.64,3520,PC,https://playbeat.digital/product/PB-DIG-166
+Digital Product,PB-DIG-167,Xbox Game Pass Ultimate - 14 days Trial (Only New Accounts) US,15.32,4267,Xbox,https://playbeat.digital/product/PB-DIG-167
+Digital Product,PB-DIG-168,Xbox Game Pass Ultimate - 14 Day Trial (Only New Accounts),17.83,4966,Xbox,https://playbeat.digital/product/PB-DIG-168
+Digital Product,PB-DIG-169,Xbox Game Pass Ultimate 1 Month EU,19.08,5314,Xbox,https://playbeat.digital/product/PB-DIG-169
+Digital Product,PB-DIG-170,Nintendo eShop $20 Gift Cards US,19.69,5484,Nintendo,https://playbeat.digital/product/PB-DIG-170
+Digital Product,PB-DIG-171,Xbox Game Pass Core 3 Month,26.34,7336,Xbox,https://playbeat.digital/product/PB-DIG-171
+Digital Product,PB-DIG-172,Nintendo eShop Prepaid Card €25 EU Key,30.06,8372,Nintendo,https://playbeat.digital/product/PB-DIG-172
+Digital Product,PB-DIG-173,Amazon £20 UK,36.11,10057,PC,https://playbeat.digital/product/PB-DIG-173
+Digital Product,PB-DIG-174,STEAM GIFT CARD $25 USD US,36.24,10093,Steam,https://playbeat.digital/product/PB-DIG-174
+Digital Product,PB-DIG-175,STEAM GIFT CARD $30 USD US,40.95,11405,Steam,https://playbeat.digital/product/PB-DIG-175
+Digital Product,PB-DIG-176,Xbox €45 EUR Gift Card,64.91,18077,Xbox,https://playbeat.digital/product/PB-DIG-176
+Digital Product,PB-DIG-177,Xbox Game Pass Ultimate - 3 Months FR XBOX One / Series X|S / PC CD Key,65.34,18197,Xbox,https://playbeat.digital/product/PB-DIG-177
+Digital Product,PB-DIG-178,Xbox Game Pass Essential - 12 Month (EU),70.55,19648,Xbox,https://playbeat.digital/product/PB-DIG-178
+Digital Product,PB-DIG-179,Xbox Game Pass Essential - 12 Month FR,74.52,20754,Xbox,https://playbeat.digital/product/PB-DIG-179
+Digital Product,PB-DIG-180,Roblox Game eCard $50 XBOX One / Xbox Series X|S CD Key,280.9,78231,Xbox,https://playbeat.digital/product/PB-DIG-180
+Digital Product,PB-DIG-181,$1 PSN US Card,1.59,443,PlayStation,https://playbeat.digital/product/PB-DIG-181
+Digital Product,PB-DIG-182,Steam Gift Card 500 ARS AR,3.15,877,Steam,https://playbeat.digital/product/PB-DIG-182
+Digital Product,PB-DIG-183,Steam Gift Card $40 HKD,6.44,1794,Steam,https://playbeat.digital/product/PB-DIG-183
+Digital Product,PB-DIG-184,Nintendo eShop $5 Gift Cards,7.03,1958,Nintendo,https://playbeat.digital/product/PB-DIG-184
+Digital Product,PB-DIG-185,Amazon SAR25 Gift Card KSA,7.99,2225,PC,https://playbeat.digital/product/PB-DIG-185
+Digital Product,PB-DIG-186,Xbox Gift Card Brazil 50 BR,11.14,3102,Xbox,https://playbeat.digital/product/PB-DIG-186
+Digital Product,PB-DIG-187,Amazon $10 Gift Card US,11.99,3339,PC,https://playbeat.digital/product/PB-DIG-187
+Digital Product,PB-DIG-188,3 Month Xbox Live Gold Membership (VPN Activation),14.68,4088,Xbox,https://playbeat.digital/product/PB-DIG-188
+Digital Product,PB-DIG-189,3 Month Xbox Live Gold Membership Offer,15.99,4453,Xbox,https://playbeat.digital/product/PB-DIG-189
+Digital Product,PB-DIG-190,Google Play SAR50 KSA,15.99,4453,PC,https://playbeat.digital/product/PB-DIG-190
+Digital Product,PB-DIG-191,iTunes $15 USD Gift Code,15.99,4453,PC,https://playbeat.digital/product/PB-DIG-191
+Digital Product,PB-DIG-192,Xbox Game Pass Ultimate - 1 Month XBOX One / Series X|S / Windows 10 CD Key (NON-STACKABLE) EU,16.09,4481,Xbox,https://playbeat.digital/product/PB-DIG-192
+Digital Product,PB-DIG-193,Xbox Game Pass Essential - 3 Month EU,17.04,4746,Xbox,https://playbeat.digital/product/PB-DIG-193
+Digital Product,PB-DIG-194,£15 Xbox Gift Card UK,21.12,5882,Xbox,https://playbeat.digital/product/PB-DIG-194
+Digital Product,PB-DIG-195,£25 Xbox Gift Card UK,40.98,11413,Xbox,https://playbeat.digital/product/PB-DIG-195
+Digital Product,PB-DIG-196,£35 PlayStation PSN Card UK,46.56,12967,PlayStation,https://playbeat.digital/product/PB-DIG-196
+Digital Product,PB-DIG-197,Xbox Game Pass Ultimate - 3 Month USA,55.81,15543,Xbox,https://playbeat.digital/product/PB-DIG-197
+Digital Product,PB-DIG-198,XBOX Live 12 Month Gold Subscription Card US,55.99,15593,Xbox,https://playbeat.digital/product/PB-DIG-198
+Digital Product,PB-DIG-199,Google Play Gift Card TL50 Turkey,1.32,368,PC,https://playbeat.digital/product/PB-DIG-199
+Digital Product,PB-DIG-200,Steam Gift Card ฿75 THB,3.98,1108,Steam,https://playbeat.digital/product/PB-DIG-200
+Digital Product,PB-DIG-201,Steam Gift Card $150 TWD,7.06,1966,Steam,https://playbeat.digital/product/PB-DIG-201
+Digital Product,PB-DIG-202,Spotify 3-month Premium Trial Pass (ONLY FOR NEW ACCOUNTS),7.66,2133,PC,https://playbeat.digital/product/PB-DIG-202
+Digital Product,PB-DIG-203,iTunes $9 US Card,9.59,2671,PC,https://playbeat.digital/product/PB-DIG-203
+Digital Product,PB-DIG-204,Xbox Game Pass Essential - 3 Month BR,11.26,3136,Xbox,https://playbeat.digital/product/PB-DIG-204
+Digital Product,PB-DIG-205,XBOX Game Pass Essential - 3 Month Subscription Card AU,11.6,3231,Xbox,https://playbeat.digital/product/PB-DIG-205
+Digital Product,PB-DIG-206,XBOX Game Pass Core 1 Month Subscription Card MX,13.2,3676,Xbox,https://playbeat.digital/product/PB-DIG-206
+Digital Product,PB-DIG-207,£10 Xbox Gift Card UK,13.83,3852,Xbox,https://playbeat.digital/product/PB-DIG-207
+Digital Product,PB-DIG-208,Amazon $15 Gift Card US,16.29,4537,PC,https://playbeat.digital/product/PB-DIG-208
+Digital Product,PB-DIG-209,Pokemon Pokopia - Pre-order Bonus DLC EU Nintendo Switch 2 CD Key,19.27,5367,Nintendo,https://playbeat.digital/product/PB-DIG-209
+Digital Product,PB-DIG-210,Mario Kart 8 Deluxe Booster Pack DLC Nintendo Switch EU,30.86,8595,Nintendo,https://playbeat.digital/product/PB-DIG-210
+Digital Product,PB-DIG-211,XBOX Game Pass Essential - 6 Month Subscription Card CA,46.96,13078,Xbox,https://playbeat.digital/product/PB-DIG-211
+Digital Product,PB-DIG-212,Roblox Game eCard 4500 Robux NA XBOX One Key,54.9,15290,Xbox,https://playbeat.digital/product/PB-DIG-212
+Digital Product,PB-DIG-213,Xbox Game Pass Ultimate - 1 Month Trial (Only New Accounts),67.42,18776,Xbox,https://playbeat.digital/product/PB-DIG-213
+Digital Product,PB-DIG-214,iTunes UAE 250 AED Gift Card,76.24,21233,PC,https://playbeat.digital/product/PB-DIG-214
+Digital Product,PB-DIG-215,Steam Gift Card $60 - For USD Currency Accounts,79.57,22160,Steam,https://playbeat.digital/product/PB-DIG-215
+Digital Product,PB-DIG-216,Steam Gift Card $500 HKD,83.91,23369,Steam,https://playbeat.digital/product/PB-DIG-216
+Digital Product,PB-DIG-217,Xbox Game Pass Essential - 12 Month CA,90.75,25274,Xbox,https://playbeat.digital/product/PB-DIG-217
+Digital Product,PB-DIG-218,Google Play Gift Card AED30 UAE,8.99,2504,PC,https://playbeat.digital/product/PB-DIG-218
+Digital Product,PB-DIG-219,Google Play Gift Card €10 DE,11.49,3200,PC,https://playbeat.digital/product/PB-DIG-219
+Digital Product,PB-DIG-220,PS Plus Essential 1 Month (US),12.29,3423,PlayStation,https://playbeat.digital/product/PB-DIG-220
+LIVE TV Plan,PB-TV-XTREAM-1M,Playbeat TV Premium — 1 Month Xtream Line,6.99,1947,Xtream Line,https://playbeat.digital/product/PB-TV-XTREAM-1M
+LIVE TV Plan,PB-TV-ACTIVE-3M,Playbeat TV ActiveCode — 3 Month Pass,17.99,5010,ActiveCode (APK / ISO),https://playbeat.digital/product/PB-TV-ACTIVE-3M
+LIVE TV Plan,PB-TV-ANNUAL-12M,Playbeat TV Ultimate 4K — 12 Month Family Pass,49.99,13922,Multi-Screen Family,https://playbeat.digital/product/PB-TV-ANNUAL-12M

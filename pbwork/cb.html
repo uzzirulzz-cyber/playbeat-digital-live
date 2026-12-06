@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meta connect · Playbeat Digital</title><style>body{font-family:system-ui,sans-serif;background:#0f1216;color:#e3e8f2;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}div{max-width:640px;padding:32px;background:#171b22;border-radius:12px;border:1px solid #2a3140}h1{margin:0 0 8px;font-size:22px}p{margin:6px 0;line-height:1.5;color:#b9c2d4}code{background:#0f1216;padding:2px 6px;border-radius:4px;font-size:13px}button{margin-top:16px;background:#5f76e8;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:14px;cursor:pointer}pre{white-space:pre-wrap;background:#0f1216;padding:10px;border-radius:8px;font-size:12px;color:#9fd6a0}</style></head><body><div><h1 id="t">Connecting Meta…</h1><p id="m">Validating the handshake and saving the token.</p><pre id="d" hidden></pre><button id="b" hidden onclick="location.href='/admin'">Open admin panel</button></div><script>var P={"stateOk":false,"expectedState":"5e1d5fd5a1d5d5942194a4321240a780","flowToken":null,"flowError":null};
+(async function(){
+  var t=document.getElementById('t'),m=document.getElementById('m'),d=document.getElementById('d'),b=document.getElementById('b');
+  function fail(title,msg){t.textContent=title;m.textContent=msg;b.hidden=false;}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  try{
+    var token=P.flowToken||null,err=P.flowError||null;
+    if(!token&&!err){
+      var h=new URLSearchParams((location.hash||'').replace(/^#/,''));
+      var fragTok=h.get('access_token');
+      var fragErr=h.get('error_description')||h.get('error')||null;
+      var fragState=h.get('state');
+      if(fragErr){err=fragErr;}
+      else if(!P.stateOk&&(!fragState||!P.expectedState||fragState!==P.expectedState)){err='Invalid or expired connect link. Start the connection again.';}
+      else if(fragTok){token=fragTok;}
+      else{err='No access token was returned by Meta.';}
+    }
+    if(err){fail('Meta connect failed',err);return;}
+    var admin=localStorage.getItem('pb_admin_token_v1');
+    if(!admin){fail('Admin sign-in required','Open the admin panel first and sign in, then run this connect link again.');return;}
+    m.textContent='Saving the token in the panel…';
+    var res=await fetch('/api/admin/meta/token',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+admin},body:JSON.stringify({token:token})});
+    var data=await res.json().catch(function(){return{};});
+    if(!data.ok){fail('Could not save the token',data.error||('HTTP '+res.status));return;}
+    var r=data.record||data;
+    t.textContent='Meta connected';
+    var lines=[];
+    if(r.userName)lines.push('Identity: '+r.userName);
+    if(r.appId)lines.push('App: '+r.appId);
+    if(r.kind)lines.push('Token: '+r.kind+(r.expiresAt?(' (expires '+new Date(r.expiresAt).toLocaleString()+')'):''));
+    if(r.scopes&&r.scopes.length)lines.push('Scopes: '+r.scopes.join(', '));
+    var w=data.warnings||[];
+    if(!w.length&&r.warnings)w=r.warnings;
+    m.innerHTML=esc(lines.join(' — '));
+    d.hidden=false;d.textContent=w.join('\n');
+    b.hidden=false;
+    setTimeout(function(){location.href='/admin';},6000);
+  }catch(e){fail('Unexpected error',String(e&&e.message||e));}
+})();
+</script></body></html>

@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""Dispatch 3 (2026-11-29): send 4 NEW first-touch drafts (CFE Marketing, Williams Luxury
+Homes, DevsData, REN Real Estate) via SpaceMail SMTP. Truth rules: Contacted only if SMTP
+accepted. Writes sent_log JSON d3, appends DISPATCH 3 section to sent-log MD, updates CRM."""
+import csv
+import json
+import re
+import ssl
+import sys
+import time
+from email.message import EmailMessage
+from email.utils import formatdate, make_msgid
+import smtplib
+import subprocess
+
+BASE = "/home/z/my-project"
+DRAFTS = f"{BASE}/download/outreach-drafts"
+CRM = f"{BASE}/download/playbeat-sales-crm.csv"
+CREDS = f"{BASE}/scripts/spacemail_smtp_sales.txt"
+SENTLOG_JSON = f"{BASE}/scripts/sent_log_20261129_d3.json"
+SENTLOG_MD = f"{DRAFTS}/sent-log-2026-11-29.md"
+TODAY = "2026-11-29"
+FOLLOWUP = "2026-12-03"
+
+creds = {}
+for line in open(CREDS, encoding="utf-8"):
+    line = line.strip()
+    if line and not line.startswith("#") and "=" in line:
+        k, v = line.split("=", 1)
+        creds[k] = v
+USER, PASS = creds["SMTP_USER"], creds["SMTP_PASS"]
+FROM = f"{creds['FROM_NAME']} <{creds['FROM_ADDR']}>"
+
+QUEUE = [
+    ("PB-L-0047", "2026-11-29_PB-L-0047_CFE-Marketing-Services_first-touch.md"),
+    ("PB-L-0048", "2026-11-29_PB-L-0048_Williams-Luxury-Homes_first-touch.md"),
+    ("PB-L-0049", "2026-11-29_PB-L-0049_DevsData_first-touch.md"),
+    ("PB-L-0022", "2026-11-29_PB-L-0022_REN-Real-Estate_first-touch.md"),
+]
+EMAIL_RE = re.compile(r"[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9.-]{2,}")
+
+# --- pre-flight: DNS still fixed? (robust, quote-tolerant) ---
+def txt_any(name):
+    for args in (["nslookup", "-type=TXT", name, "ned.ns.cloudflare.com"],
+                 ["nslookup", "-type=TXT", name, "elma.ns.cloudflare.com"],
+                 ["nslookup", "-type=TXT", name]):
+        try:
+            r = subprocess.run(args, capture_output=True, text=True, timeout=20)
+            lines = [l.split("text = ", 1)[1].strip().strip('"')
+                     for l in r.stdout.splitlines() if "text =" in l]
+            if lines:
+                return lines
+        except Exception:
+            pass
+    return []
+spf = []
+for attempt in range(4):
+    spf = [t for t in txt_any("playbeat.digital") if t.startswith("v=spf1")]
+    if spf and "include:spf.spacemail.com" in spf[0]:
+        break
+    print(f"pre-flight attempt {attempt + 1}: no SPF read — retrying")
+    time.sleep(4)
+assert spf and "include:spf.spacemail.com" in spf[0], f"SPF regressed: {spf}"
+dmarc = txt_any("_dmarc.playbeat.digital")
+print(f"pre-flight SPF OK: {spf[0]}; DMARC: {dmarc[0] if dmarc else 'NXDOMAIN'}")
+
+# --- parse drafts (same logic) ---
+messages = []
+for lead_id, fname in QUEUE:
+    text = open(f"{DRAFTS}/{fname}", encoding="utf-8").read()
+    parts = text.split("\n---\n")
+    assert len(parts) >= 2, f"{fname}: unexpected structure"
+    header, email_part = parts[0], parts[1]
+    tail = parts[2].strip() if len(parts) > 2 else ""
+    m = re.search(r"\*\*Subject: (.+?)\*\*", email_part) or \
+        re.search(r"\*\*Subject:\*\*\s*(.+)", email_part)
+    assert m, f"{fname}: no subject"
+    subject = m.group(1).strip()
+    body = email_part[m.end():].strip()
+    body = re.sub(r"\s*\*\(owner[^)]*\)\*", "", body)
+    body = re.sub(r"\s*\(owner:[^)]*\)", "", body)
+    ch = re.search(r"Channel when approved: (.+)", text)
+    addr_m = EMAIL_RE.search(ch.group(1)) if ch else None
+    if addr_m is None:
+        for cand in EMAIL_RE.finditer(header):
+            if "playbeat.digital" not in cand.group(0):
+                addr_m = cand
+                break
+    assert addr_m, f"{fname}: no recipient email found"
+    to_addr = addr_m.group(0)
+    body = body.replace(
+        "[Owner name], PlayBeat Digital \u00b7 sales@playbeat.digital \u00b7 playbeat.digital",
+        "PlayBeat Digital \u00b7 sales@playbeat.digital \u00b7 playbeat.digital")
+    assert "[Owner name]" not in body, f"{fname}: placeholder left in body"
+    if "unsubscribe" in tail or "rather not hear" in tail:
+        body = body + "\n\n" + tail
+    assert ("unsubscribe" in body) or ("rather not hear" in body), f"{fname}: no opt-out"
+    messages.append({"leadId": lead_id, "file": fname, "to": to_addr,
+                     "subject": subject, "body": body})
+
+print(f"Parsed {len(messages)} drafts. Recipients:")
+for m_ in messages:
+    print(f"  {m_['leadId']}  ->  {m_['to']}  ({m_['subject'][:56]}...)")
+
+# --- connect + authenticate ---
+def connect_ssl_465():
+    return smtplib.SMTP_SSL(creds["SMTP_HOST"], int(creds["SMTP_PORT_SSL"]), timeout=25,
+                            context=ssl.create_default_context())
+
+def connect_starttls_587():
+    s = smtplib.SMTP(creds["SMTP_HOST"], int(creds["SMTP_PORT_STARTTLS"]), timeout=25)
+    s.ehlo(); s.starttls(context=ssl.create_default_context()); s.ehlo()
+    return s
+
+smtp = None
+for factory, label in [(connect_ssl_465, "465 SMTPS"), (connect_starttls_587, "587 STARTTLS")]:
+    try:
+        smtp = factory()
+        code, resp = smtp.login(USER, PASS)
+        assert 200 <= code <= 399, f"login refused: {code}"
+        print(f"AUTH OK via {label} (code {code})")
+        break
+    except Exception as e:
+        print(f"{label}: {type(e).__name__}")
+        smtp = None
+if smtp is None:
+    print("AUTH FAILED on both ports — no send, no CRM change")
+    sys.exit(2)
+
+# --- send ---
+results = []
+for m_ in messages:
+    msg = EmailMessage()
+    msg["From"] = FROM
+    msg["To"] = m_["to"]
+    msg["Subject"] = m_["subject"]
+    msg["Reply-To"] = creds["FROM_ADDR"]
+    msg["Date"] = formatdate(localtime=False)
+    msg["Message-ID"] = make_msgid(domain="playbeat.digital")
+    msg.set_content(m_["body"])
+    try:
+        smtp.send_message(msg)
+        results.append({**{k: m_[k] for k in ("leadId", "to", "subject", "file")},
+                        "status": "SENT", "messageId": msg["Message-ID"]})
+        print(f"SENT {m_['leadId']} -> {m_['to']}  [{msg['Message-ID']}]")
+    except Exception as e:
+        results.append({**{k: m_[k] for k in ("leadId", "to", "subject", "file")},
+                        "status": "FAILED", "error": f"{type(e).__name__}: {e}"})
+        print(f"FAILED {m_['leadId']} -> {m_['to']}  ({type(e).__name__}: {e})")
+    time.sleep(2)
+try:
+    smtp.quit()
+except Exception:
+    pass
+
+sent = [r for r in results if r["status"] == "SENT"]
+failed = [r for r in results if r["status"] == "FAILED"]
+json.dump({"date": TODAY, "dispatch": 3, "sender": creds["FROM_ADDR"], "results": results},
+          open(SENTLOG_JSON, "w"), indent=1)
+
+# --- CRM update for SENT leads only ---
+if sent:
+    with open(CRM, newline="", encoding="utf-8-sig") as f:
+        reader = csv.DictReader(f)
+        fields = reader.fieldnames
+        rows = list(reader)
+    sent_ids = {r["leadId"] for r in sent}
+    for row in rows:
+        if row["leadId"] in sent_ids:
+            row["status"] = "Contacted"
+            row["lastContacted"] = TODAY
+            row["nextFollowUp"] = FOLLOWUP
+            recipient = next(r["to"] for r in sent if r["leadId"] == row["leadId"])
+            draft_file = next(r["file"] for r in sent if r["leadId"] == row["leadId"])
+            row["notes"] = (row["notes"] +
+                            f" | SENT (dispatch 3) {TODAY} via {creds['FROM_ADDR']} "
+                            f"(SpaceMail SMTP, host {creds['SMTP_HOST']}:{creds['SMTP_PORT_SSL']}) to {recipient} "
+                            f"— draft {draft_file} — first touch. Signed 'PlayBeat Digital' "
+                            f"(owner supplied no personal name). Follow-up 1 due {FOLLOWUP}.")
+    with open(CRM, "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.DictWriter(f, fieldnames=fields)
+        w.writeheader(); w.writerows(rows)
+    print(f"CRM updated: {len(sent)} leads -> Contacted, follow-up {FOLLOWUP}")
+
+# --- append DISPATCH 3 section to sent-log MD ---
+with open(SENTLOG_MD, "a") as f:
+    f.write("\n---\n\n")
+    f.write("## DISPATCH 3 — 2026-11-29 ~05:3x UTC: 4 NEW first-touch drafts (widening the funnel)\n\n")
+    f.write("Same transport as dispatch 2 (SpaceMail SMTP 465 TLS, SPF pass + DMARC p=none verified).\n")
+    f.write("New drafts prepared 2026-11-29 from CRM-researched facts (sources in each draft's fact base):\n")
+    f.write("PB-L-0047 CFE Marketing Services (66) · PB-L-0048 Williams Luxury Homes (65) · ")
+    f.write("PB-L-0049 DevsData (62) · PB-L-0022 REN Real Estate (61). Daily volume now 11 outreach ")
+    f.write("emails (cap 40–60; kept low for a fresh domain without published DKIM).\n\n")
+    f.write("| # | Lead | Score | Recipient | Result | Message-ID |\n| --- | --- | --- | --- | --- | --- |\n")
+    score = {"PB-L-0047": 66, "PB-L-0048": 65, "PB-L-0049": 62, "PB-L-0022": 61}
+    for i, r in enumerate(results, 1):
+        mid = r.get("messageId", "—")
+        f.write(f"| {i} | {r['leadId']} | {score.get(r['leadId'], '')} | {r['to']} | {r['status']} | {mid} |\n")
+    if failed:
+        f.write("\nFailures (NOT logged as Contacted — CRM unchanged for these):\n")
+        for r in failed:
+            f.write(f"- {r['leadId']} -> {r['to']}: {r.get('error','?')}\n")
+
+print(f"\nSUMMARY: {len(sent)} accepted, {len(failed)} failed of {len(results)} queued.")
+if failed:
+    print("Failed leads (left 'Researched'):", ", ".join(r["leadId"] for r in failed))

@@ -1,0 +1,177 @@
+===== SHEET: Buyer Discovery & ICP (32 x 8) =====
+ | Phase 4 — Global Buyer Discovery: ICPs, Channels & Qualification
+ | Product line | Target industries | Priority geographies | Decision-maker | Pain points (outreach hook) | Best-fit SKUs
+ | CRM & Operations / Omnichannel | Real estate, logistics, professional services, healthcare admins (compliance-aware), education admin | US, UK, UAE/GCC, AU, PK enterprise | Ops director / Sales manager / Founder | Leads lost across WhatsApp/email; no pipeline visibility; slow response | CRM-DASH, CRM-SALES, CRM-OMNI, CRM-ENT, PB-WL-CRM*
+ | Lead Generation | Marketing agencies, BPOs, recruiting firms, B2B sales consultancies | US, UK, CA, UAE, AU | Agency owner / Head of growth | Manual prospect list building; unverified contact data; low reply rates | LEAD-DASH, LEAD-AUTO, LEAD-PULSE, PB-WL-CRM*
+ | Real Estate | Brokerages, developers, property portals (Dubai/GCC high-density markets) | UAE, PK (Karachi/Islamabad/Lahore), UK | Brokerage principal / Marketing head | Listings buried in PDFs/images; no agent lead tracking; no map search | RE-AGENCY, RE-PORTAL, RE-MAPS
+ | Education | Tutoring academies, language schools, edtech startups, corporate L&D | UK, US, GCC, PK, SEA | Founder / Academic director | Courses sold manually; no student portal; certificates not verifiable | EDU-WEB, EDU-LMS, EDU-AI
+ | E-Commerce | Retail/D2C brands, digital-goods resellers, marketplace founders | US, UK, GCC, PK, worldwide | E-commerce manager / Founder | Low checkout completion; manual key/fulfillment; no unified admin | EC-STORE, EC-DIGI, EC-PLAT, EC-MULTI, PB-WL-COMM*
+ | FinTech / Dashboards | Trading communities, finance teams, fintech startups (compliance-aware) | US, UK, EU, GCC | CFO / Product owner | Spreadsheet reconciliation; no real-time KPIs; no auditable ledgers | FIN-DASH, FIN-ASSET, FIN-PLAT
+ | Business Websites & Portals | Professional firms (legal, consulting, clinics), SMEs | US, UK, GCC, PK | Owner / Marketing manager | Outdated site, no lead routing, no client self-service | BW-CORP, BW-CMS, BW-PORTAL
+ | Automation | Any SMB with manual cross-app processes; e-commerce ops teams | Worldwide | Founder / Ops manager | Copy-paste between systems; slow customer updates; billing errors | AUTO-WF, AUTO-CRM, AUTO-ENT
+ | Authorized prospecting channels & sources
+ | Channel | Sources / method | Why it works | Priority
+ | Official business directories | Dubai Land Department licensed brokers list (dubailand.gov.ae), trade registries, chamber-of-commerce member lists | Verified, high-authority lead source | High
+ | Agency directories | Propsearch A–Z Dubai agencies list; Clutch / GoodFirms / DesignRush agency listings | Firms already buying tech services | High
+ | LinkedIn | Sales Navigator / advanced people+company search by ICP title; company pages & jobs signals (hiring = budget) | Decision-maker identification | High
+ | Marketplaces (inbound+outbound) | Upwork / Freelancer / Fiverr Pro project listings matching catalog SKUs | Buyers with live budget & intent | High
+ | Startup & app directories | Product Hunt, IndieHackers, BetaList, startup directories (new launches need MVP/SaaS builds) | MVP + SaaS custom-dev SKUs | Medium
+ | Public procurement / tenders | Government e-procurement portals (PPRA Pakistan, national e-proc portals) for web/portal tenders | Larger deals, slower cycles | Medium
+ | Industry communities | Reddit/Slack/Discord industry groups, Facebook business groups, local business networks | Warm conversations, no cold blasting | Medium
+ | Storefront inbound | playbeat.digital/services inquiry forms + Meta channels (Messenger/WhatsApp) + AdSense traffic | Warm leads, lowest CAC | High
+ | Qualification scorecard (record in CRM; every lead scored 0–100)
+ | Component | What we assess | Top score criteria
+ | Need (0–30) | Demonstrable pain matching a catalog SKU | 30 = pain visible publicly (job posts, old site, manual processes)
+ | Authority (0–25) | Decision-maker identified & reachable via public channel | 25 = owner/principal identified
+ | Budget (0–25) | Signals of tech spend (hiring, ads running, agency tools, funded startup) | 25 = active spend signals
+ | Timing (0–20) | Trigger events (launch, funding, expansion, redesign, compliance deadline) | 20 = recent trigger
+ | Score bands: 80–100 = Priority (outreach today) · 60–79 = Qualified (this week) · 40–59 = Nurture · <40 = Archive. Compliance: public business info only; opt-out honored immediately (CRM has emailOptIn/whatsappOptIn/doNotContact fields); no bulk unsolicited blasts — every message personalized.
+
+===== SHEET: Outreach Playbook (26 x 7) =====
+ | Phase 5 — Outbound Sales Playbook (personalized, compliant, honest)
+ | Non-negotiable rules
+ | 1. Every message references something TRUE and specific about the prospect's business — no generic spam, no bulk blasts.
+ | 2. Never misrepresent functionality, client results, certifications or client logos. No fabricated case studies.
+ | 3. Honor opt-outs instantly (CRM doNotContact flag). Respect LinkedIn/email platform terms and anti-spam law (CAN-SPAM/GDPR/PECR): identify sender, include opt-out, no misleading subject lines.
+ | 4. Volume guardrail: max 40–60 new personalized contacts/day across all channels; prioritize score 80+ leads.
+ | 5. Claims only from the catalog sheet. Delivery timelines and support terms quoted exactly as listed.
+ | Message templates (adapt every bracket to the actual prospect — never send unedited)
+ | Stage | Template
+ | First touch (email/LinkedIn) | Subject: [specific observation about their business] /  / Hello [Name], /  / I came across [Company] — [1 sentence proving you looked: e.g. 'your listings team manages 400+ properties, but enquiry routing is form-based']. /  / We build ready-to-deploy [category] systems — e.g. [SKU one-liner with outcome]. For a [their-type] business this typically means [concrete benefit: faster response, fewer missed leads, automated delivery]. /  / Worth a 15-minute walkthrough? I can show the exact workflow on your use case. /  / [Sender], PlayBeat Digital · playbeat.digital
+ | Follow-up 1 (day 4) | Hello [Name], /  / Quick addition: [one new proof point — 2-min Loom of the exact module, or a one-page outline]. No reply needed if the timing's off — I'll close the loop. /  / [Sender]
+ | Follow-up 2 (day 10, breakup) | Hello [Name], /  / Last note from me — if [pain point] isn't a priority this quarter I'll leave it here. If it ever moves up the list, the [SKU] deployment takes [timeline] end to end. Good luck with [initiative]. /  / [Sender]
+ | Demo invite | Hello [Name], /  / Great speaking with you. Proposed agenda for [day/time]: (1) your current [process], (2) live walkthrough of [SKU] mapped to it, (3) deployment plan + timeline, (4) commercial options. 30 minutes, [video link]. Confirm or suggest another slot. /  / [Sender]
+ | Quotation / close | Hello [Name], /  / Thank you for the session. Quotation: [SKU — tier] at $[amount], includes [deliverables from catalog], delivered [timeline], support [terms]. Payment: USDT (TRC-20 only) to the official PlayBeat wallet TGTiqyvzVeJ2epbcugsY5o2YdbAX6k4M59 with unique reference PB-[date]-[id] — send exactly $[amount] — or PayPal invoice. /  / License: commercial deployment rights; source IP stays with PlayBeat Digital unless separately agreed. Reply confirming acceptance and I'll issue the payment reference. /  / [Sender]
+ | Objection handling
+ | Objection | Response strategy
+ | Too expensive | Reframe vs cost of the problem (hours lost, missed leads). Offer Basic tier or phased scope; never below floor.
+ | Why not Upwork/freelancer? | Productized delivery on a proven platform: fixed scope, fixed timeline, deployed + documented, not a code project you must manage.
+ | Can you customize X? | Professional/Enterprise tiers include customization. Only commit to what's in the catalog or explicitly scoped in writing.
+ | Who owns the code? | License model: commercial deployment rights; IP stays with PlayBeat unless separately authorized. Stated before payment.
+ | Trust / who are you? | Live product proof: playbeat.digital storefront + admin demo on request; verifiable delivery checklist; milestone payment option for Enterprise.
+ | Need it cheaper | Discount limits: Basic ≤10%, Professional ≤12%, Enterprise ≤15% — and never below the floor. Beyond that: owner approval required.
+
+===== SHEET: USDT Payment Policy (16 x 7) =====
+ | Phase 7 — USDT Payment Collection & Verification Policy
+ | # | Requirement | Status / rule
+ | 1 | Approved PlayBeat business wallet infrastructure | CONFIGURED 2026-11-26 — official receiving wallet (Binance deposit address) on TRON (TRC-20): TGTiqyvzVeJ2epbcugsY5o2YdbAX6k4M59. Live config endpoint: GET https://playbeat.digital/api/payments/usdt/config. The agent NEVER creates, holds or exposes private keys/seed phrases.
+ | 2 | Accepted networks | AUTHORIZED: TRON (TRC-20) only. Never quote ERC-20/BEP-20 to this address; Binance credits only TRC-20 USDT reliably. One network per invoice, stated explicitly.
+ | 3 | Unique payment reference per order | Reference scheme PB-YYYYMMDD-NNN recorded in CRM; customer asked to match the exact amount to the cent (e.g. 3,417.00) so the on-chain tx is identifiable.
+ | 4 | Token contract check | Verify the USDT contract for the authorized network on the block explorer before confirming (protects against fake-token lookalikes).
+ | 5 | Amount verification | Explorer value must equal invoiced amount (tolerance: none beyond network rounding, as agreed on the invoice).
+ | 6 | Confirmation policy | TRON: transaction must be solidified on the TRON solidity node (~19+ confirmations, above the 15-confirmation minimum). Enforced by GET /api/payments/usdt/verify?txid=<hash>&minAmount=<amount> (admin session required) on playbeat.digital — verified:true is the go signal. Explorer status must be SUCCESS before any delivery starts.
+ | 7 | Proof standard | Explorer transaction hash is the ONLY accepted proof. Screenshots and customer statements are NEVER sufficient.
+ | 8 | Recording | Tx hash, amount, network, timestamp, USD equivalent at receipt stored in CRM + daily report.
+ | 9 | Receipt to customer | Written payment confirmation + order registration + delivery checklist start.
+ | 10 | Refunds / fund movement | NEVER automatic. Owner authorization required for any refund, transfer or redistribution.
+ | Worker note (deployed 2026-11-26, version 674ab2d8): the USDT rail is LIVE on the playbeat-digital worker — GET /api/payments/usdt/config (public: address + instructions) and GET /api/payments/usdt/verify?txid=<hash>&minAmount=<amount> (admin-only: checks recipient, USDT token, amount threshold, execution SUCCESS and TRON solidity finality via TronGrid). Crypto (USDT) manual orders now embed the official address in paymentAddress + statusDetail. Optional hardening: set the TRONGRID_API_KEY worker secret for higher TronGrid rate limits.
+
+===== SHEET: Sales Pipeline & CRM (28 x 7) =====
+ | Phase 12 — Sales CRM: Pipeline Stages, Fields & Mapping to PlayBeat Platform
+ | # | Stage | Entry criteria | Owner action
+ | 1 | New prospect | Company identified from ICP research | Log in CRM with source
+ | 2 | Researched | Business model + pain verified via public info | Score with scorecard
+ | 3 | Qualified | Score ≥ 60 | Assign to outreach queue
+ | 4 | Contacted | First personalized message sent via approved channel | Log date + message
+ | 5 | Interested | Prospect replied with interest | Book demo / qualify further
+ | 6 | Demonstration scheduled | Demo scheduled | Prepare demo env + tailored deck
+ | 7 | Proposal submitted | Quotation sent (SKU, tier, floor respected) | Follow up in 48h
+ | 8 | Negotiation | Terms/discount discussion within limits | Get written acceptance
+ | 9 | Payment pending | USDT/payment reference issued, awaiting on-chain verification | Monitor explorer, never trust screenshots
+ | 10 | Payment confirmed | Transaction verified on-chain + recorded | Register customer, start delivery
+ | 11 | Delivery in progress | Delivery checklist executed | Configure, deploy, document
+ | 12 | Delivered | Customer confirmed acceptance | Request testimonial/referral
+ | 13 | Completed | All deliverables + docs handed over | Close + post-sale follow-up in 14d
+ | CRM fields per lead (already implemented in the PlayBeat CRM Platform D1 schema — zero new tooling needed)
+ | Fields | Purpose | Where
+ | Lead ID, businessName, contactPerson, email, whatsapp, phone | Identity & channels | crm-d1-schema.sql → Lead table
+ | country, state, city, category, industry, website, source | Firmographics & provenance | Same
+ | score, status, tags | Qualification & pipeline stage | Same — score INTEGER 0–100
+ | emailOptIn, whatsappOptIn, doNotContact, emailVerified, whatsappAvailable | Compliance flags (outreach gating) | Same — doNotContact honored globally
+ | assignedTo, assignedToName, lastContacted, lastReplied, notes | Operations & follow-up | Same
+ | Expected transaction value, outcome (won/lost/inactive) | Forecasting & analysis | Extended on Lead table + separate LostLead log
+ | Starter pipeline ships in 'Pipeline Starter' sheet + playbeat-sales-crm.csv (import-ready). Lost/inactive leads are kept with outcome tags for win-loss analysis.
+
+===== SHEET: Daily Ops & Report (35 x 7) =====
+ | Phase 11/13 — Daily Operating Schedule & Performance Report Format
+ | Block | Focus | Concrete tasks | Output
+ | Morning | Product & market preparation | Review catalog availability (playbeat.digital live) · review existing leads + replies · pick top-scored prospects · prepare personalized campaigns | Today's outreach queue (20–40 leads)
+ | Midday | Lead generation & outreach | Discover new companies from ICP channels · research + score · send approved personalized outreach · respond to all inquiries within 4h | CRM updated: new prospects, contacts sent
+ | Afternoon | Conversion & negotiation | Run demos · handle objections (sheet above) · send quotations within limits · follow up every open proposal | Proposals sent, negotiations advanced
+ | Evening | Payments & delivery | Verify pending USDT payments on explorers · register confirmed sales · start onboarding/delivery · update CRM · produce daily report | Daily report (format below)
+ | Daily report format (distinguishes targets from verified actuals — no fabrication)
+ | PLAYBEAT DIGITAL — DAILY SALES REPORT
+ | Date:
+ | 1. Repositories/assets audited (cumulative)
+ | 2. Commercial products cataloged
+ | 3. New buyers identified
+ | 4. Qualified leads (score ≥60)
+ | 5. Outreach messages sent
+ | 6. Responses received
+ | 7. Demonstrations completed
+ | 8. Proposals submitted
+ | 9. Negotiations active
+ | 10. Confirmed sales (verified payments only)
+ | 11. USDT received (USD equivalent)
+ | 12. Transaction hashes (explorer-verified)
+ | 13. Products sold
+ | 14. Customers onboarded
+ | 15. Solutions delivered
+ | 16. Outstanding payments (invoiced, unverified)
+ | 17. Pending deliveries
+ | 18. Lost opportunities (+ reason)
+ | 19. Problems encountered
+ | 20. Tomorrow's priorities
+ | Targets: 3 sales / $1,000 — ACTUAL: [x] sales / $[y] verified · GAP: [honest analysis + plan]
+ | Revenue truth: only explorer-verified USDT counts toward the daily target. Always separate: received / invoiced / expected / pending / refunded.
+
+===== SHEET: Valuation & Pricing (53 x 10) =====
+ | Phase 2 — Valuation, Cost Basis & Pricing Model (all cost figures are ESTIMATES)
+ | Category | Tier | Marginal delivery hours | Marginal cost USD | Min acceptable (floor) USD | Recommended intl price USD | Gross profit USD | Gross margin | Target industry
+ | Business Websites | Basic | 18 | 630 | 850 | 1400 | 770 | 55% | Cross-industry
+ | Business Websites | Professional | 40 | 1400 | 1900 | 3100 | 1700 | 55% | Cross-industry
+ | Business Websites | Enterprise | 75 | 2625 | 3550 | 6400 | 3775 | 59% | Cross-industry
+ | E-Commerce | Basic | 18 | 630 | 850 | 1550 | 920 | 59% | Retail & D2C
+ | E-Commerce | Professional | 40 | 1400 | 1900 | 3600 | 2200 | 61% | Retail & D2C
+ | E-Commerce | Enterprise | 75 | 2625 | 3550 | 7000 | 4375 | 62% | Retail & D2C
+ | CRM & Operations | Basic | 18 | 630 | 850 | 1700 | 1070 | 63% | Cross-industry B2B
+ | CRM & Operations | Professional | 40 | 1400 | 1900 | 4050 | 2650 | 65% | Cross-industry B2B
+ | CRM & Operations | Enterprise | 75 | 2625 | 3550 | 8450 | 5825 | 69% | Cross-industry B2B
+ | Lead Generation | Basic | 18 | 630 | 850 | 1550 | 920 | 59% | B2B services & agencies
+ | Lead Generation | Professional | 40 | 1400 | 1900 | 3900 | 2500 | 64% | B2B services & agencies
+ | Lead Generation | Enterprise | 75 | 2625 | 3550 | 8150 | 5525 | 68% | B2B services & agencies
+ | Real Estate | Basic | 18 | 630 | 850 | 1450 | 820 | 57% | Real estate
+ | Real Estate | Professional | 40 | 1400 | 1900 | 3750 | 2350 | 63% | Real estate
+ | Real Estate | Enterprise | 75 | 2625 | 3550 | 7900 | 5275 | 67% | Real estate
+ | Education | Basic | 18 | 630 | 850 | 1400 | 770 | 55% | Education & training
+ | Education | Professional | 40 | 1400 | 1900 | 3600 | 2200 | 61% | Education & training
+ | Education | Enterprise | 75 | 2625 | 3550 | 7600 | 4975 | 65% | Education & training
+ | FinTech / Dashboards | Basic | 18 | 630 | 850 | 1550 | 920 | 59% | Financial services
+ | FinTech / Dashboards | Professional | 40 | 1400 | 1900 | 3900 | 2500 | 64% | Financial services
+ | FinTech / Dashboards | Enterprise | 85 | 2975 | 4025 | 9900 | 6925 | 70% | Financial services
+ | Admin Systems | Basic | 18 | 630 | 850 | 1400 | 770 | 55% | Cross-industry
+ | Admin Systems | Professional | 40 | 1400 | 1900 | 3600 | 2200 | 61% | Cross-industry
+ | Admin Systems | Enterprise | 75 | 2625 | 3550 | 7600 | 4975 | 65% | Cross-industry
+ | Automation | Basic | 18 | 630 | 850 | 1450 | 820 | 57% | Cross-industry
+ | Automation | Professional | 40 | 1400 | 1900 | 3750 | 2350 | 63% | Cross-industry
+ | Automation | Enterprise | 75 | 2625 | 3550 | 7900 | 5275 | 67% | Cross-industry
+ | Custom Development | Basic | 18 | 630 | 850 | 1550 | 920 | 59% | Startups & enterprises
+ | Custom Development | Professional | 40 | 1400 | 1900 | 4050 | 2650 | 65% | Startups & enterprises
+ | Custom Development | Enterprise | 90 | 3150 | 4250 | 10850 | 7700 | 71% | Startups & enterprises
+ | White-label platform licenses (existing IP licensed, near-zero marginal build — highest margin)
+ | SKU | Product | Tier | Delivery hours | Marginal cost USD | Min acceptable USD | Price USD | Gross profit USD | Gross margin
+ | PB-WL-CRM | PlayBeat CRM Platform — White-Label License | Basic | 30 | 1050 | 1425 | 2400 | 1350 | 56%
+ | PB-WL-CRM-P | PlayBeat CRM Platform — Managed Professional | Professional | 55 | 1925 | 2600 | 5800 | 3875 | 67%
+ | PB-WL-CRM-E | PlayBeat CRM Platform — Enterprise Multi-Seat | Enterprise | 90 | 3150 | 4250 | 9900 | 6750 | 68%
+ | PB-WL-COMM | PlayBeat Commerce Platform — White-Label License | Basic | 26 | 910 | 1225 | 2200 | 1290 | 59%
+ | PB-WL-COMM-P | PlayBeat Commerce Platform — Supplier-Integrated | Professional | 50 | 1750 | 2350 | 5200 | 3450 | 66%
+ | PB-WL-COMM-E | PlayBeat Commerce Platform — Enterprise Multi-Store | Enterprise | 80 | 2800 | 3775 | 8900 | 6100 | 69%
+ | PB-WL-TV | PlayBeat LIVE TV Platform — White-Label License | Basic | 20 | 700 | 950 | 1900 | 1200 | 63%
+ | PB-WL-TV-P | PlayBeat LIVE TV Platform — Operator Edition | Professional | 45 | 1575 | 2125 | 4500 | 2925 | 65%
+ | PB-WL-TV-E | PlayBeat LIVE TV Platform — Network Edition | Enterprise | 70 | 2450 | 3300 | 7500 | 5050 | 67%
+ | PB-WL-INBOX | Omnichannel Inbox Suite — White-Label License | Basic | 24 | 840 | 1125 | 2100 | 1260 | 60%
+ | PB-WL-INBOX-P | Omnichannel Inbox Suite — Automation Edition | Professional | 48 | 1680 | 2275 | 4800 | 3120 | 65%
+ | PB-WL-INBOX-E | Omnichannel Inbox Suite — Enterprise Desk | Enterprise | 78 | 2730 | 3675 | 8200 | 5470 | 67%
+ | Pricing reflects commercial value (business outcomes), not lines of code. Cost basis = marginal delivery hours on top of the existing platform IP (one-time replacement value $58,450, already invested).
+ | Floor rule: never sell below 'Min acceptable' without written owner approval. No exclusivity or IP transfer is ever offered unless expressly authorized.
+ | Recurring revenue candidates (future): managed hosting $29–$99/mo, support retainers $99–$499/mo, CRM seat licenses $9–$29/user/mo. NOT counted as received cash until invoiced and paid.

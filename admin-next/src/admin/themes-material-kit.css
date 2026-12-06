@@ -1,0 +1,374 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&family=Roboto+Slab:wght@400;600;700&display=swap');
+
+/* ============================================================
+   MATERIAL KIT — the Creative Tim "Material Kit 2 React" theme
+   for the PlayBeat admin console (owner instruction 2026-12-06:
+   "apply the admin dashboard … material-kit-react",
+   github.com/creativetimofficial/material-kit-react).
+
+   Visual source of truth: Material Kit 2 React v2.1.0 design
+   tokens — src/assets/theme/base/{colors,typography,borders,
+   boxShadows}.js + components/{card,button}.
+
+     canvas  #f0f2f5 (light.main)
+     card    #ffffff · radius 16px (borderRadius.xl) · shadow md
+     primary #e91e63 (pink) · gradient 195deg #EC407A → #D81B60
+     info    #1A73E8 · success #4CAF50 · warning #FB8C00
+     error   #F44335 · text #7b809a (secondary) · headings #344767
+     type    Roboto · display Roboto Slab · weights 300/400/600/700
+     shadows xs 0 2px 9px -5px rgba(0,0,0,.15)
+             sm 0 5px 10px 0 rgba(0,0,0,.12)
+             md 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -1px rgba(0,0,0,.06)
+             lg 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -2px rgba(0,0,0,.05)
+             colored(primary) 0 4px 20px 0 rgba(0,0,0,.14),
+                              0 7px 10px -5px rgba(233,30,99,.4)
+
+   Structure mirrors themes-pb-dashboard.css: every rule is scoped
+   to [data-pb-theme="material-kit"], so the Default / PlayBeat
+   Premium / PlayBeat Dashboard presets stay untouched. /login never
+   mounts the theme hook and never matches.
+   ============================================================ */
+
+/* ------------------------------------------------------------------
+   1. WRAPPER TOKENS — shadcn variables + template customs,
+      re-declared on the (DashboardLayout) wrapper div.
+   ------------------------------------------------------------------ */
+.pbadmin[data-pb-theme="material-kit"] {
+  /* canvas + ink */
+  --background: #f0f2f5;
+  --foreground: #344767;
+
+  /* surfaces — Material white cards on the f0f2f5 canvas */
+  --card: #ffffff;
+  --card-foreground: #344767;
+  --popover: #ffffff;
+  --popover-foreground: #344767;
+  --muted: #f8f9fa;
+  --muted-foreground: #7b809a;
+  --accent: #f0f2f5;
+  --accent-foreground: #344767;
+
+  /* action color — Material pink primary */
+  --primary: #e91e63;
+  --primary-foreground: #ffffff;
+  --secondary: #ced4da;
+  --secondary-foreground: #344767;
+  --ring: rgba(233, 30, 99, 0.4);
+  --destructive: #F44335;
+  --destructive-foreground: #ffffff;
+
+  /* hairlines — grey[300] */
+  --border: #dee2e6;
+  --input: #ced4da;
+
+  /* chart aliases — pink · info · success · warning · error */
+  --chart-1: #e91e63;
+  --chart-2: #1A73E8;
+  --chart-3: #4CAF50;
+  --chart-4: #FB8C00;
+  --chart-5: #F44335;
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-border: var(--border);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  /* template custom colors — Material contract */
+  --info: #1A73E8;
+  --success: #4CAF50;
+  --warning: #FB8C00;
+  --error: #F44335;
+  --white: #ffffff;
+  --dark: #344767; /* "dark:" utilities resolve to the heading ink */
+  --bodytext: #7b809a;
+
+  /* soft washes — 12% tints, Material-style */
+  --lightprimary: rgba(233, 30, 99, 0.12);
+  --lightsecondary: rgba(123, 128, 154, 0.12);
+  --lightsuccess: rgba(76, 175, 80, 0.12);
+  --lightwarning: rgba(251, 140, 0, 0.12);
+  --lighterror: rgba(244, 67, 53, 0.12);
+  --lightinfo: rgba(26, 115, 232, 0.12);
+
+  /* emphasis variants — darker Material steps */
+  --primary-emphasis: #d81b60;
+  --secondary-emphasis: #adb5bd;
+  --success-emphasis: #43A047;
+  --warning-emphasis: #ef6c00;
+  --error-emphasis: #e53935;
+  --info-emphasis: #1662C4;
+
+  /* radius family — borderRadius {sm .25rem · md .5rem · lg .75rem · xl 1rem} */
+  --radius: 0.75rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+
+  /* chrome + elevation (same contract names the other bridges use) */
+  --pa-line: #dee2e6;
+  --pa-glow: 0 7px 10px -5px rgba(233, 30, 99, 0.35);
+  --pb-topbar-bg: rgba(255, 255, 255, 0.88);
+  --pb-glass-border: #e9ecef;
+  --pb-card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --pb-card-shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --pb-wash-row: rgba(233, 30, 99, 0.05);
+  --pb-side: #ffffff;
+  --pb-amber: #FB8C00;
+  --pb-amber-container: rgba(251, 140, 0, 0.12);
+
+  /* typography — Roboto, the Material face (Roboto Slab display) */
+  font-family: 'Roboto', 'Helvetica', 'Arial', ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: normal;
+
+  color: var(--foreground);
+  color-scheme: light;
+}
+
+/* canvas — clean Material grey stage, no dark scrim */
+.pbadmin[data-pb-theme="material-kit"] .body-wrapper {
+  background: var(--background);
+}
+
+/* ------------------------------------------------------------------
+   2. SIDEBAR — white Material rail with the pink active pill
+      (MK2 navbar card look: white · shadow sm · grey hairline).
+   ------------------------------------------------------------------ */
+.pbadmin[data-pb-theme="material-kit"] [data-slot="sidebar"],
+[data-pb-theme="material-kit"] [role="dialog"] [data-slot="sidebar"] {
+  background: #ffffff !important;
+  border-color: #e9ecef;
+  box-shadow: 0 5px 10px 0 rgba(0, 0, 0, 0.12);
+  color: #7b809a !important;
+
+  --sidebar-foreground: #7b809a;
+  --sidebar-txtclr: #7b809a;
+  --sidebar-primary: #e91e63;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f0f2f5;
+  --sidebar-accent-foreground: #344767;
+  --sidebar-border: #e9ecef;
+  --sidebar-ring: rgba(233, 30, 99, 0.4);
+  --primary: #e91e63;
+  --primary-foreground: #ffffff;
+  --lightprimary: rgba(233, 30, 99, 0.12);
+  --color-border: #ced4da; /* simplebar thumb inside the rail */
+}
+
+/* active nav item — the MK2 gradient pill with its colored shadow */
+.pbadmin[data-pb-theme="material-kit"] [data-slot="sidebar-menu-button"][data-active="true"],
+.pbadmin[data-pb-theme="material-kit"] [data-slot="sidebar-menu-button"][data-active="true"] > div,
+[data-pb-theme="material-kit"] [role="dialog"] [data-slot="sidebar-menu-button"][data-active="true"],
+[data-pb-theme="material-kit"] [role="dialog"] [data-slot="sidebar-menu-button"][data-active="true"] > div {
+  background: linear-gradient(195deg, #ec407a 0%, #d81b60 100%) !important;
+  color: #ffffff !important;
+  box-shadow:
+    0 4px 20px 0 rgba(0, 0, 0, 0.14),
+    0 7px 10px -5px rgba(233, 30, 99, 0.4);
+  border-radius: 12px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pbadmin[data-pb-theme="material-kit"] [data-slot="sidebar-menu-button"],
+  [data-pb-theme="material-kit"] [role="dialog"] [data-slot="sidebar-menu-button"] {
+    transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  }
+}
+
+/* section headings — quiet Material caps */
+.pbadmin[data-pb-theme="material-kit"] [data-slot="sidebar"] .hide-menu,
+[data-pb-theme="material-kit"] [role="dialog"] [data-slot="sidebar"] .hide-menu {
+  color: #adb5bd;
+  letter-spacing: 0.12em;
+}
+
+/* wordmark on the white rail */
+.pbadmin[data-pb-theme="material-kit"] [data-slot="sidebar"] .text-foreground,
+[data-pb-theme="material-kit"] [role="dialog"] [data-slot="sidebar"] .text-foreground {
+  color: #344767;
+}
+
+/* ------------------------------------------------------------------
+   3. TOPBAR — white glass bar with the MK2 sm shadow.
+   ------------------------------------------------------------------ */
+.pbadmin[data-pb-theme="material-kit"] header.bg-background {
+  background-color: var(--pb-topbar-bg);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 5px 10px 0 rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid var(--pb-glass-border);
+}
+
+.pbadmin[data-pb-theme="material-kit"] header nav {
+  background-color: transparent;
+}
+
+/* ------------------------------------------------------------------
+   4. CARDS — Material white · radius xl (16px) · shadow md,
+      hover lifts to lg (MK2 card elevation language).
+   ------------------------------------------------------------------ */
+.pbadmin[data-pb-theme="material-kit"] .card,
+.pbadmin[data-pb-theme="material-kit"] [data-slot="card"] {
+  border-radius: 16px !important;
+  border-color: #e9ecef;
+  box-shadow: var(--pb-card-shadow);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pbadmin[data-pb-theme="material-kit"] .card,
+  .pbadmin[data-pb-theme="material-kit"] [data-slot="card"] {
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .pbadmin[data-pb-theme="material-kit"] .mySwiper .card:hover,
+  .pbadmin[data-pb-theme="material-kit"] .card:has([data-slot="table"]):hover {
+    transform: translateY(-2px);
+    box-shadow: var(--pb-card-shadow-hover);
+  }
+}
+
+/* KPI cards — pink accent rail on the left edge (MK2 colored shadow) */
+.pbadmin[data-pb-theme="material-kit"] .mySwiper .card {
+  position: relative;
+  overflow: hidden;
+}
+.pbadmin[data-pb-theme="material-kit"] .mySwiper .card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: linear-gradient(195deg, #ec407a 0%, #d81b60 100%);
+  box-shadow: 0 0 12px rgba(233, 30, 99, 0.35);
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------
+   5. TABLES — grey[100] header band + soft row lines/hover.
+   ------------------------------------------------------------------ */
+.pbadmin[data-pb-theme="material-kit"] [data-slot="table"] thead th {
+  background: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+  color: #7b809a;
+}
+.pbadmin[data-pb-theme="material-kit"] [data-slot="table-row"] {
+  border-color: #e9ecef;
+}
+@media (hover: hover) {
+  .pbadmin[data-pb-theme="material-kit"] [data-slot="table-row"]:hover {
+    background: var(--pb-wash-row);
+  }
+}
+
+/* ------------------------------------------------------------------
+   6. PRIMARY BUTTONS — the MK2 gradient button + colored shadow.
+   ------------------------------------------------------------------ */
+.pbadmin[data-pb-theme="material-kit"] button.bg-primary,
+.pbadmin[data-pb-theme="material-kit"] a.bg-primary {
+  background-image: linear-gradient(195deg, #ec407a 0%, #d81b60 100%);
+  color: #ffffff;
+  box-shadow:
+    0 4px 20px 0 rgba(0, 0, 0, 0.14),
+    0 7px 10px -5px rgba(233, 30, 99, 0.4);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pbadmin[data-pb-theme="material-kit"] button.bg-primary:hover,
+  .pbadmin[data-pb-theme="material-kit"] a.bg-primary:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      0 6px 24px 0 rgba(0, 0, 0, 0.16),
+      0 9px 12px -5px rgba(233, 30, 99, 0.48);
+    filter: brightness(1.04);
+  }
+}
+
+/* display headings — Roboto Slab, the MK2 display face */
+.pbadmin[data-pb-theme="material-kit"] h1,
+.pbadmin[data-pb-theme="material-kit"] h2,
+.pbadmin[data-pb-theme="material-kit"] h3 {
+  font-family: 'Roboto Slab', 'Roboto', ui-serif, Georgia, serif;
+  letter-spacing: 0.01em;
+}
+
+/* scrollbars on the light canvas */
+.pbadmin[data-pb-theme="material-kit"] {
+  scrollbar-color: #ced4da transparent;
+}
+
+/* ------------------------------------------------------------------
+   7. PORTAL MIRROR — Radix portals (dialogs, sheets, dropdown menus,
+      select lists, popovers) mount outside .pbadmin at document.body;
+      the hook mirrors data-pb-theme onto <html>. Light contract here.
+   ------------------------------------------------------------------ */
+[data-pb-theme="material-kit"] :is([role="dialog"], [role="menu"], [role="listbox"], [data-radix-popper-content-wrapper]) {
+  --background: #ffffff;
+  --foreground: #344767;
+  --card: #ffffff;
+  --card-foreground: #344767;
+  --popover: #ffffff;
+  --popover-foreground: #344767;
+  --muted: #f8f9fa;
+  --muted-foreground: #7b809a;
+  --accent: #f0f2f5;
+  --accent-foreground: #344767;
+  --primary: #e91e63;
+  --primary-foreground: #ffffff;
+  --secondary: #ced4da;
+  --secondary-foreground: #344767;
+  --border: #dee2e6;
+  --input: #ced4da;
+  --ring: rgba(233, 30, 99, 0.4);
+  --info: #1A73E8;
+  --success: #4CAF50;
+  --warning: #FB8C00;
+  --error: #F44335;
+  --white: #ffffff;
+  --dark: #344767;
+  --lightprimary: rgba(233, 30, 99, 0.12);
+  --lightsecondary: rgba(123, 128, 154, 0.12);
+  --lightsuccess: rgba(76, 175, 80, 0.12);
+  --lightwarning: rgba(251, 140, 0, 0.12);
+  --lighterror: rgba(244, 67, 53, 0.12);
+  --lightinfo: rgba(26, 115, 232, 0.12);
+  --primary-emphasis: #d81b60;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  color-scheme: light;
+  font-family: 'Roboto', 'Helvetica', 'Arial', ui-sans-serif, system-ui, sans-serif;
+  color: var(--foreground);
+}
+
+[data-pb-theme="material-kit"] [role="dialog"] {
+  background-color: #ffffff;
+  color: #344767;
+  border-color: #e9ecef;
+}
+
+[data-pb-theme="material-kit"] [role="dialog"] button.bg-primary,
+[data-pb-theme="material-kit"] [data-radix-popper-content-wrapper] button.bg-primary {
+  background-image: linear-gradient(195deg, #ec407a 0%, #d81b60 100%);
+  color: #ffffff;
+  box-shadow:
+    0 4px 20px 0 rgba(0, 0, 0, 0.14),
+    0 7px 10px -5px rgba(233, 30, 99, 0.4);
+}
+
+/* ------------------------------------------------------------------
+   8. Reduced motion respected — every transition added above sits
+      inside prefers-reduced-motion guards. Focus rings resolve
+      through the scoped --ring (soft pink).
+   ------------------------------------------------------------------ */
+
+/* ------------------------------------------------------------------
+   9. KPI/utility color fixes — text usages of the secondary slot
+      resolve to the Material secondary text tone, not the border.
+   ------------------------------------------------------------------ */
+.pbadmin[data-pb-theme="material-kit"] .text-secondary {
+  color: #7b809a;
+}

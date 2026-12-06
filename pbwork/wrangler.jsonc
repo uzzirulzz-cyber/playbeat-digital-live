@@ -1,0 +1,26 @@
+{
+  "name": "playbeat-digital",
+  "main": "worker.final.js",
+  "compatibility_date": "2025-01-01",
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "PLAYBEAT_KV",
+      "id": "bcc870e4a4b24a08b7b110a1c86a7b3e"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "SALES_DB",
+      "database_name": "playbeat-sales-agent",
+      "database_id": "6d05b990-0dbc-4a7a-b416-0cab5cd8aea9"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}

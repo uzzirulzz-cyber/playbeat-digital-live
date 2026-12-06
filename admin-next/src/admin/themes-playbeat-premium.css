@@ -1,0 +1,217 @@
+/* ============================================================
+   PLAYBEAT PREMIUM — 15th preset theme for the PlayBeat admin
+   Drop-in: import this file AFTER src/admin/themes.css.
+   Scoped 100% to [data-pb-theme="playbeat-premium"] — every other
+   theme, the storefront, and all backend logic are untouched.
+
+   Direction: deep-navy / midnight-blue foundation · silver
+   surfaces · clean white content areas · blue/cyan accent
+   lighting · subtle gradients · glass chrome · 14-18px radius.
+   ============================================================ */
+
+/* ---------------- Token layer (same contract as themes.css) ---------------- */
+.pbadmin[data-pb-theme="playbeat-premium"] {
+  /* canvas — cool silver with a whisper of navy/cyan ambient light */
+  --pa-bg: #edf1f8;
+  --pa-canvas-fx:
+    radial-gradient(48% 36% at 6% -4%, rgba(37, 99, 235, 0.07) 0%, transparent 60%),
+    radial-gradient(42% 32% at 97% -2%, rgba(34, 211, 238, 0.06) 0%, transparent 58%);
+
+  /* sidebar — deep midnight navy */
+  --pa-side: linear-gradient(180deg, #10203f 0%, #0a1630 55%, #081226 100%);
+  --pa-side-solid: #0d1b3a;
+
+  /* surfaces — white cards, silver insets, hairline borders */
+  --pa-card-a: #ffffff;
+  --pa-card-b: #f7f9fd;
+  --pa-inset: #f3f6fb;
+  --pa-line: #e3e8f2;
+
+  /* accent — PlayBeat blue with cyan light */
+  --pa-primary: #2563eb;
+  --pa-primary-dark: #1d4ed8;
+  --pa-ring: rgba(37, 99, 235, 0.22);
+  --pa-gold: #2563eb;
+  --pa-gold-soft: rgba(37, 99, 235, 0.10);
+
+  /* ink — deep navy body text on white/silver */
+  --pa-text: #ffffff;
+  --pa-muted: #64748b;
+  --pa-ink: #16203a;
+  --pa-ink-soft: #44506b;
+
+  /* dark-era Tailwind utility remap (light contract) */
+  --rm-white: #16203a;
+  --rm-zinc-100: #1c2740;
+  --rm-zinc-200: #1c2740;
+  --rm-zinc-300: #44506b;
+  --rm-zinc-400: #64748b;
+  --rm-zinc-600: #94a3b8;
+  --rm-amber-300: #b45309;
+  --rm-amber-400: #d97706;
+  --rm-emerald-300: #047857;
+  --rm-emerald-400: #059669;
+  --rm-sky-300: #0e7490;
+  --rm-sky-400: #0891b2;
+  --rm-blue-400: #2563eb;
+  --rm-rose-300: #be123c;
+  --rm-rose-400: #e11d48;
+  --rm-fuchsia-300: #a21caf;
+  --rm-fuchsia-400: #c026d3;
+  --rm-teal: #0f766e;
+  --rm-indigo: #4338ca;
+  --rm-soft-ink: #55617c;
+  --rm-placeholder: #9aa5bb;
+  --rm-row-line: #e9edf6;
+  --rm-hover-solid: #eef2f9;
+  --rm-border-strong: #d4dbe9;
+  --rm-scrollbar: #d4dbe9;
+  --rm-scrollbar-hover: #b3bdd1;
+  --rm-card-hover: #b9c8e8;
+  --wash-a: rgba(37, 99, 235, 0.05);
+  --wash-b: rgba(37, 99, 235, 0.10);
+  --wash-row: rgba(37, 99, 235, 0.045);
+
+  /* elevation — soft layered shadows */
+  --pa-card-shadow: 0 1px 2px rgba(16, 32, 68, 0.04), 0 10px 28px -14px rgba(16, 32, 68, 0.14);
+  --pa-card-shadow-hover: 0 2px 5px rgba(16, 32, 68, 0.06), 0 18px 42px -16px rgba(16, 32, 68, 0.22);
+
+  /* chrome */
+  --pa-topbar-bg: rgba(255, 255, 255, 0.78);
+  --pa-primary-border: #b9ccf7;
+  --pa-input-bg: #ffffff;
+  --pa-success: #059669;
+  --pa-warning: #d97706;
+  --pa-danger: #e11d48;
+  --pa-info: #0891b2;
+
+  /* glass + glow */
+  --pa-glass-blur: 14px;
+  --pa-glass-border: rgba(227, 232, 242, 0.9);
+  --pa-glow: 0 0 24px -6px rgba(34, 211, 238, 0.50);
+
+  /* radius — 14-18px card family */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  color-scheme: light;
+  font-family: 'Inter', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ---------------- Premium polish layer (scoped to this theme only) ---------------- */
+
+/* Content cards / tables / KPI shells — 14-18px radius family */
+.pbadmin[data-pb-theme="playbeat-premium"] :is(.pa-card, .pa-tablewrap, .pa-kpi) {
+  border-radius: 16px;
+}
+.pbadmin[data-pb-theme="playbeat-premium"] :is(.pa-well, .pa-viewchip, .pa-iconbtn, .pa-btn-gold) {
+  border-radius: var(--radius-md);
+}
+.pbadmin[data-pb-theme="playbeat-premium"] .pa-chip {
+  border-radius: 10px;
+}
+
+/* Smooth hover elevation (GPU-friendly, hover-capable devices only) */
+@media (hover: hover) {
+  .pbadmin[data-pb-theme="playbeat-premium"] :is(.pa-card--hover, .pa-kpi, .pa-tablewrap) {
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .pbadmin[data-pb-theme="playbeat-premium"] :is(.pa-card--hover:hover, .pa-kpi:hover, .pa-tablewrap:hover) {
+    transform: translateY(-2px);
+  }
+}
+
+/* Sidebar — premium navy chrome + cyan glow on the active item */
+.pbadmin[data-pb-theme="playbeat-premium"] .pa-sidebar {
+  border-right: 1px solid rgba(8, 18, 38, 0.9);
+  box-shadow: 10px 0 34px -20px rgba(8, 18, 38, 0.55);
+}
+.pbadmin[data-pb-theme="playbeat-premium"] .pa-sidebar div[class*="tracking-wider"] {
+  color: rgba(148, 184, 255, 0.55);
+  letter-spacing: 0.12em;
+}
+.pbadmin[data-pb-theme="playbeat-premium"] :is(.pa-nav-item--active, .pa-nav-item--active-gold) {
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.20) 0%, rgba(37, 99, 235, 0.14) 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 3px 0 0 #22d3ee,
+    0 0 18px -6px rgba(34, 211, 238, 0.55);
+}
+.pbadmin[data-pb-theme="playbeat-premium"] .pa-nav-item {
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+.pbadmin[data-pb-theme="playbeat-premium"] .pa-well {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Topbar — floating glass bar */
+.pbadmin[data-pb-theme="playbeat-premium"] .pa-topbar {
+  box-shadow: 0 8px 26px -16px rgba(16, 32, 68, 0.25);
+}
+
+/* Primary button — blue→cyan gradient with hover lift */
+.pbadmin[data-pb-theme="playbeat-premium"] .pa-btn-gold {
+  background-image: linear-gradient(135deg, #2f7cf6 0%, #2563eb 55%, #1d4ed8 100%);
+  box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.55);
+}
+.pbadmin[data-pb-theme="playbeat-premium"] .pa-btn-gold:hover {
+  background-image: linear-gradient(135deg, #3b86f8 0%, #2f6bea 55%, #2251c4 100%);
+  box-shadow: 0 10px 24px -8px rgba(37, 99, 235, 0.60);
+}
+@media (hover: hover) {
+  .pbadmin[data-pb-theme="playbeat-premium"] .pa-btn-gold:hover {
+    transform: translateY(-1px);
+  }
+}
+
+/* KPI accent rail — glowing cyan→blue spine */
+.pbadmin[data-pb-theme="playbeat-premium"] .pa-kpi::after {
+  background: linear-gradient(180deg, #22d3ee 0%, #2563eb 100%);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.55);
+}
+
+/* Numbered / icon chips — subtle top-light gradient */
+.pbadmin[data-pb-theme="playbeat-premium"] .pa-chip {
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.22) 0%, transparent 42%), linear-gradient(135deg, var(--chip-a, #2563eb), var(--chip-b, #1d4ed8));
+  box-shadow: 0 3px 8px -3px rgba(16, 32, 68, 0.35);
+}
+
+/* Search field — soft blue focus halo is inherited from tokens;
+   add a gentle idle glow so it reads as the primary control */
+.pbadmin[data-pb-theme="playbeat-premium"] .pa-search {
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.pbadmin[data-pb-theme="playbeat-premium"] .pa-search:focus-within {
+  box-shadow: 0 0 0 0.2rem var(--pa-ring), 0 4px 14px -6px rgba(37, 99, 235, 0.35);
+}
+
+/* Table header — cool silver band */
+.pbadmin[data-pb-theme="playbeat-premium"] .pa-table thead th {
+  background: #f5f7fc;
+  border-bottom: 1px solid var(--pa-line);
+}
+
+/* Toasts — navy glass with cyan edge (keeps light text; base .pa-toast
+   rules already pin readable ink on the dark fill) */
+.pbadmin[data-pb-theme="playbeat-premium"] .pa-toast {
+  background: linear-gradient(135deg, rgba(16, 32, 68, 0.97), rgba(10, 22, 48, 0.97));
+  border-color: rgba(34, 211, 238, 0.35);
+  box-shadow:
+    0 18px 44px -14px rgba(4, 10, 24, 0.85),
+    0 0 26px -10px rgba(34, 211, 238, 0.40);
+}
+
+/* Scrollbars — blue-tinted for this theme */
+.pbadmin[data-pb-theme="playbeat-premium"] ::-webkit-scrollbar-thumb {
+  background: #c3cde4;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.pbadmin[data-pb-theme="playbeat-premium"] ::-webkit-scrollbar-thumb:hover {
+  background: #a3b1d1;
+  background-clip: content-box;
+}
+
+/* Reduced motion — respected (base layer already handles it globally) */

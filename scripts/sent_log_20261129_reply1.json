@@ -1,0 +1,22 @@
+{
+ "date": "2026-11-29",
+ "type": "reply-quotation",
+ "leadId": "PB-L-0051",
+ "to": "ehsan@finsoulnetwork.com",
+ "subject": "RE: A gated client portal for your audit and consultancy engagements",
+ "status": "SENT",
+ "messageId": "<179593571915.4818.2057030584252152193@playbeat.digital>",
+ "sentAtUtc": "07:02",
+ "invoices": [
+  {
+   "reference": "PB-20261129-001",
+   "sku": "PB-SVC-BW-PORTAL",
+   "amountUsd": 6400.0
+  },
+  {
+   "reference": "PB-20261129-002",
+   "sku": "PB-SVC-BW-CMS",
+   "amountUsd": 3100.0
+  }
+ ]
+}
