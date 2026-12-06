@@ -3711,7 +3711,8 @@ function storeConfig() {
       sdkUrl: "https://secure.rapid-gateway.com/sdk/v1/rapidpay.js"
     },
     electronicFirst: { configured: false },
-    usdt: { configured: true, network: USDT_RAIL.network, address: USDT_RAIL.address, confirmationsRequired: USDT_RAIL.confirmationsRequired }
+    usdt: { configured: true, network: USDT_RAIL.network, address: USDT_RAIL.address, confirmationsRequired: USDT_RAIL.confirmationsRequired },
+    manualBank: { local: BANK_RAILS.local, international: BANK_RAILS.international }
   };
 }
 __name(storeConfig, "storeConfig");
@@ -4386,6 +4387,30 @@ var USDT_RAIL = {
   confirmationsRequired: 15,
   assignedAt: "2026-11-26",
   explorerAddress: "https://tronscan.org/#/address/TGTiqyvzVeJ2epbcugsY5o2YdbAX6k4M59"
+};
+var BANK_RAILS = {
+  local: {
+    currency: "PKR",
+    label: "Local Transfer (PKR) \u00b7 NayaPay",
+    accountTitle: "PLAYBEAT DIGITAL (PRIVATE) LIMITED",
+    bank: "NayaPay",
+    iban: "PK67 NAYA 7887 2745 0402 5902",
+    ibanCompact: "PK67NAYA7887274504025902",
+    accountNumber: "7887 2745 0402 5902",
+    accountNumberCompact: "7887274504025902",
+    nayaPayId: "playbeatdigital@nayapay"
+  },
+  international: {
+    currency: "USD",
+    label: "International Wire (USD) \u00b7 JPMorgan Chase",
+    accountTitle: "PLAYBEAT DIGITAL (PRIVATE) LIMITED",
+    bank: "JP MORGAN CHASE BANK, N.A.",
+    bankAddress: "383 MADISON AVENUE, NEW YORK, NY10179",
+    accountNumber: "30000001028806",
+    achRouting: "028000024",
+    wireRouting: "021000021",
+    swiftBic: "CHASUS33"
+  }
 };
 function usdtConfigPayload() {
   return {
